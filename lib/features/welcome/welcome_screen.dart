@@ -1,28 +1,57 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:logfitness_membership_flutter/app/brand.dart';
 import 'package:logfitness_membership_flutter/app/router.dart';
+import 'package:logfitness_membership_flutter/data/marketing/marketing_content.dart';
+import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
+import 'package:logfitness_membership_flutter/features/common/log_mark.dart';
+import 'package:logfitness_membership_flutter/features/common/skeleton_box.dart';
+import 'package:logfitness_membership_flutter/features/welcome/external_link.dart';
+import 'package:logfitness_membership_flutter/features/welcome/language_toggle.dart';
+import 'package:logfitness_membership_flutter/features/welcome/sections/hero_section.dart';
+import 'package:logfitness_membership_flutter/features/welcome/sections/plans_section.dart';
+import 'package:logfitness_membership_flutter/features/welcome/sections/programs_section.dart';
+import 'package:logfitness_membership_flutter/features/welcome/sections/reviews_section.dart';
+import 'package:logfitness_membership_flutter/features/welcome/sections/shop_section.dart';
+import 'package:logfitness_membership_flutter/features/welcome/sections/visit_us_section.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 const Key welcomeLogInKey = Key('welcome-log-in');
 const Key welcomeBookVisitKey = Key('welcome-book-visit');
+const Key welcomeCallKey = Key('welcome-call');
+const Key welcomeWhatsAppKey = Key('welcome-whatsapp');
 
-/// Placeholder for the guest home (`/welcome`), the app's front door while no
-/// member is signed in. Task 7 of the guest-marketing-home plan replaces this
-/// file wholesale; until then it only proves the routing: a visible "Log in"
-/// control and a way into the booking flow.
-class WelcomeScreen extends StatelessWidget {
+/// The guest home (`/welcome`): the app's front door while no member is
+/// signed in. One scroll -- hero, plans & prices, what you can train, the
+/// supplement bar, reviews, visit us -- under an app bar with the LOG mark,
+/// the EN | ने switch and **Log in**, over a sticky bar with **Book a visit**,
+/// Call and WhatsApp.
+///
+/// Content is the website feed ([marketingContentProvider]): the cached or
+/// bundled copy arrives after a local read, so the only non-data state is a
+/// brief skeleton. There is no error state on purpose -- the bundled
+/// snapshot always exists, and a guest must never see a broken front door.
+class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final MarketingContent? content = ref.watch(marketingContentProvider).value;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.appName),
+        titleSpacing: Brand.gutter,
+        title: Semantics(
+          label: l10n.appName,
+          child: LogMark(size: 64, color: scheme.onSurface),
+        ),
         actions: <Widget>[
+          const LanguageToggle(),
+          const SizedBox(width: Brand.spaceXs),
           TextButton(
             key: welcomeLogInKey,
             onPressed: () => context.go(AppRoutes.login),
@@ -31,25 +60,154 @@ class WelcomeScreen extends StatelessWidget {
           const SizedBox(width: Brand.spaceSm),
         ],
       ),
-      body: Center(
+      body: content == null
+          ? const _WelcomeSkeleton()
+          : _WelcomeBody(content: content),
+      bottomNavigationBar: _BottomBar(gym: content?.gym),
+    );
+  }
+}
+
+class _WelcomeBody extends StatelessWidget {
+  const _WelcomeBody({required this.content});
+
+  final MarketingContent content;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget padded(Widget child) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Brand.gutter),
+      child: child,
+    );
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(top: Brand.spaceSm, bottom: Brand.spaceXl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          padded(HeroSection(content: content)),
+          const SizedBox(height: Brand.spaceMd),
+          padded(PlansSection(pricing: content.pricing)),
+          if (content.programs.isNotEmpty) ...<Widget>[
+            const SizedBox(height: Brand.spaceMd),
+            padded(ProgramsSection(programs: content.programs)),
+          ],
+          if (content.shop.isNotEmpty) ...<Widget>[
+            const SizedBox(height: Brand.spaceMd),
+            padded(ShopSection(items: content.shop)),
+          ],
+          if (content.reviews.isNotEmpty) ...<Widget>[
+            const SizedBox(height: Brand.spaceMd),
+            ReviewsSection(
+              reviews: content.reviews,
+              reviewsHref: content.gym.reviewsHref,
+            ),
+          ],
+          padded(VisitUsSection(gym: content.gym)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Stand-in shapes for the hero and the first plan cards while the local copy
+/// is read (a few milliseconds).
+class _WelcomeSkeleton extends StatelessWidget {
+  const _WelcomeSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(
+        Brand.gutter,
+        Brand.spaceSm,
+        Brand.gutter,
+        Brand.spaceXl,
+      ),
+      children: const <Widget>[
+        SkeletonBox(height: 340, radius: Brand.radiusCard),
+        SizedBox(height: Brand.spaceLg),
+        SkeletonBox(width: 140, height: 14),
+        SizedBox(height: Brand.spaceMd),
+        SkeletonBox(height: 220, radius: Brand.radiusCard),
+        SizedBox(height: Brand.spaceMd - 4),
+        SkeletonBox(height: 220, radius: Brand.radiusCard),
+      ],
+    );
+  }
+}
+
+/// Sticky actions: Book a visit (primary), Call, WhatsApp. Call and WhatsApp
+/// wait for the feed's numbers; Book a visit never waits.
+class _BottomBar extends ConsumerWidget {
+  const _BottomBar({required this.gym});
+
+  final MarketingGym? gym;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final MarketingGym? gym = this.gym;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        border: Border(top: BorderSide(color: scheme.outlineVariant)),
+      ),
+      child: SafeArea(
+        top: false,
         child: Padding(
-          padding: const EdgeInsets.all(Brand.gutter),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+          padding: const EdgeInsets.fromLTRB(
+            Brand.gutter,
+            Brand.spaceSm + 4,
+            Brand.gutter,
+            Brand.spaceSm + 4,
+          ),
+          child: Row(
             children: <Widget>[
-              Text(
-                l10n.comingSoon,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+              Expanded(
+                child: FilledButton.icon(
+                  key: welcomeBookVisitKey,
+                  // Nested under /welcome: `go` builds [welcome, book], so
+                  // the booking screen gets a back button.
+                  onPressed: () => context.go(AppRoutes.bookVisit),
+                  icon: const Icon(Icons.event_available_outlined),
+                  label: Text(
+                    l10n.welcomeBookVisit,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ),
-              const SizedBox(height: Brand.spaceLg),
-              FilledButton(
-                key: welcomeBookVisitKey,
-                // Nested under /welcome: `go` builds [welcome, book], so the
-                // app bar gets a back button.
-                onPressed: () => context.go(AppRoutes.bookVisit),
-                child: Text(l10n.welcomeBookVisit),
+              const SizedBox(width: Brand.spaceSm + 2),
+              IconButton.outlined(
+                key: welcomeCallKey,
+                tooltip: l10n.welcomeCall,
+                iconSize: 22,
+                constraints: const BoxConstraints.tightFor(
+                  width: Brand.buttonHeight,
+                  height: Brand.buttonHeight,
+                ),
+                onPressed: gym == null
+                    ? null
+                    : () => openExternal(context, ref, 'tel:${gym.phoneE164}'),
+                icon: const Icon(Icons.call_outlined),
+              ),
+              const SizedBox(width: Brand.spaceSm),
+              IconButton.outlined(
+                key: welcomeWhatsAppKey,
+                tooltip: l10n.welcomeWhatsApp,
+                iconSize: 22,
+                constraints: const BoxConstraints.tightFor(
+                  width: Brand.buttonHeight,
+                  height: Brand.buttonHeight,
+                ),
+                onPressed: gym == null
+                    ? null
+                    : () => openExternal(context, ref, gym.whatsappHref),
+                icon: const Icon(Icons.chat_outlined),
               ),
             ],
           ),

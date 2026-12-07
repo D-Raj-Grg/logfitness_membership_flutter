@@ -1670,11 +1670,101 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get tabProfile;
 
+  /// No description provided for @welcomeBestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Best value'**
+  String get welcomeBestValue;
+
   /// No description provided for @welcomeBookVisit.
   ///
   /// In en, this message translates to:
   /// **'Book a visit'**
   String get welcomeBookVisit;
+
+  /// No description provided for @welcomeCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get welcomeCall;
+
+  /// No description provided for @welcomeClock.
+  ///
+  /// In en, this message translates to:
+  /// **'{period, select, earlyNight{{time} AM} morning{{time} AM} afternoon{{time} PM} evening{{time} PM} lateNight{{time} PM} other{{time}}}'**
+  String welcomeClock(String period, String time);
+
+  /// No description provided for @welcomeClosedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed now'**
+  String get welcomeClosedNow;
+
+  /// No description provided for @welcomeClosesAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes at {time}'**
+  String welcomeClosesAt(String time);
+
+  /// No description provided for @welcomeContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get welcomeContactTitle;
+
+  /// No description provided for @welcomeCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Rs'**
+  String get welcomeCurrency;
+
+  /// No description provided for @welcomeDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Get directions'**
+  String get welcomeDirections;
+
+  /// No description provided for @welcomeFeesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time fees'**
+  String get welcomeFeesTitle;
+
+  /// No description provided for @welcomeInstagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram'**
+  String get welcomeInstagram;
+
+  /// No description provided for @welcomeLandline.
+  ///
+  /// In en, this message translates to:
+  /// **'Landline'**
+  String get welcomeLandline;
+
+  /// No description provided for @welcomeLanguageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get welcomeLanguageEnglish;
+
+  /// No description provided for @welcomeLanguageNepali.
+  ///
+  /// In en, this message translates to:
+  /// **'ने'**
+  String get welcomeLanguageNepali;
+
+  /// No description provided for @welcomeLanguageToEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to English'**
+  String get welcomeLanguageToEnglish;
+
+  /// No description provided for @welcomeLanguageToNepali.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Nepali'**
+  String get welcomeLanguageToNepali;
 
   /// No description provided for @welcomeLogIn.
   ///
@@ -1682,11 +1772,143 @@ abstract class AppLocalizations {
   /// **'Log in'**
   String get welcomeLogIn;
 
+  /// No description provided for @welcomeMonthsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{month} other{months}}'**
+  String welcomeMonthsShort(int count);
+
+  /// No description provided for @welcomeOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open that. Please try again.'**
+  String get welcomeOpenFailed;
+
+  /// No description provided for @welcomeOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get welcomeOpenNow;
+
+  /// No description provided for @welcomeOpensAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens at {time}'**
+  String welcomeOpensAt(String time);
+
+  /// No description provided for @welcomeOpensDayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {day} at {time}'**
+  String welcomeOpensDayAt(String day, String time);
+
+  /// No description provided for @welcomeOpensTomorrowAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens tomorrow at {time}'**
+  String welcomeOpensTomorrowAt(String time);
+
+  /// No description provided for @welcomePerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / month'**
+  String welcomePerMonth(String amount);
+
+  /// No description provided for @welcomePlansSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a length to see the price. Longer plans cost less each month.'**
+  String get welcomePlansSubtitle;
+
+  /// No description provided for @welcomePlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans & prices'**
+  String get welcomePlansTitle;
+
+  /// No description provided for @welcomeProgramsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can train'**
+  String get welcomeProgramsTitle;
+
+  /// No description provided for @welcomeRatingSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} out of 5 stars'**
+  String welcomeRatingSemantics(String rating);
+
+  /// No description provided for @welcomeReviewsReadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Read all on Google'**
+  String get welcomeReviewsReadAll;
+
+  /// No description provided for @welcomeReviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What members say'**
+  String get welcomeReviewsTitle;
+
+  /// No description provided for @welcomeShopNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask at the front desk.'**
+  String get welcomeShopNote;
+
+  /// No description provided for @welcomeShopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement bar'**
+  String get welcomeShopTitle;
+
+  /// No description provided for @welcomeTikTok.
+  ///
+  /// In en, this message translates to:
+  /// **'TikTok'**
+  String get welcomeTikTok;
+
+  /// No description provided for @welcomeTrainingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal training'**
+  String get welcomeTrainingTitle;
+
   /// No description provided for @welcomeVisitBooked.
   ///
   /// In en, this message translates to:
   /// **'Visit booked'**
   String get welcomeVisitBooked;
+
+  /// No description provided for @welcomeVisitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit us'**
+  String get welcomeVisitTitle;
+
+  /// No description provided for @welcomeWasPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Was {amount}'**
+  String welcomeWasPrice(String amount);
+
+  /// No description provided for @welcomeWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get welcomeWebsite;
+
+  /// No description provided for @welcomeWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'{day, select, sun{Sunday} mon{Monday} tue{Tuesday} wed{Wednesday} thu{Thursday} fri{Friday} sat{Saturday} other{}}'**
+  String welcomeWeekday(String day);
+
+  /// No description provided for @welcomeWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get welcomeWhatsApp;
 }
 
 class _AppLocalizationsDelegate

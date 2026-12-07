@@ -47,25 +47,24 @@ abstract final class AppRoutes {
   static const String bookings = '/bookings';
 }
 
-/// Screens shown before there is a member. A signed-in member is moved off
-/// every one of them to `/home`.
-const Set<String> _preAuthPaths = <String>{
-  AppRoutes.splash,
-  AppRoutes.login,
-  AppRoutes.notMember,
-  AppRoutes.welcome,
-  AppRoutes.bookVisit,
-  AppRoutes.visitBooked,
-};
-
-/// The subset a signed-out visitor may stay on. `/splash` and `/not-member`
-/// are pre-auth but not guest screens: a signed-out user is moved off them
-/// (cold start with no session; signing out from the "not a member" screen).
+/// The screens a signed-out visitor may stay on: the guest home, its booking
+/// screens, and the login.
 const Set<String> _guestPaths = <String>{
   AppRoutes.welcome,
   AppRoutes.bookVisit,
   AppRoutes.visitBooked,
   AppRoutes.login,
+};
+
+/// Screens shown before there is a member. A signed-in member is moved off
+/// every one of them to `/home`. Derived from [_guestPaths] so the two cannot
+/// drift: `/splash` and `/not-member` are pre-auth but not guest screens (a
+/// signed-out user is moved off them -- cold start with no session; signing
+/// out from the "not a member" screen).
+const Set<String> _preAuthPaths = <String>{
+  AppRoutes.splash,
+  AppRoutes.notMember,
+  ..._guestPaths,
 };
 
 /// The single redirect decision. Pure, so it is unit-tested per principal.

@@ -1,9 +1,14 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:logfitness_membership_flutter/features/auth/login_screen.dart'
     show loginIdentifierFieldKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logfitness_membership_flutter/app/app.dart';
+import 'package:logfitness_membership_flutter/data/marketing/marketing_content.dart';
+import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
 import 'package:logfitness_membership_flutter/features/common/animated_count.dart';
 import 'package:logfitness_membership_flutter/features/common/status_pill.dart';
 import 'package:logfitness_membership_flutter/supabase/app_claims.dart';
@@ -17,11 +22,23 @@ class _Fixed extends PrincipalController {
   Principal build() => value;
 }
 
+/// The guest home's content: the bundled snapshot, read off disk up front.
+/// The real provider reads the asset bundle and the network, which do not
+/// complete inside a widget test's fake clock.
+final MarketingContent _content = parseMarketingContent(
+  jsonDecode(File(kMarketingBundledAsset).readAsStringSync()),
+)!;
+
 Future<void> _pump(WidgetTester tester, Principal p) async {
   SharedPreferences.setMockInitialValues(<String, Object>{});
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [principalProvider.overrideWith(() => _Fixed(p))],
+      overrides: [
+        principalProvider.overrideWith(() => _Fixed(p)),
+        marketingContentProvider.overrideWith(
+          (ref) => Stream<MarketingContent>.value(_content),
+        ),
+      ],
       child: const LogMemberApp(),
     ),
   );

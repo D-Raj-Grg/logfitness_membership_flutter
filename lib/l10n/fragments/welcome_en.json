@@ -1,5 +1,118 @@
 {
   "welcomeLogIn": "Log in",
   "welcomeBookVisit": "Book a visit",
-  "welcomeVisitBooked": "Visit booked"
+  "welcomeVisitBooked": "Visit booked",
+  "welcomeLanguageEnglish": "EN",
+  "welcomeLanguageNepali": "ने",
+  "welcomeLanguageToEnglish": "Switch to English",
+  "welcomeLanguageToNepali": "Switch to Nepali",
+  "welcomeOpenNow": "Open now",
+  "welcomeClosedNow": "Closed now",
+  "welcomeClosesAt": "Closes at {time}",
+  "@welcomeClosesAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensAt": "Opens at {time}",
+  "@welcomeOpensAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensTomorrowAt": "Opens tomorrow at {time}",
+  "@welcomeOpensTomorrowAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensDayAt": "Opens {day} at {time}",
+  "@welcomeOpensDayAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeClock": "{period, select, earlyNight{{time} AM} morning{{time} AM} afternoon{{time} PM} evening{{time} PM} lateNight{{time} PM} other{{time}}}",
+  "@welcomeClock": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWeekday": "{day, select, sun{Sunday} mon{Monday} tue{Tuesday} wed{Wednesday} thu{Thursday} fri{Friday} sat{Saturday} other{}}",
+  "@welcomeWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomePlansTitle": "Plans & prices",
+  "welcomePlansSubtitle": "Pick a length to see the price. Longer plans cost less each month.",
+  "welcomeMonthsShort": "{count, plural, =1{month} other{months}}",
+  "@welcomeMonthsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeCurrency": "Rs",
+  "welcomePerMonth": "{amount} / month",
+  "@welcomePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWasPrice": "Was {amount}",
+  "@welcomeWasPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBestValue": "Best value",
+  "welcomeTrainingTitle": "Personal training",
+  "welcomeFeesTitle": "One-time fees",
+  "welcomeProgramsTitle": "What you can train",
+  "welcomeShopTitle": "Supplement bar",
+  "welcomeShopNote": "Ask at the front desk.",
+  "welcomeReviewsTitle": "What members say",
+  "welcomeReviewsReadAll": "Read all on Google",
+  "welcomeRatingSemantics": "{rating} out of 5 stars",
+  "@welcomeRatingSemantics": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeVisitTitle": "Visit us",
+  "welcomeDirections": "Get directions",
+  "welcomeContactTitle": "Contact",
+  "welcomeCall": "Call",
+  "welcomeWhatsApp": "WhatsApp",
+  "welcomeLandline": "Landline",
+  "welcomeInstagram": "Instagram",
+  "welcomeTikTok": "TikTok",
+  "welcomeWebsite": "Website",
+  "welcomeOpenFailed": "Couldn't open that. Please try again."
 }

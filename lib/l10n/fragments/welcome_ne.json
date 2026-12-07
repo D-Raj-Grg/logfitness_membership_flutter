@@ -1,5 +1,118 @@
 {
-  "welcomeLogIn": "लग इन",
+  "welcomeLogIn": "साइन इन",
   "welcomeBookVisit": "भ्रमण बुक गर्नुहोस्",
-  "welcomeVisitBooked": "भ्रमण बुक भयो"
+  "welcomeVisitBooked": "भ्रमण बुक भयो",
+  "welcomeLanguageEnglish": "EN",
+  "welcomeLanguageNepali": "ने",
+  "welcomeLanguageToEnglish": "अंग्रेजीमा बदल्नुहोस्",
+  "welcomeLanguageToNepali": "नेपालीमा बदल्नुहोस्",
+  "welcomeOpenNow": "अहिले खुला छ",
+  "welcomeClosedNow": "अहिले बन्द छ",
+  "welcomeClosesAt": "{time} मा बन्द हुन्छ",
+  "@welcomeClosesAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensAt": "{time} मा खुल्छ",
+  "@welcomeOpensAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensTomorrowAt": "भोलि {time} मा खुल्छ",
+  "@welcomeOpensTomorrowAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensDayAt": "{day} {time} मा खुल्छ",
+  "@welcomeOpensDayAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeClock": "{period, select, earlyNight{राति {time}} morning{बिहान {time}} afternoon{दिउँसो {time}} evening{बेलुका {time}} lateNight{राति {time}} other{{time}}}",
+  "@welcomeClock": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWeekday": "{day, select, sun{आइतबार} mon{सोमबार} tue{मङ्गलबार} wed{बुधबार} thu{बिहीबार} fri{शुक्रबार} sat{शनिबार} other{}}",
+  "@welcomeWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomePlansTitle": "प्लान र मूल्य",
+  "welcomePlansSubtitle": "मूल्य हेर्न अवधि छान्नुहोस्। लामो अवधिको प्लानमा मासिक खर्च कम पर्छ।",
+  "welcomeMonthsShort": "{count, plural, =1{महिना} other{महिना}}",
+  "@welcomeMonthsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeCurrency": "रु",
+  "welcomePerMonth": "{amount} / महिना",
+  "@welcomePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWasPrice": "पहिले {amount}",
+  "@welcomeWasPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBestValue": "सबैभन्दा फाइदाजनक",
+  "welcomeTrainingTitle": "पर्सनल ट्रेनिङ",
+  "welcomeFeesTitle": "एक पटकको शुल्क",
+  "welcomeProgramsTitle": "तपाईं के-के तालिम गर्न सक्नुहुन्छ",
+  "welcomeShopTitle": "सप्लिमेन्ट बार",
+  "welcomeShopNote": "फ्रन्ट डेस्कमा सोध्नुहोस्।",
+  "welcomeReviewsTitle": "सदस्यहरू के भन्छन्",
+  "welcomeReviewsReadAll": "सबै Google मा पढ्नुहोस्",
+  "welcomeRatingSemantics": "५ मध्ये {rating} तारा",
+  "@welcomeRatingSemantics": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeVisitTitle": "हामीलाई भेट्न आउनुहोस्",
+  "welcomeDirections": "बाटो हेर्नुहोस्",
+  "welcomeContactTitle": "सम्पर्क",
+  "welcomeCall": "फोन गर्नुहोस्",
+  "welcomeWhatsApp": "WhatsApp",
+  "welcomeLandline": "ल्यान्डलाइन",
+  "welcomeInstagram": "Instagram",
+  "welcomeTikTok": "TikTok",
+  "welcomeWebsite": "वेबसाइट",
+  "welcomeOpenFailed": "खोल्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।"
 }

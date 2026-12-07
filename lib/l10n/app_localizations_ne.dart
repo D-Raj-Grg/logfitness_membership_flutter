@@ -977,11 +977,167 @@ class AppLocalizationsNe extends AppLocalizations {
   String get tabProfile => 'प्रोफाइल';
 
   @override
+  String get welcomeBestValue => 'सबैभन्दा फाइदाजनक';
+
+  @override
   String get welcomeBookVisit => 'भ्रमण बुक गर्नुहोस्';
 
   @override
-  String get welcomeLogIn => 'लग इन';
+  String get welcomeCall => 'फोन गर्नुहोस्';
+
+  @override
+  String welcomeClock(String period, String time) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'earlyNight': 'राति $time',
+      'morning': 'बिहान $time',
+      'afternoon': 'दिउँसो $time',
+      'evening': 'बेलुका $time',
+      'lateNight': 'राति $time',
+      'other': '$time',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get welcomeClosedNow => 'अहिले बन्द छ';
+
+  @override
+  String welcomeClosesAt(String time) {
+    return '$time मा बन्द हुन्छ';
+  }
+
+  @override
+  String get welcomeContactTitle => 'सम्पर्क';
+
+  @override
+  String get welcomeCurrency => 'रु';
+
+  @override
+  String get welcomeDirections => 'बाटो हेर्नुहोस्';
+
+  @override
+  String get welcomeFeesTitle => 'एक पटकको शुल्क';
+
+  @override
+  String get welcomeInstagram => 'Instagram';
+
+  @override
+  String get welcomeLandline => 'ल्यान्डलाइन';
+
+  @override
+  String get welcomeLanguageEnglish => 'EN';
+
+  @override
+  String get welcomeLanguageNepali => 'ने';
+
+  @override
+  String get welcomeLanguageToEnglish => 'अंग्रेजीमा बदल्नुहोस्';
+
+  @override
+  String get welcomeLanguageToNepali => 'नेपालीमा बदल्नुहोस्';
+
+  @override
+  String get welcomeLogIn => 'साइन इन';
+
+  @override
+  String welcomeMonthsShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'महिना',
+      one: 'महिना',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get welcomeOpenFailed => 'खोल्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get welcomeOpenNow => 'अहिले खुला छ';
+
+  @override
+  String welcomeOpensAt(String time) {
+    return '$time मा खुल्छ';
+  }
+
+  @override
+  String welcomeOpensDayAt(String day, String time) {
+    return '$day $time मा खुल्छ';
+  }
+
+  @override
+  String welcomeOpensTomorrowAt(String time) {
+    return 'भोलि $time मा खुल्छ';
+  }
+
+  @override
+  String welcomePerMonth(String amount) {
+    return '$amount / महिना';
+  }
+
+  @override
+  String get welcomePlansSubtitle =>
+      'मूल्य हेर्न अवधि छान्नुहोस्। लामो अवधिको प्लानमा मासिक खर्च कम पर्छ।';
+
+  @override
+  String get welcomePlansTitle => 'प्लान र मूल्य';
+
+  @override
+  String get welcomeProgramsTitle => 'तपाईं के-के तालिम गर्न सक्नुहुन्छ';
+
+  @override
+  String welcomeRatingSemantics(String rating) {
+    return '५ मध्ये $rating तारा';
+  }
+
+  @override
+  String get welcomeReviewsReadAll => 'सबै Google मा पढ्नुहोस्';
+
+  @override
+  String get welcomeReviewsTitle => 'सदस्यहरू के भन्छन्';
+
+  @override
+  String get welcomeShopNote => 'फ्रन्ट डेस्कमा सोध्नुहोस्।';
+
+  @override
+  String get welcomeShopTitle => 'सप्लिमेन्ट बार';
+
+  @override
+  String get welcomeTikTok => 'TikTok';
+
+  @override
+  String get welcomeTrainingTitle => 'पर्सनल ट्रेनिङ';
 
   @override
   String get welcomeVisitBooked => 'भ्रमण बुक भयो';
+
+  @override
+  String get welcomeVisitTitle => 'हामीलाई भेट्न आउनुहोस्';
+
+  @override
+  String welcomeWasPrice(String amount) {
+    return 'पहिले $amount';
+  }
+
+  @override
+  String get welcomeWebsite => 'वेबसाइट';
+
+  @override
+  String welcomeWeekday(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'sun': 'आइतबार',
+      'mon': 'सोमबार',
+      'tue': 'मङ्गलबार',
+      'wed': 'बुधबार',
+      'thu': 'बिहीबार',
+      'fri': 'शुक्रबार',
+      'sat': 'शनिबार',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get welcomeWhatsApp => 'WhatsApp';
 }
