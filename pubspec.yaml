@@ -55,6 +55,11 @@ flutter:
   uses-material-design: true
   generate: true
 
+  assets:
+    # Snapshot of lordofgyms.com/app/content.json: the guest home's content on a
+    # first launch with no signal. Refresh it at each release.
+    - assets/marketing/
+
 dependency_overrides:
   # path_provider_foundation 2.6.0 pulls objective_c, whose native build hooks
   # break `dart compile aot-snapshot` on Dart 3.10 -- that is how build_runner
