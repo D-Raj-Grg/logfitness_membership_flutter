@@ -11,11 +11,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 String bundledRaw() => File(kMarketingBundledAsset).readAsStringSync();
 
 /// A valid feed that differs from the bundled snapshot in one visible way.
-String feedRaw({String tagline = 'Train harder.', int schemaVersion = 1}) {
+///
+/// [generatedAt] defaults to a date after the bundled snapshot's; pass `null`
+/// to leave the field out.
+String feedRaw({
+  String tagline = 'Train harder.',
+  int schemaVersion = 1,
+  String? generatedAt = '2027-01-01T00:00:00.000Z',
+}) {
   final Map<String, dynamic> feed =
       jsonDecode(bundledRaw()) as Map<String, dynamic>;
   feed['schemaVersion'] = schemaVersion;
-  feed['generatedAt'] = '2027-01-01T00:00:00.000Z';
+  if (generatedAt == null) {
+    feed.remove('generatedAt');
+  } else {
+    feed['generatedAt'] = generatedAt;
+  }
   ((feed['gym'] as Map<String, dynamic>)['tagline']
           as Map<String, dynamic>)['en'] =
       tagline;
@@ -145,6 +156,101 @@ void main() {
     });
   });
 
+  group('newer of cache and bundle', () {
+    final String bundledAt =
+        (jsonDecode(bundledRaw()) as Map<String, dynamic>)['generatedAt']
+            as String;
+    final FakeFetcher offline = FakeFetcher(
+      () async => throw const SocketException('offline'),
+    );
+
+    Future<String> tagline({required String? cachedAt}) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        kMarketingCacheKey: feedRaw(
+          tagline: 'From the cache',
+          generatedAt: cachedAt,
+        ),
+      });
+      final CachedMarketingContentRepository repo = await open(offline);
+      addTearDown(repo.dispose);
+      return repo.current.gym.tagline.en;
+    }
+
+    test('a cache older than the bundle loses (app update)', () async {
+      expect(
+        await tagline(cachedAt: '2026-01-01T00:00:00.000Z'),
+        'Train hard. Wear it louder.',
+      );
+    });
+
+    test('a cache newer than the bundle wins', () async {
+      expect(
+        await tagline(cachedAt: '2027-06-01T00:00:00.000Z'),
+        'From the cache',
+      );
+    });
+
+    test('a cache generated at the same instant as the bundle wins', () async {
+      expect(await tagline(cachedAt: bundledAt), 'From the cache');
+    });
+
+    test('a cache with no generatedAt loses to a dated bundle', () async {
+      expect(await tagline(cachedAt: null), 'Train hard. Wear it louder.');
+    });
+
+    test(
+      'after the bundle wins, a refresh still replaces it and is cached',
+      () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          kMarketingCacheKey: feedRaw(
+            tagline: 'From the cache',
+            generatedAt: '2026-01-01T00:00:00.000Z',
+          ),
+        });
+        final String fresh = feedRaw(tagline: 'Fresh from the site');
+        final CachedMarketingContentRepository repo = await open(
+          FakeFetcher(() async => fresh),
+        );
+        addTearDown(repo.dispose);
+        expect(repo.current.gym.tagline.en, 'Train hard. Wear it louder.');
+
+        await repo.refresh();
+        expect(repo.current.gym.tagline.en, 'Fresh from the site');
+        expect(await storedFeed(), fresh);
+      },
+    );
+
+    test('a good cache stands in for an unreadable bundle', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        kMarketingCacheKey: feedRaw(tagline: 'From the cache'),
+      });
+      for (final Future<String> Function() broken
+          in <Future<String> Function()>[
+            () async => throw StateError('asset missing'),
+            () async => 'not json',
+            () async => feedRaw(schemaVersion: 2),
+          ]) {
+        final CachedMarketingContentRepository repo =
+            await CachedMarketingContentRepository.open(
+              loadBundled: broken,
+              fetch: offline.call,
+            );
+        addTearDown(repo.dispose);
+        expect(repo.current.gym.tagline.en, 'From the cache');
+      }
+    });
+
+    test('no cache and no usable bundle is a StateError', () async {
+      await expectLater(
+        CachedMarketingContentRepository.open(
+          loadBundled: () async => 'not json',
+          fetch: offline.call,
+        ),
+        throwsStateError,
+      );
+    });
+  });
+
   group('refresh', () {
     test('a good feed is cached, becomes current and is emitted', () async {
       final String fresh = feedRaw(tagline: 'Fresh from the site');
@@ -194,6 +300,60 @@ void main() {
       await Future<void>.delayed(Duration.zero);
 
       expect(emitted, hasLength(1));
+    });
+
+    test(
+      'a feed with an absurd price is ignored and refresh does not throw',
+      () async {
+        final Map<String, dynamic> feed =
+            jsonDecode(feedRaw()) as Map<String, dynamic>;
+        final List<dynamic> fees =
+            (feed['pricing'] as Map<String, dynamic>)['fees'] as List<dynamic>;
+        (fees.first as Map<String, dynamic>)['amount'] = 1e307;
+        final CachedMarketingContentRepository repo = await open(
+          FakeFetcher(() async => jsonEncode(feed)),
+        );
+        addTearDown(repo.dispose);
+        final List<MarketingContent> emitted = <MarketingContent>[];
+        final StreamSubscription<MarketingContent> sub = repo.watch().listen(
+          emitted.add,
+        );
+        addTearDown(sub.cancel);
+
+        await repo.refresh();
+        await Future<void>.delayed(Duration.zero);
+
+        expect(repo.current.gym.tagline.en, 'Train hard. Wear it louder.');
+        expect(emitted, isEmpty);
+        expect(await storedFeed(), isNull);
+      },
+    );
+
+    test('refresh never throws, whatever the fetcher throws', () async {
+      for (final Object error in <Object>[
+        const SocketException('offline'),
+        TimeoutException('slow'),
+        StateError('boom'),
+        UnsupportedError('boom'),
+        ArgumentError('boom'),
+      ]) {
+        final CachedMarketingContentRepository repo = await open(
+          FakeFetcher(() async => throw error),
+        );
+        addTearDown(repo.dispose);
+        await repo.refresh();
+        expect(repo.current.gym.tagline.en, 'Train hard. Wear it louder.');
+      }
+    });
+
+    test('a fetcher that throws synchronously is contained too', () async {
+      final CachedMarketingContentRepository repo =
+          await CachedMarketingContentRepository.open(
+            loadBundled: () async => bundledRaw(),
+            fetch: (Uri url) => throw StateError('sync boom'),
+          );
+      addTearDown(repo.dispose);
+      await repo.refresh();
     });
 
     test('overlapping refreshes make one request', () async {

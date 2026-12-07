@@ -321,11 +321,17 @@ bool _bool(Object? v, String path) =>
 int _int(Object? v, String path) =>
     v is int ? v : throw _bad(path, 'an integer');
 
+/// The largest amount, in rupees, the feed may carry. Far above any real
+/// price, and low enough that `rupees * 100` is an ordinary `int`: a finite
+/// but absurd number (1e307) would otherwise make the conversion throw
+/// `UnsupportedError` instead of reading as a malformed feed.
+const double _maxRupees = 1e9;
+
 /// Whole rupees in the feed, integer paisa in the app. Converted by the one
 /// money helper (`toPaisa`), exactly once, here.
 int _paisa(Object? v, String path) {
-  if (v is! num || !v.isFinite || v < 0) {
-    throw _bad(path, 'a non-negative amount');
+  if (v is! num || !v.isFinite || v < 0 || v > _maxRupees) {
+    throw _bad(path, 'a non-negative amount up to ${_maxRupees.toInt()}');
   }
   return toPaisa(v);
 }

@@ -203,6 +203,53 @@ void main() {
       expect(parseMarketingContent(feed), isNull);
     });
 
+    test('an absurdly large finite price is null, not a thrown error', () {
+      for (final num huge in <num>[1e307, 1e10, 1e9 + 1]) {
+        final Map<String, dynamic> feed = bundledFeed();
+        final List<dynamic> tiers =
+            (feed['pricing'] as Map<String, dynamic>)['tiers'] as List<dynamic>;
+        final Map<String, dynamic> plan =
+            ((tiers.first as Map<String, dynamic>)['plans'] as List<dynamic>)
+                    .first
+                as Map<String, dynamic>;
+        plan['total'] = huge;
+        expect(parseMarketingContent(feed), isNull, reason: '$huge');
+      }
+    });
+
+    test('a huge fee, original or per-month amount is null too', () {
+      for (final String field in <String>['original', 'perMonth']) {
+        final Map<String, dynamic> feed = bundledFeed();
+        final List<dynamic> tiers =
+            (feed['pricing'] as Map<String, dynamic>)['tiers'] as List<dynamic>;
+        final Map<String, dynamic> plan =
+            ((tiers.first as Map<String, dynamic>)['plans'] as List<dynamic>)
+                    .first
+                as Map<String, dynamic>;
+        plan[field] = 1e307;
+        expect(parseMarketingContent(feed), isNull, reason: field);
+      }
+      final Map<String, dynamic> feed = bundledFeed();
+      final List<dynamic> fees =
+          (feed['pricing'] as Map<String, dynamic>)['fees'] as List<dynamic>;
+      (fees.first as Map<String, dynamic>)['amount'] = 1e307;
+      expect(parseMarketingContent(feed), isNull);
+    });
+
+    test('infinite and NaN amounts are null', () {
+      for (final double bad in <double>[
+        double.infinity,
+        double.negativeInfinity,
+        double.nan,
+      ]) {
+        final Map<String, dynamic> feed = bundledFeed();
+        final List<dynamic> fees =
+            (feed['pricing'] as Map<String, dynamic>)['fees'] as List<dynamic>;
+        (fees.first as Map<String, dynamic>)['amount'] = bad;
+        expect(parseMarketingContent(feed), isNull, reason: '$bad');
+      }
+    });
+
     test('a tier without plans is null', () {
       final Map<String, dynamic> feed = bundledFeed();
       final List<dynamic> tiers =
@@ -251,6 +298,15 @@ void main() {
       final Map<String, dynamic> feed = bundledFeed()..remove('images');
       final MarketingContent content = parseMarketingContent(feed)!;
       expect(content.images, isEmpty);
+    });
+
+    test('the largest accepted amount is a billion rupees', () {
+      final Map<String, dynamic> feed = bundledFeed();
+      final List<dynamic> fees =
+          (feed['pricing'] as Map<String, dynamic>)['fees'] as List<dynamic>;
+      (fees.first as Map<String, dynamic>)['amount'] = 1000000000;
+      final MarketingContent content = parseMarketingContent(feed)!;
+      expect(content.pricing.fees.first.amountPaisa, 100000000000);
     });
 
     test('whole-rupee amounts become paisa exactly', () {

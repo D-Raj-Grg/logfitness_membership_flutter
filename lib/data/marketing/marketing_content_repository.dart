@@ -1,14 +1,17 @@
 // Where the guest home's content comes from, and how it stays fresh without
 // ever blocking a screen on the network.
 //
-// Load order is cache, then bundle: the last good feed this device fetched
-// (kept in `shared_preferences`, a cache and not a credential), else the
-// snapshot shipped in the app. That makes `current` available synchronously the
-// moment the repository is open, and a first launch with no signal still shows
-// real prices. `refresh()` then fetches the website's feed in the background;
-// a good answer replaces the cache and is emitted on `watch()`, anything else
-// (offline, timeout, a captive-portal page, a feed from a newer schema) leaves
-// what is showing untouched.
+// The starting content is the newer of two copies, judged by the feed's
+// `generatedAt`: the last good feed this device fetched (kept in
+// `shared_preferences`, a cache and not a credential) and the snapshot shipped
+// in the app. Normally that is the cache; after an app update whose snapshot
+// is newer than the cache, it is the snapshot. A tie goes to the cache. That
+// makes `current` available synchronously the moment the repository is open,
+// and a first launch with no signal still shows real prices. `refresh()` then
+// fetches the website's feed in the background; a good answer replaces the
+// cache and is emitted on `watch()`, anything else (offline, timeout, a
+// captive-portal page, a feed from a newer schema) leaves what is showing
+// untouched.
 //
 // This is a read-only, best-effort cache of public marketing copy, so unlike
 // the data repositories it deliberately does not surface fetch errors: there
@@ -66,8 +69,8 @@ Future<String> _get(HttpClient client, Uri url) async {
 
 /// What the guest home reads.
 abstract interface class MarketingContentRepository {
-  /// What to show right now: the last good fetched feed, else the bundled
-  /// snapshot. Never blocks, never null.
+  /// What to show right now: the newer of the last good fetched feed and the
+  /// bundled snapshot. Never blocks, never null.
   MarketingContent get current;
 
   /// Emits each time [refresh] brings in a feed different from [current]. Does
@@ -89,12 +92,13 @@ class CachedMarketingContentRepository implements MarketingContentRepository {
     this._feedUrl,
   );
 
-  /// Loads the starting content (cache, else bundle) and returns the
-  /// repository. Does not touch the network; call [refresh] for that.
+  /// Loads the starting content (the newer of cache and bundle, see the file
+  /// header) and returns the repository. Does not touch the network; call
+  /// [refresh] for that.
   ///
-  /// Throws [StateError] if the bundled snapshot itself is unreadable: that is
-  /// a broken build (the tests parse it), not a runtime condition to paper
-  /// over.
+  /// Throws [StateError] only if neither a usable cache nor a usable bundled
+  /// snapshot exists: the bundled snapshot is parsed by the tests, so that is a
+  /// broken build, not a runtime condition to paper over.
   static Future<CachedMarketingContentRepository> open({
     required Future<String> Function() loadBundled,
     MarketingFeedFetcher fetch = fetchMarketingFeed,
@@ -104,28 +108,44 @@ class CachedMarketingContentRepository implements MarketingContentRepository {
     final MarketingContent? cached = cachedRaw == null
         ? null
         : _decode(cachedRaw);
-    if (cachedRaw != null && cached != null) {
-      return CachedMarketingContentRepository._(
-        cached,
-        cachedRaw,
-        fetch,
-        feedUrl ?? Uri.parse(kMarketingFeedUrl),
-      );
+
+    String? bundledRaw;
+    MarketingContent? bundled;
+    try {
+      bundledRaw = await loadBundled();
+      bundled = _decode(bundledRaw);
+    } catch (_) {
+      // Handled below: a good cache can stand in for an unreadable bundle.
     }
-    final String bundledRaw = await loadBundled();
-    final MarketingContent? bundled = _decode(bundledRaw);
-    if (bundled == null) {
+
+    final bool useBundled =
+        bundled != null && (cached == null || _isNewer(bundled, cached));
+    final MarketingContent? chosen = useBundled ? bundled : cached;
+    final String? chosenRaw = useBundled ? bundledRaw : cachedRaw;
+    if (chosen == null || chosenRaw == null) {
       throw StateError(
-        'The bundled marketing snapshot ($kMarketingBundledAsset) is not a '
+        'No usable marketing content: no valid cached feed, and the bundled '
+        'snapshot ($kMarketingBundledAsset) is missing or not a '
         'schema-$kMarketingSchemaVersion feed.',
       );
     }
     return CachedMarketingContentRepository._(
-      bundled,
-      bundledRaw,
+      chosen,
+      chosenRaw,
       fetch,
       feedUrl ?? Uri.parse(kMarketingFeedUrl),
     );
+  }
+
+  /// Whether [a] was generated strictly after [b]. A feed with no
+  /// `generatedAt` counts as oldest.
+  static bool _isNewer(MarketingContent a, MarketingContent b) {
+    final DateTime? aAt = a.generatedAt;
+    final DateTime? bAt = b.generatedAt;
+    if (aAt == null) {
+      return false;
+    }
+    return bAt == null || aAt.isAfter(bAt);
   }
 
   final MarketingFeedFetcher _fetch;
@@ -153,23 +173,24 @@ class CachedMarketingContentRepository implements MarketingContentRepository {
     _inFlight = null;
   });
 
+  /// Never throws: this runs unawaited at app start, so an error escaping here
+  /// would be an unhandled one. Whatever goes wrong, [current] stays.
   Future<void> _refresh() async {
-    final String raw;
     try {
-      raw = await _fetch(_feedUrl);
+      final String raw = await _fetch(_feedUrl);
+      final MarketingContent? fresh = _decode(raw);
+      if (fresh == null || raw == _currentRaw || _changes.isClosed) {
+        // Garbage, a newer schema, a repeat, or the repository is gone.
+        return;
+      }
+      _current = fresh;
+      _currentRaw = raw;
+      _changes.add(fresh);
+      await _writeCache(raw);
     } catch (_) {
-      // Offline, timed out, or a bad status: keep what is showing.
-      return;
+      // Offline, timed out, a bad status, or anything unforeseen in the
+      // answer: keep what is showing.
     }
-    final MarketingContent? fresh = _decode(raw);
-    if (fresh == null || raw == _currentRaw || _changes.isClosed) {
-      // Garbage, a newer schema, a repeat, or the repository is gone.
-      return;
-    }
-    _current = fresh;
-    _currentRaw = raw;
-    _changes.add(fresh);
-    await _writeCache(raw);
   }
 
   /// Stops [watch]. Called when the owning provider is disposed.
@@ -179,10 +200,12 @@ class CachedMarketingContentRepository implements MarketingContentRepository {
     }
   }
 
+  /// Null for anything that is not a usable feed. Total: a cache or a fetched
+  /// body can be arbitrarily wrong, and none of it may break startup.
   static MarketingContent? _decode(String raw) {
     try {
       return parseMarketingContent(jsonDecode(raw));
-    } on FormatException {
+    } catch (_) {
       return null;
     }
   }
