@@ -138,12 +138,13 @@ void main() {
       'Gym',
       'Gym + Cardio',
       'Dance / Zumba',
-      'Dance + Gym',
+      'Gym + Dance + Zumba',
     ]) {
       expect(find.text(name), findsOneWidget, reason: name);
     }
-    // Cards open on the 12-month term: Gym + Cardio 12 months.
-    expect(find.text('Rs 25,200'), findsOneWidget);
+    // Cards open on the 3-month term: Gym + Cardio 3 months.
+    expect(find.text('Rs 7,920'), findsOneWidget);
+    expect(find.text('Rs 25,200'), findsNothing);
     // Hero tagline from the feed.
     expect(find.text('Train hard. Wear it louder.'), findsOneWidget);
   });
@@ -152,6 +153,7 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
+    await _tapVisible(tester, find.byKey(planSegmentKey('gym-cardio', 1)));
     expect(find.text('Rs 7,920'), findsNothing);
     await _tapVisible(tester, find.byKey(planSegmentKey('gym-cardio', 3)));
     expect(find.text('Rs 7,920'), findsOneWidget);
@@ -296,6 +298,39 @@ void main() {
       expect(size.width, greaterThanOrEqualTo(44), reason: code);
       expect(size.height, greaterThanOrEqualTo(44), reason: code);
     }
+  });
+
+  testWidgets('Sign in is a button; the language pill is smaller, level', (
+    tester,
+  ) async {
+    await _pump(tester);
+    final Finder signIn = find.byKey(welcomeLogInKey);
+    expect(
+      find.descendant(of: signIn, matching: find.byIcon(Icons.login_rounded)),
+      findsOneWidget,
+    );
+    // Hit area: at least 44 tall (padded tap target).
+    expect(tester.getSize(signIn).height, greaterThanOrEqualTo(44));
+    // Drawn height: the button's Material matches the toggle's track.
+    final Finder signInSurface = find
+        .descendant(of: signIn, matching: find.byType(Material))
+        .first;
+    expect(tester.getSize(signInSurface).height, kWelcomeBarControlHeight);
+    final Finder track = find
+        .descendant(
+          of: find.byType(LanguageToggle),
+          matching: find.byType(DecoratedBox),
+        )
+        .first;
+    // The pill is drawn small (hit area is invisible padding) and never
+    // taller than Sign in.
+    expect(tester.getSize(track).height, kLanguageToggleHeight);
+    expect(kLanguageToggleHeight, lessThanOrEqualTo(kWelcomeBarControlHeight));
+    // Vertically centred on the same line.
+    expect(
+      tester.getCenter(signInSurface).dy,
+      moreOrLessEquals(tester.getCenter(track).dy, epsilon: 0.5),
+    );
   });
 
   group('booked-visit banner', () {

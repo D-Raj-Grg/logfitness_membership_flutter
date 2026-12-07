@@ -63,13 +63,40 @@ class WelcomeScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 const LanguageToggle(),
+                // The toggle's invisible tap area already adds 8 pt; 4 more
+                // gives a 12-pt visible gap.
                 const SizedBox(width: Brand.spaceXs),
-                TextButton(
+                // A real button, not a text link: same fill and outline as
+                // the language pill beside it, a little taller, so members
+                // find their way in at a glance in either theme.
+                FilledButton.tonalIcon(
                   key: welcomeLogInKey,
                   onPressed: () => context.go(AppRoutes.login),
-                  child: Text(l10n.welcomeLogIn),
+                  icon: const Icon(Icons.login_rounded, size: 18),
+                  label: Text(l10n.welcomeLogIn, maxLines: 1),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: scheme.secondaryContainer,
+                    foregroundColor: scheme.onSecondaryContainer,
+                    side: BorderSide(color: scheme.outline),
+                    shape: const StadiumBorder(),
+                    minimumSize: const Size(0, kWelcomeBarControlHeight),
+                    maximumSize: const Size(
+                      double.infinity,
+                      kWelcomeBarControlHeight,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Brand.spaceMd - 2,
+                    ),
+                    // Drawn 36 tall, hit-tested over 48.
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                    visualDensity: VisualDensity.standard,
+                    textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                    ),
+                  ),
                 ),
-                const SizedBox(width: Brand.spaceSm),
+                const SizedBox(width: Brand.spaceMd - 4),
               ],
             ),
           ),

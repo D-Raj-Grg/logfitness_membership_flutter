@@ -653,6 +653,15 @@
   "welcomeLanguageToEnglish": "अंग्रेजीमा बदल्नुहोस्",
   "welcomeLanguageToNepali": "नेपालीमा बदल्नुहोस्",
   "welcomeLogIn": "साइन इन",
+  "welcomeMonthShort": "{month, select, m1{जनवरी} m2{फेब्रु} m3{मार्च} m4{अप्रिल} m5{मे} m6{जुन} m7{जुलाई} m8{अगस्ट} m9{सेप्टे} m10{अक्टो} m11{नोभे} m12{डिसे} other{}}",
+  "@welcomeMonthShort": {
+    "description": "Short month on a visit-day tile (m1-m12 key).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeMonthsShort": "{count, plural, =1{महिना} other{महिना}}",
   "@welcomeMonthsShort": {
     "placeholders": {
@@ -745,6 +754,15 @@
   "welcomeWebsite": "वेबसाइट",
   "welcomeWeekday": "{day, select, sun{आइतबार} mon{सोमबार} tue{मङ्गलबार} wed{बुधबार} thu{बिहीबार} fri{शुक्रबार} sat{शनिबार} other{}}",
   "@welcomeWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWeekdayShort": "{day, select, sun{आइत} mon{सोम} tue{मङ्गल} wed{बुध} thu{बिही} fri{शुक्र} sat{शनि} other{}}",
+  "@welcomeWeekdayShort": {
+    "description": "Short weekday on a visit-day tile (sun-sat key).",
     "placeholders": {
       "day": {
         "type": "String"

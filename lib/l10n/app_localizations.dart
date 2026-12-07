@@ -1934,6 +1934,12 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get welcomeLogIn;
 
+  /// Short month on a visit-day tile (m1-m12 key).
+  ///
+  /// In en, this message translates to:
+  /// **'{month, select, m1{Jan} m2{Feb} m3{Mar} m4{Apr} m5{May} m6{Jun} m7{Jul} m8{Aug} m9{Sep} m10{Oct} m11{Nov} m12{Dec} other{}}'**
+  String welcomeMonthShort(String month);
+
   /// No description provided for @welcomeMonthsShort.
   ///
   /// In en, this message translates to:
@@ -2083,6 +2089,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{day, select, sun{Sunday} mon{Monday} tue{Tuesday} wed{Wednesday} thu{Thursday} fri{Friday} sat{Saturday} other{}}'**
   String welcomeWeekday(String day);
+
+  /// Short weekday on a visit-day tile (sun-sat key).
+  ///
+  /// In en, this message translates to:
+  /// **'{day, select, sun{Sun} mon{Mon} tue{Tue} wed{Wed} thu{Thu} fri{Fri} sat{Sat} other{}}'**
+  String welcomeWeekdayShort(String day);
 
   /// No description provided for @welcomeWhatsApp.
   ///

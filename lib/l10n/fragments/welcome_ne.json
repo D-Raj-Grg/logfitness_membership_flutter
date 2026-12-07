@@ -132,6 +132,24 @@
       }
     }
   },
+  "welcomeWeekdayShort": "{day, select, sun{आइत} mon{सोम} tue{मङ्गल} wed{बुध} thu{बिही} fri{शुक्र} sat{शनि} other{}}",
+  "@welcomeWeekdayShort": {
+    "description": "Short weekday on a visit-day tile (sun-sat key).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeMonthShort": "{month, select, m1{जनवरी} m2{फेब्रु} m3{मार्च} m4{अप्रिल} m5{मे} m6{जुन} m7{जुलाई} m8{अगस्ट} m9{सेप्टे} m10{अक्टो} m11{नोभे} m12{डिसे} other{}}",
+  "@welcomeMonthShort": {
+    "description": "Short month on a visit-day tile (m1-m12 key).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeBookIntro": "आफ्नो नाम र मोबाइल नम्बर दिएर आउने दिन छान्नुहोस्। हामी फ्रन्ट डेस्कमा तपाईंलाई पर्खिरहनेछौं।",
   "welcomeBookName": "तपाईंको नाम",
   "welcomeBookPhone": "मोबाइल नम्बर",

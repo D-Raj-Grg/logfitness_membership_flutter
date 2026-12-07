@@ -132,6 +132,24 @@
       }
     }
   },
+  "welcomeWeekdayShort": "{day, select, sun{Sun} mon{Mon} tue{Tue} wed{Wed} thu{Thu} fri{Fri} sat{Sat} other{}}",
+  "@welcomeWeekdayShort": {
+    "description": "Short weekday on a visit-day tile (sun-sat key).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeMonthShort": "{month, select, m1{Jan} m2{Feb} m3{Mar} m4{Apr} m5{May} m6{Jun} m7{Jul} m8{Aug} m9{Sep} m10{Oct} m11{Nov} m12{Dec} other{}}",
+  "@welcomeMonthShort": {
+    "description": "Short month on a visit-day tile (m1-m12 key).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeBookIntro": "Leave your name and number and pick a day. We'll expect you at the front desk.",
   "welcomeBookName": "Your name",
   "welcomeBookPhone": "Mobile number",
