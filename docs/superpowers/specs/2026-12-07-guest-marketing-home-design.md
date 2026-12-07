@@ -1,6 +1,6 @@
 # Guest marketing home — design
 
-Date: 2026-12-07 · Status: owner-reviewed, awaiting final approval
+Date: 2026-12-07 · Status: approved by owner 2026-12-07
 Repos touched: `logfitness_membership_flutter` (app), `logfitness_web` (content feed), `logfitness_saas` (visit-booking endpoint + console surfacing)
 
 ## Intent and why
@@ -130,7 +130,7 @@ Chosen: **B**, by the owner. A loses the single source of truth (the website and
 ## Open items for the owner (non-blocking for the build start)
 
 - **Photos:** there are no real gym photos on the website. The hero and "What you can train" use the existing LOG illustrations until the owner supplies photos; the feed reserves an optional `images` list so adding them later is a website-only change.
-- **Nepali copy:** Claude drafts the Nepali; the owner (or front desk) reviews it before release.
+- **Nepali copy (owner decision):** Claude writes the Nepali and double-checks it itself (a second, independent pass over every string for meaning, register and natural phrasing); no owner review step before release.
 
 ## Left to the builder
 
