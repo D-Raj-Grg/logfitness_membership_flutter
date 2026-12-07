@@ -361,7 +361,20 @@ ThemeData _build(ColorScheme scheme) {
       side: BorderSide(color: scheme.outlineVariant),
       backgroundColor: scheme.surfaceContainerLow,
       selectedColor: scheme.primary,
-      labelStyle: text.labelLarge,
+      // Selected chips fill with primary, so their label and check must flip
+      // to onPrimary; a plain labelLarge (onSurface ink) vanished on the fill
+      // in both themes.
+      checkmarkColor: scheme.onPrimary,
+      labelStyle: text.labelLarge?.copyWith(
+        color: WidgetStateColor.resolveWith((Set<WidgetState> states) {
+          if (states.contains(WidgetState.disabled)) {
+            return scheme.onSurface.withValues(alpha: 0.38);
+          }
+          return states.contains(WidgetState.selected)
+              ? scheme.onPrimary
+              : scheme.onSurface;
+        }),
+      ),
       padding: const EdgeInsets.symmetric(horizontal: Brand.spaceSm),
     ),
     snackBarTheme: SnackBarThemeData(

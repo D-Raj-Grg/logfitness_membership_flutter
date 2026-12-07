@@ -86,8 +86,7 @@ class PlansSection extends StatelessWidget {
   }
 }
 
-/// One tier with its 1 / 3 / 6 / 12-month selector. Opens on the longest
-/// term, where the savings and the "Best value" plan are.
+/// One tier with its 1 / 3 / 6 / 12-month selector. Opens on 3 months.
 class TierCard extends StatefulWidget {
   const TierCard({required this.tier, super.key});
 
@@ -98,19 +97,22 @@ class TierCard extends StatefulWidget {
 }
 
 class _TierCardState extends State<TierCard> {
-  late MarketingPlan _plan = widget.tier.plans.reduce(
-    (MarketingPlan a, MarketingPlan b) => b.months > a.months ? b : a,
-  );
+  late MarketingPlan _plan = _defaultPlan(widget.tier);
+
+  /// Cards open on 3 months (owner decision 2026-12-08); a tier without a
+  /// 3-month plan falls back to its longest term.
+  static MarketingPlan _defaultPlan(MarketingTier tier) =>
+      tier.planForMonths(3) ??
+      tier.plans.reduce(
+        (MarketingPlan a, MarketingPlan b) => b.months > a.months ? b : a,
+      );
 
   @override
   void didUpdateWidget(TierCard old) {
     super.didUpdateWidget(old);
     // A refreshed feed: keep the chosen length if the tier still has it.
     _plan =
-        widget.tier.planForMonths(_plan.months) ??
-        widget.tier.plans.reduce(
-          (MarketingPlan a, MarketingPlan b) => b.months > a.months ? b : a,
-        );
+        widget.tier.planForMonths(_plan.months) ?? _defaultPlan(widget.tier);
   }
 
   @override

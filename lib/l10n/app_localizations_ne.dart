@@ -1140,6 +1140,26 @@ class AppLocalizationsNe extends AppLocalizations {
   String get welcomeLogIn => 'साइन इन';
 
   @override
+  String welcomeMonthShort(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      'm1': 'जनवरी',
+      'm2': 'फेब्रु',
+      'm3': 'मार्च',
+      'm4': 'अप्रिल',
+      'm5': 'मे',
+      'm6': 'जुन',
+      'm7': 'जुलाई',
+      'm8': 'अगस्ट',
+      'm9': 'सेप्टे',
+      'm10': 'अक्टो',
+      'm11': 'नोभे',
+      'm12': 'डिसे',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String welcomeMonthsShort(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1259,6 +1279,21 @@ class AppLocalizationsNe extends AppLocalizations {
       'thu': 'बिहीबार',
       'fri': 'शुक्रबार',
       'sat': 'शनिबार',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String welcomeWeekdayShort(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'sun': 'आइत',
+      'mon': 'सोम',
+      'tue': 'मङ्गल',
+      'wed': 'बुध',
+      'thu': 'बिही',
+      'fri': 'शुक्र',
+      'sat': 'शनि',
       'other': '',
     });
     return '$_temp0';

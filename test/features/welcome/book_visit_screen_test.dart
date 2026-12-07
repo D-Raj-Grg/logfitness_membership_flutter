@@ -155,6 +155,15 @@ Future<List<Uri>> _pump(
 
 Finder _dayChip(DateTime day) => find.byKey(visitDayKey(day));
 
+/// The tile for [day] reports itself selected (or not) to accessibility.
+void _expectSelected(WidgetTester tester, DateTime day, bool selected) =>
+    expect(
+      tester.getSemantics(_dayChip(day)),
+      selected
+          ? containsSemantics(isSelected: true)
+          : isNot(containsSemantics(isSelected: true)),
+    );
+
 bool _submitEnabled(WidgetTester tester) =>
     tester.widget<FilledButton>(find.byKey(bookVisitSubmitKey)).onPressed !=
     null;
@@ -198,27 +207,39 @@ void main() {
 
     expect(find.text('Today'), findsOneWidget);
     expect(find.text('Tomorrow'), findsOneWidget);
-    expect(find.text('Wednesday, 9 December'), findsOneWidget);
-    // The first seven days are chips; Saturday the 12th was not returned.
-    for (final DateTime day in _days.take(7)) {
+    // Later days are short tiles: weekday, number, month.
+    expect(
+      find.descendant(of: _dayChip(_d(9)), matching: find.text('Wed')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: _dayChip(_d(9)), matching: find.text('9')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: _dayChip(_d(9)), matching: find.text('Dec')),
+      findsOneWidget,
+    );
+    // The first nine days are tiles; Saturday the 12th was not returned.
+    for (final DateTime day in _days.take(9)) {
       expect(_dayChip(day), findsOneWidget);
     }
     expect(_dayChip(_d(12)), findsNothing);
-    expect(_dayChip(_d(16)), findsNothing);
+    expect(_dayChip(_d(17)), findsNothing);
 
     // The rest are behind "More days".
     await tester.tap(find.byKey(bookVisitMoreDaysKey));
     await tester.pumpAndSettle();
-    for (final DateTime day in _days.skip(7)) {
+    for (final DateTime day in _days.skip(9)) {
       expect(find.byKey(visitMoreDayKey(day)), findsOneWidget);
     }
     expect(find.byKey(visitMoreDayKey(_d(19))), findsNothing);
     await tester.tap(find.byKey(visitMoreDayKey(_d(20))));
     await tester.pumpAndSettle();
 
-    // The picked later day now shows as a selected chip.
-    final ChoiceChip chip = tester.widget<ChoiceChip>(_dayChip(_d(20)));
-    expect(chip.selected, isTrue);
+    // The picked later day now shows as a selected tile.
+    _expectSelected(tester, _d(20), true);
+    _expectSelected(tester, _d(9), false);
   });
 
   testWidgets(
@@ -337,13 +358,23 @@ void main() {
     expect(_submitEnabled(tester), isFalse);
   });
 
-  testWidgets('Nepali day chips: आज, भोलि, then weekday + Devanagari date', (
+  testWidgets('Nepali day tiles: आज, भोलि, then short weekday + Devanagari', (
     tester,
   ) async {
     await _pump(tester, _FakeRepo(), locale: const Locale('ne'));
     expect(find.text('आज'), findsOneWidget);
     expect(find.text('भोलि'), findsOneWidget);
-    expect(find.text('बुधबार, डिसेम्बर ९'), findsOneWidget);
+    for (final String line in <String>['बुध', '९', 'डिसे']) {
+      expect(
+        find.descendant(of: _dayChip(_d(9)), matching: find.text(line)),
+        findsOneWidget,
+      );
+    }
+    // Screen readers get the full date.
+    expect(
+      tester.getSemantics(_dayChip(_d(9))),
+      containsSemantics(label: 'बुधबार, डिसेम्बर ९'),
+    );
   });
 
   testWidgets('fits a 320px phone in Nepali at 2x text', (tester) async {
@@ -502,8 +533,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('check your name'), findsOneWidget);
-    final ChoiceChip chip = tester.widget<ChoiceChip>(_dayChip(_d(9)));
-    expect(chip.selected, isTrue);
+    _expectSelected(tester, _d(9), true);
   });
 
   testWidgets('an upcoming booking is mentioned, and booking still works', (
