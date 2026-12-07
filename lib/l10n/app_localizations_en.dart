@@ -68,6 +68,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceSummaryTitle => 'Month summary';
 
   @override
+  String get authBack => 'Back';
+
+  @override
   String get authErrorInvalid => 'Card number or PIN is wrong.';
 
   @override
@@ -968,4 +971,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabProfile => 'Profile';
+
+  @override
+  String get welcomeBookVisit => 'Book a visit';
+
+  @override
+  String get welcomeLogIn => 'Log in';
+
+  @override
+  String get welcomeVisitBooked => 'Visit booked';
 }

@@ -71,6 +71,7 @@
     }
   },
   "attendanceSummaryTitle": "Month summary",
+  "authBack": "Back",
   "authErrorInvalid": "Card number or PIN is wrong.",
   "authErrorLocked": "Too many tries. Try again in {minutes, plural, =1{1 minute} other{{minutes} minutes}}.",
   "@authErrorLocked": {
@@ -570,5 +571,8 @@
   "tabClasses": "Classes",
   "tabHome": "Home",
   "tabPayments": "Payments",
-  "tabProfile": "Profile"
+  "tabProfile": "Profile",
+  "welcomeBookVisit": "Book a visit",
+  "welcomeLogIn": "Log in",
+  "welcomeVisitBooked": "Visit booked"
 }

@@ -63,6 +63,7 @@
     }
   },
   "attendanceSummaryTitle": "महिनाको सारांश",
+  "authBack": "फर्कनुहोस्",
   "authErrorInvalid": "कार्ड नम्बर वा पिन मिलेन।",
   "authErrorLocked": "धेरै पटक प्रयास भयो। {minutes, plural, =1{१ मिनेट} other{{minutes} मिनेट}} पछि फेरि प्रयास गर्नुहोस्।",
   "@authErrorLocked": {
@@ -559,5 +560,8 @@
   "tabClasses": "कक्षा",
   "tabHome": "गृह",
   "tabPayments": "भुक्तानी",
-  "tabProfile": "प्रोफाइल"
+  "tabProfile": "प्रोफाइल",
+  "welcomeBookVisit": "भ्रमण बुक गर्नुहोस्",
+  "welcomeLogIn": "लग इन",
+  "welcomeVisitBooked": "भ्रमण बुक भयो"
 }

@@ -194,6 +194,12 @@ abstract class AppLocalizations {
   /// **'Month summary'**
   String get attendanceSummaryTitle;
 
+  /// No description provided for @authBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get authBack;
+
   /// No description provided for @authErrorInvalid.
   ///
   /// In en, this message translates to:
@@ -1663,6 +1669,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get tabProfile;
+
+  /// No description provided for @welcomeBookVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a visit'**
+  String get welcomeBookVisit;
+
+  /// No description provided for @welcomeLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get welcomeLogIn;
+
+  /// No description provided for @welcomeVisitBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit booked'**
+  String get welcomeVisitBooked;
 }
 
 class _AppLocalizationsDelegate

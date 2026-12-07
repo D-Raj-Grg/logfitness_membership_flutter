@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:logfitness_membership_flutter/app/router.dart';
 import 'package:logfitness_membership_flutter/app/theme.dart';
 import 'package:logfitness_membership_flutter/data/auth/member_auth_repository.dart';
 import 'package:logfitness_membership_flutter/domain/errors/app_failure.dart';
@@ -196,7 +198,21 @@ void main() {
       await tester.tap(find.byKey(loginIdentifierFieldKey));
       await tester.pump();
       expect(find.byKey(loginKeyboardDoneKey), findsOneWidget);
-      await tester.tapAt(const Offset(6, 6));
+      // Left gutter of the body: nothing there but the screen.
+      await tester.tapAt(const Offset(6, 300));
+      await tester.pumpAndSettle();
+      expect(find.byKey(loginKeyboardDoneKey), findsNothing);
+    });
+
+    testWidgets('tapping empty space in the top bar puts the keyboard away', (
+      tester,
+    ) async {
+      await _pump(tester, _FakeAuth(const LoginOk()));
+      await tester.tap(find.byKey(loginIdentifierFieldKey));
+      await tester.pump();
+      expect(find.byKey(loginKeyboardDoneKey), findsOneWidget);
+      // Right of the back arrow: nothing but the bar.
+      await tester.tapAt(const Offset(300, 28));
       await tester.pumpAndSettle();
       expect(find.byKey(loginKeyboardDoneKey), findsNothing);
     });
@@ -395,6 +411,72 @@ void main() {
       expect(find.byKey(const ValueKey<String>('pin-dot')), findsNWidgets(3));
       expect(find.byKey(const ValueKey<String>('pin-digit')), findsNothing);
       expect(find.text('2'), findsNothing);
+    });
+  });
+
+  group('LoginScreen back affordance', () {
+    Future<void> pumpRouted(WidgetTester tester, _FakeAuth auth) async {
+      final GoRouter router = GoRouter(
+        initialLocation: AppRoutes.login,
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppRoutes.login,
+            builder: (context, state) => const LoginScreen(),
+          ),
+          GoRoute(
+            path: AppRoutes.welcome,
+            builder: (context, state) =>
+                const Scaffold(body: Text('guest-home')),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [memberAuthRepositoryProvider.overrideWithValue(auth)],
+          child: MaterialApp.router(
+            theme: appLightTheme,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a Back button leads to the guest home', (tester) async {
+      await pumpRouted(tester, _FakeAuth(const LoginOk()));
+      expect(find.byTooltip('Back'), findsOneWidget);
+      expect(find.text('guest-home'), findsNothing);
+
+      await tester.tap(find.byKey(loginBackKey));
+      await tester.pumpAndSettle();
+      expect(find.text('guest-home'), findsOneWidget);
+      expect(find.byKey(loginIdentifierFieldKey), findsNothing);
+    });
+
+    testWidgets('Back is disabled while a sign-in is in flight', (
+      tester,
+    ) async {
+      final _FakeAuth auth = _FakeAuth(const LoginInvalid())
+        ..gate = Completer<void>();
+      await pumpRouted(tester, auth);
+      await tester.enterText(find.byKey(loginIdentifierFieldKey), '0004');
+      await tester.enterText(find.byKey(loginPinFieldKey), '123456');
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(auth.calls.length, 1);
+      expect(
+        tester.widget<IconButton>(find.byKey(loginBackKey)).onPressed,
+        isNull,
+      );
+
+      auth.gate!.complete();
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<IconButton>(find.byKey(loginBackKey)).onPressed,
+        isNotNull,
+      );
     });
   });
 

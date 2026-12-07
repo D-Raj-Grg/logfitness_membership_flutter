@@ -59,10 +59,46 @@ void main() {
     );
   });
 
-  testWidgets('signed out lands on login', (tester) async {
+  testWidgets('signed out lands on the guest home, not the login', (
+    tester,
+  ) async {
     await _pump(tester, const SignedOut());
     expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byKey(loginIdentifierFieldKey), findsNothing);
+    expect(find.text('Log in'), findsOneWidget);
+    expect(find.text('Book a visit'), findsOneWidget);
+  });
+
+  testWidgets('guest home -> Log in -> back returns to the guest home', (
+    tester,
+  ) async {
+    await _pump(tester, const SignedOut());
+
+    await tester.tap(find.text('Log in'));
+    await tester.pumpAndSettle();
     expect(find.byKey(loginIdentifierFieldKey), findsOneWidget);
+    expect(find.text('Log in'), findsNothing);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(loginIdentifierFieldKey), findsNothing);
+    expect(find.text('Log in'), findsOneWidget);
+  });
+
+  testWidgets('guest home -> Book a visit -> back returns to the guest home', (
+    tester,
+  ) async {
+    await _pump(tester, const SignedOut());
+
+    await tester.tap(find.text('Book a visit'));
+    await tester.pumpAndSettle();
+    // Nested under /welcome, so the app bar offers a way back.
+    expect(find.byType(BackButton), findsOneWidget);
+    expect(find.text('Log in'), findsNothing);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Log in'), findsOneWidget);
   });
 
   testWidgets('shared widgets render', (tester) async {

@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:logfitness_membership_flutter/app/brand.dart';
+import 'package:logfitness_membership_flutter/app/router.dart';
 import 'package:logfitness_membership_flutter/app/theme.dart';
 import 'package:logfitness_membership_flutter/data/auth/member_auth_repository.dart';
 import 'package:logfitness_membership_flutter/domain/errors/app_failure.dart';
@@ -18,6 +20,7 @@ const Key loginPinFieldKey = Key('login-pin');
 const Key loginSubmitKey = Key('login-submit');
 const Key loginErrorKey = Key('login-error');
 const Key loginKeyboardDoneKey = Key('login-keyboard-done');
+const Key loginBackKey = Key('login-back');
 
 /// Which message the form shows. Deliberately coarse: wrong card, wrong PIN,
 /// unknown member and unassigned card are all [invalid] (CLAUDE.md: one
@@ -247,6 +250,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     final bool kb = _keyboardOpen;
     return Scaffold(
+      // A bare back arrow on the dark ground: the way back to the guest home
+      // for someone who opened the login by mistake. Disabled while a
+      // sign-in is in flight.
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        automaticallyImplyLeading: false,
+        // Empty space in the bar puts the keyboard away too, like the body.
+        flexibleSpace: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _dismissKeyboard,
+        ),
+        leading: IconButton(
+          key: loginBackKey,
+          icon: Icon(Icons.adaptive.arrow_back),
+          tooltip: l10n.authBack,
+          onPressed: _busy ? null : () => context.go(AppRoutes.welcome),
+        ),
+      ),
       body: GestureDetector(
         // A tap on empty space puts the keyboard away. (Taps on the fields are
         // handled by the fields first.)

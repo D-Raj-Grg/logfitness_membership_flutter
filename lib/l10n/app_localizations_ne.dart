@@ -68,6 +68,9 @@ class AppLocalizationsNe extends AppLocalizations {
   String get attendanceSummaryTitle => 'महिनाको सारांश';
 
   @override
+  String get authBack => 'फर्कनुहोस्';
+
+  @override
   String get authErrorInvalid => 'कार्ड नम्बर वा पिन मिलेन।';
 
   @override
@@ -972,4 +975,13 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get tabProfile => 'प्रोफाइल';
+
+  @override
+  String get welcomeBookVisit => 'भ्रमण बुक गर्नुहोस्';
+
+  @override
+  String get welcomeLogIn => 'लग इन';
+
+  @override
+  String get welcomeVisitBooked => 'भ्रमण बुक भयो';
 }

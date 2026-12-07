@@ -27,5 +27,6 @@
       }
     }
   },
-  "authKeyboardDone": "Done"
+  "authKeyboardDone": "Done",
+  "authBack": "Back"
 }
