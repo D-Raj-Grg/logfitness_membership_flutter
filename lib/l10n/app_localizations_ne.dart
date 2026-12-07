@@ -980,7 +980,93 @@ class AppLocalizationsNe extends AppLocalizations {
   String get welcomeBestValue => 'सबैभन्दा फाइदाजनक';
 
   @override
+  String get welcomeBookDay => 'कुन दिन आउनुहुन्छ?';
+
+  @override
+  String get welcomeBookDaysFailed => 'दिनहरू लोड गर्न सकिएन।';
+
+  @override
+  String get welcomeBookFailed =>
+      'भिजिट बुक गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस् वा हामीलाई फोन गर्नुहोस्।';
+
+  @override
+  String get welcomeBookInterest => 'रुचि भएको प्लान (ऐच्छिक)';
+
+  @override
+  String get welcomeBookInterestNone => 'अझै निश्चित छैन';
+
+  @override
+  String get welcomeBookIntro =>
+      'आफ्नो नाम र मोबाइल नम्बर दिएर आउने दिन छान्नुहोस्। हामी फ्रन्ट डेस्कमा तपाईंलाई पर्खिरहनेछौं।';
+
+  @override
+  String get welcomeBookInvalid =>
+      'कृपया नाम, नम्बर र दिन जाँचेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get welcomeBookMoreDays => 'अरू दिनहरू';
+
+  @override
+  String get welcomeBookName => 'तपाईंको नाम';
+
+  @override
+  String get welcomeBookNoDays =>
+      'अहिले बुक गर्न मिल्ने दिन छैन। कृपया हामीलाई फोन गर्नुहोस्।';
+
+  @override
+  String get welcomeBookNote => 'नोट (ऐच्छिक)';
+
+  @override
+  String get welcomeBookNoteHint =>
+      'हामीले थाहा पाउनुपर्ने कुरा, जस्तै आउन मिल्ने समय';
+
+  @override
+  String get welcomeBookOffline =>
+      'इन्टरनेट जडान छैन। नेटवर्क जाँचेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get welcomeBookPhone => 'मोबाइल नम्बर';
+
+  @override
+  String get welcomeBookPhoneHelp => '९ बाट सुरु हुने १० अङ्क';
+
+  @override
+  String get welcomeBookPhoneHint => '98XXXXXXXX';
+
+  @override
+  String get welcomeBookPhoneInvalid =>
+      '९ बाट सुरु हुने १० अङ्कको मोबाइल नम्बर लेख्नुहोस्।';
+
+  @override
+  String get welcomeBookRateLimited =>
+      'अहिले धेरै बुकिङ आइरहेका छन्। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get welcomeBookRetry => 'फेरि प्रयास गर्नुहोस्';
+
+  @override
   String get welcomeBookVisit => 'भिजिट बुक गर्नुहोस्';
+
+  @override
+  String welcomeBookedBanner(String day) {
+    return 'तपाईंको भिजिट $day का लागि बुक भएको छ';
+  }
+
+  @override
+  String get welcomeBookedDone => 'गृहपृष्ठमा फर्कनुहोस्';
+
+  @override
+  String welcomeBookedOn(String day) {
+    return '$day मा भेटौँला। पक्का गर्न फ्रन्ट डेस्कबाट फोन आउन सक्छ।';
+  }
+
+  @override
+  String get welcomeBookedQuestions =>
+      'केही सोध्नु छ? फोन वा म्यासेज गर्नुहोस्।';
+
+  @override
+  String get welcomeBookedSoon =>
+      'छिट्टै भेटौँला। पक्का गर्न फ्रन्ट डेस्कबाट फोन आउन सक्छ।';
 
   @override
   String get welcomeCall => 'फोन गर्नुहोस्';
@@ -1107,10 +1193,36 @@ class AppLocalizationsNe extends AppLocalizations {
   String get welcomeTikTok => 'TikTok';
 
   @override
+  String get welcomeToday => 'आज';
+
+  @override
+  String get welcomeTomorrow => 'भोलि';
+
+  @override
   String get welcomeTrainingTitle => 'पर्सनल ट्रेनिङ';
 
   @override
   String get welcomeVisitBooked => 'भिजिट बुक भयो';
+
+  @override
+  String welcomeVisitDate(String weekday, String day, String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      'm1': 'जनवरी',
+      'm2': 'फेब्रुअरी',
+      'm3': 'मार्च',
+      'm4': 'अप्रिल',
+      'm5': 'मे',
+      'm6': 'जुन',
+      'm7': 'जुलाई',
+      'm8': 'अगस्ट',
+      'm9': 'सेप्टेम्बर',
+      'm10': 'अक्टोबर',
+      'm11': 'नोभेम्बर',
+      'm12': 'डिसेम्बर',
+      'other': '',
+    });
+    return '$weekday, $_temp0 $day';
+  }
 
   @override
   String get welcomeVisitTitle => 'हामीलाई भेट्न आउनुहोस्';

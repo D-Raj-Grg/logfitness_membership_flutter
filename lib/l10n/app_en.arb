@@ -573,7 +573,45 @@
   "tabPayments": "Payments",
   "tabProfile": "Profile",
   "welcomeBestValue": "Best value",
+  "welcomeBookDay": "Which day will you come?",
+  "welcomeBookDaysFailed": "Couldn't load the days.",
+  "welcomeBookFailed": "Couldn't book your visit. Please try again, or call us.",
+  "welcomeBookInterest": "Plan you're interested in (optional)",
+  "welcomeBookInterestNone": "Not sure yet",
+  "welcomeBookIntro": "Leave your name and number and pick a day. We'll expect you at the front desk.",
+  "welcomeBookInvalid": "Please check your name, number and day, then try again.",
+  "welcomeBookMoreDays": "More days",
+  "welcomeBookName": "Your name",
+  "welcomeBookNoDays": "No days are open for booking right now. Please call us.",
+  "welcomeBookNote": "Note (optional)",
+  "welcomeBookNoteHint": "Anything we should know, like a good time to come",
+  "welcomeBookOffline": "No connection. Check the network and try again.",
+  "welcomeBookPhone": "Mobile number",
+  "welcomeBookPhoneHelp": "10 digits, starting with 9",
+  "welcomeBookPhoneHint": "98XXXXXXXX",
+  "welcomeBookPhoneInvalid": "Enter a 10-digit mobile number starting with 9.",
+  "welcomeBookRateLimited": "Too many bookings right now. Please try again later.",
+  "welcomeBookRetry": "Try again",
   "welcomeBookVisit": "Book a visit",
+  "welcomeBookedBanner": "You're booked for {day}",
+  "@welcomeBookedBanner": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookedDone": "Back to home",
+  "welcomeBookedOn": "We'll see you on {day}. The front desk may call to confirm.",
+  "@welcomeBookedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookedQuestions": "Questions? Call or message us.",
+  "welcomeBookedSoon": "We'll see you soon. The front desk may call to confirm.",
   "welcomeCall": "Call",
   "welcomeClock": "{period, select, earlyNight{{time} AM} morning{{time} AM} afternoon{{time} PM} evening{{time} PM} lateNight{{time} PM} other{{time}}}",
   "@welcomeClock": {
@@ -667,8 +705,25 @@
   "welcomeShopNote": "Ask at the front desk.",
   "welcomeShopTitle": "Supplement bar",
   "welcomeTikTok": "TikTok",
+  "welcomeToday": "Today",
+  "welcomeTomorrow": "Tomorrow",
   "welcomeTrainingTitle": "Personal training",
   "welcomeVisitBooked": "Visit booked",
+  "welcomeVisitDate": "{weekday}, {day} {month, select, m1{January} m2{February} m3{March} m4{April} m5{May} m6{June} m7{July} m8{August} m9{September} m10{October} m11{November} m12{December} other{}}",
+  "@welcomeVisitDate": {
+    "description": "A visit day: weekday name (already localised), day of month (already in local digits) and month key m1-m12.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeVisitTitle": "Visit us",
   "welcomeWasPrice": "Was {amount}",
   "@welcomeWasPrice": {

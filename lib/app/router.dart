@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:logfitness_membership_flutter/app/features.dart';
+import 'package:logfitness_membership_flutter/data/visit/visit_repository.dart';
 import 'package:logfitness_membership_flutter/features/attendance/attendance_screen.dart';
 import 'package:logfitness_membership_flutter/features/auth/login_screen.dart';
 import 'package:logfitness_membership_flutter/features/auth/not_member_screen.dart';
@@ -124,7 +125,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'booked',
-            builder: (context, state) => const VisitBookedScreen(),
+            builder: (context, state) => VisitBookedScreen(
+              day: parseVisitDay(state.uri.queryParameters['day']),
+            ),
           ),
         ],
       ),

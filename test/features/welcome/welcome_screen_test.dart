@@ -11,6 +11,7 @@ import 'package:logfitness_membership_flutter/app/router.dart';
 import 'package:logfitness_membership_flutter/app/theme.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
+import 'package:logfitness_membership_flutter/data/visit/visit_repository.dart';
 import 'package:logfitness_membership_flutter/features/common/skeleton_box.dart';
 import 'package:logfitness_membership_flutter/features/welcome/external_link.dart';
 import 'package:logfitness_membership_flutter/features/welcome/language_toggle.dart';
@@ -48,8 +49,9 @@ Future<_Harness> _pump(
   bool settle = true,
   DateTime? now,
   TextScaler textScaler = TextScaler.noScaling,
+  Map<String, Object> prefs = const <String, Object>{},
 }) async {
-  SharedPreferences.setMockInitialValues(<String, Object>{});
+  SharedPreferences.setMockInitialValues(prefs);
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -293,6 +295,53 @@ void main() {
       expect(size.width, greaterThanOrEqualTo(44), reason: code);
       expect(size.height, greaterThanOrEqualTo(44), reason: code);
     }
+  });
+
+  group('booked-visit banner', () {
+    testWidgets('shows an upcoming booking', (tester) async {
+      await _pump(
+        tester,
+        prefs: <String, Object>{kVisitBookedOnKey: '2026-12-08'},
+      );
+      expect(find.byKey(welcomeBookedBannerKey), findsOneWidget);
+      expect(
+        find.text("You're booked for Tuesday, 8 December"),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('still shows on the booked day itself', (tester) async {
+      await _pump(
+        tester,
+        prefs: <String, Object>{kVisitBookedOnKey: '2026-12-06'},
+      );
+      expect(find.byKey(welcomeBookedBannerKey), findsOneWidget);
+    });
+
+    testWidgets('is gone once the day has passed', (tester) async {
+      await _pump(
+        tester,
+        prefs: <String, Object>{kVisitBookedOnKey: '2026-12-05'},
+      );
+      expect(find.byKey(welcomeBookedBannerKey), findsNothing);
+    });
+
+    testWidgets('is absent with no booking', (tester) async {
+      await _pump(tester);
+      expect(find.byKey(welcomeBookedBannerKey), findsNothing);
+    });
+
+    testWidgets('reads in Nepali with Devanagari digits', (tester) async {
+      await _pump(
+        tester,
+        locale: const Locale('ne'),
+        prefs: <String, Object>{kVisitBookedOnKey: '2026-12-08'},
+      );
+      expect(
+        find.text('तपाईंको भिजिट मङ्गलबार, डिसेम्बर ८ का लागि बुक भएको छ'),
+        findsOneWidget,
+      );
+    });
   });
 
   group('openStateDetail', () {

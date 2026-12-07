@@ -6,6 +6,7 @@ import 'package:logfitness_membership_flutter/app/brand.dart';
 import 'package:logfitness_membership_flutter/app/router.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
+import 'package:logfitness_membership_flutter/data/visit/visit_repository.dart';
 import 'package:logfitness_membership_flutter/features/common/log_mark.dart';
 import 'package:logfitness_membership_flutter/features/common/skeleton_box.dart';
 import 'package:logfitness_membership_flutter/features/welcome/external_link.dart';
@@ -16,12 +17,14 @@ import 'package:logfitness_membership_flutter/features/welcome/sections/programs
 import 'package:logfitness_membership_flutter/features/welcome/sections/reviews_section.dart';
 import 'package:logfitness_membership_flutter/features/welcome/sections/shop_section.dart';
 import 'package:logfitness_membership_flutter/features/welcome/sections/visit_us_section.dart';
+import 'package:logfitness_membership_flutter/features/welcome/visit_day_label.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 const Key welcomeLogInKey = Key('welcome-log-in');
 const Key welcomeBookVisitKey = Key('welcome-book-visit');
 const Key welcomeCallKey = Key('welcome-call');
 const Key welcomeWhatsAppKey = Key('welcome-whatsapp');
+const Key welcomeBookedBannerKey = Key('welcome-booked-banner');
 
 /// The guest home (`/welcome`): the app's front door while no member is
 /// signed in. One scroll -- hero, plans & prices, what you can train, the
@@ -96,6 +99,7 @@ class _WelcomeBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          const _BookedBanner(),
           padded(HeroSection(content: content)),
           const SizedBox(height: Brand.spaceMd),
           padded(PlansSection(pricing: content.pricing)),
@@ -117,6 +121,64 @@ class _WelcomeBody extends StatelessWidget {
           const SizedBox(height: Brand.spaceMd),
           padded(VisitUsSection(gym: content.gym)),
         ],
+      ),
+    );
+  }
+}
+
+/// "You're booked for {day}" after a visit booking on this phone, until that
+/// day has passed in Kathmandu. Nothing when there is no booking.
+class _BookedBanner extends ConsumerWidget {
+  const _BookedBanner();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final DateTime? day = ref.watch(bookedVisitProvider).value;
+    final DateTime now = ref.watch(welcomeClockProvider)();
+    if (day == null || !isBookedVisitUpcoming(day, now)) {
+      return const SizedBox.shrink();
+    }
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ThemeData theme = Theme.of(context);
+    final String lang = Localizations.localeOf(context).languageCode;
+
+    return Padding(
+      key: welcomeBookedBannerKey,
+      padding: const EdgeInsets.fromLTRB(
+        Brand.gutter,
+        0,
+        Brand.gutter,
+        Brand.spaceSm + 4,
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border.all(color: theme.colorScheme.outline),
+          borderRadius: BorderRadius.circular(Brand.radiusMedium),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Brand.spaceMd,
+            vertical: Brand.spaceSm + 4,
+          ),
+          child: Row(
+            children: <Widget>[
+              Icon(
+                Icons.event_available_outlined,
+                size: 22,
+                color: theme.colorScheme.onSurface,
+              ),
+              const SizedBox(width: Brand.spaceSm + 4),
+              Expanded(
+                child: Text(
+                  l10n.welcomeBookedBanner(formatVisitDate(l10n, lang, day)),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

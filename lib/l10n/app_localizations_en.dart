@@ -976,7 +976,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBestValue => 'Best value';
 
   @override
+  String get welcomeBookDay => 'Which day will you come?';
+
+  @override
+  String get welcomeBookDaysFailed => 'Couldn\'t load the days.';
+
+  @override
+  String get welcomeBookFailed =>
+      'Couldn\'t book your visit. Please try again, or call us.';
+
+  @override
+  String get welcomeBookInterest => 'Plan you\'re interested in (optional)';
+
+  @override
+  String get welcomeBookInterestNone => 'Not sure yet';
+
+  @override
+  String get welcomeBookIntro =>
+      'Leave your name and number and pick a day. We\'ll expect you at the front desk.';
+
+  @override
+  String get welcomeBookInvalid =>
+      'Please check your name, number and day, then try again.';
+
+  @override
+  String get welcomeBookMoreDays => 'More days';
+
+  @override
+  String get welcomeBookName => 'Your name';
+
+  @override
+  String get welcomeBookNoDays =>
+      'No days are open for booking right now. Please call us.';
+
+  @override
+  String get welcomeBookNote => 'Note (optional)';
+
+  @override
+  String get welcomeBookNoteHint =>
+      'Anything we should know, like a good time to come';
+
+  @override
+  String get welcomeBookOffline =>
+      'No connection. Check the network and try again.';
+
+  @override
+  String get welcomeBookPhone => 'Mobile number';
+
+  @override
+  String get welcomeBookPhoneHelp => '10 digits, starting with 9';
+
+  @override
+  String get welcomeBookPhoneHint => '98XXXXXXXX';
+
+  @override
+  String get welcomeBookPhoneInvalid =>
+      'Enter a 10-digit mobile number starting with 9.';
+
+  @override
+  String get welcomeBookRateLimited =>
+      'Too many bookings right now. Please try again later.';
+
+  @override
+  String get welcomeBookRetry => 'Try again';
+
+  @override
   String get welcomeBookVisit => 'Book a visit';
+
+  @override
+  String welcomeBookedBanner(String day) {
+    return 'You\'re booked for $day';
+  }
+
+  @override
+  String get welcomeBookedDone => 'Back to home';
+
+  @override
+  String welcomeBookedOn(String day) {
+    return 'We\'ll see you on $day. The front desk may call to confirm.';
+  }
+
+  @override
+  String get welcomeBookedQuestions => 'Questions? Call or message us.';
+
+  @override
+  String get welcomeBookedSoon =>
+      'We\'ll see you soon. The front desk may call to confirm.';
 
   @override
   String get welcomeCall => 'Call';
@@ -1103,10 +1188,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTikTok => 'TikTok';
 
   @override
+  String get welcomeToday => 'Today';
+
+  @override
+  String get welcomeTomorrow => 'Tomorrow';
+
+  @override
   String get welcomeTrainingTitle => 'Personal training';
 
   @override
   String get welcomeVisitBooked => 'Visit booked';
+
+  @override
+  String welcomeVisitDate(String weekday, String day, String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      'm1': 'January',
+      'm2': 'February',
+      'm3': 'March',
+      'm4': 'April',
+      'm5': 'May',
+      'm6': 'June',
+      'm7': 'July',
+      'm8': 'August',
+      'm9': 'September',
+      'm10': 'October',
+      'm11': 'November',
+      'm12': 'December',
+      'other': '',
+    });
+    return '$weekday, $day $_temp0';
+  }
 
   @override
   String get welcomeVisitTitle => 'Visit us';

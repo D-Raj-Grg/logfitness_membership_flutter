@@ -562,7 +562,45 @@
   "tabPayments": "भुक्तानी",
   "tabProfile": "प्रोफाइल",
   "welcomeBestValue": "सबैभन्दा फाइदाजनक",
+  "welcomeBookDay": "कुन दिन आउनुहुन्छ?",
+  "welcomeBookDaysFailed": "दिनहरू लोड गर्न सकिएन।",
+  "welcomeBookFailed": "भिजिट बुक गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस् वा हामीलाई फोन गर्नुहोस्।",
+  "welcomeBookInterest": "रुचि भएको प्लान (ऐच्छिक)",
+  "welcomeBookInterestNone": "अझै निश्चित छैन",
+  "welcomeBookIntro": "आफ्नो नाम र मोबाइल नम्बर दिएर आउने दिन छान्नुहोस्। हामी फ्रन्ट डेस्कमा तपाईंलाई पर्खिरहनेछौं।",
+  "welcomeBookInvalid": "कृपया नाम, नम्बर र दिन जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "welcomeBookMoreDays": "अरू दिनहरू",
+  "welcomeBookName": "तपाईंको नाम",
+  "welcomeBookNoDays": "अहिले बुक गर्न मिल्ने दिन छैन। कृपया हामीलाई फोन गर्नुहोस्।",
+  "welcomeBookNote": "नोट (ऐच्छिक)",
+  "welcomeBookNoteHint": "हामीले थाहा पाउनुपर्ने कुरा, जस्तै आउन मिल्ने समय",
+  "welcomeBookOffline": "इन्टरनेट जडान छैन। नेटवर्क जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "welcomeBookPhone": "मोबाइल नम्बर",
+  "welcomeBookPhoneHelp": "९ बाट सुरु हुने १० अङ्क",
+  "welcomeBookPhoneHint": "98XXXXXXXX",
+  "welcomeBookPhoneInvalid": "९ बाट सुरु हुने १० अङ्कको मोबाइल नम्बर लेख्नुहोस्।",
+  "welcomeBookRateLimited": "अहिले धेरै बुकिङ आइरहेका छन्। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।",
+  "welcomeBookRetry": "फेरि प्रयास गर्नुहोस्",
   "welcomeBookVisit": "भिजिट बुक गर्नुहोस्",
+  "welcomeBookedBanner": "तपाईंको भिजिट {day} का लागि बुक भएको छ",
+  "@welcomeBookedBanner": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookedDone": "गृहपृष्ठमा फर्कनुहोस्",
+  "welcomeBookedOn": "{day} मा भेटौँला। पक्का गर्न फ्रन्ट डेस्कबाट फोन आउन सक्छ।",
+  "@welcomeBookedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookedQuestions": "केही सोध्नु छ? फोन वा म्यासेज गर्नुहोस्।",
+  "welcomeBookedSoon": "छिट्टै भेटौँला। पक्का गर्न फ्रन्ट डेस्कबाट फोन आउन सक्छ।",
   "welcomeCall": "फोन गर्नुहोस्",
   "welcomeClock": "{period, select, earlyNight{राति {time}} morning{बिहान {time}} afternoon{दिउँसो {time}} evening{बेलुका {time}} lateNight{राति {time}} other{{time}}}",
   "@welcomeClock": {
@@ -656,8 +694,25 @@
   "welcomeShopNote": "फ्रन्ट डेस्कमा सोध्नुहोस्।",
   "welcomeShopTitle": "सप्लिमेन्ट बार",
   "welcomeTikTok": "TikTok",
+  "welcomeToday": "आज",
+  "welcomeTomorrow": "भोलि",
   "welcomeTrainingTitle": "पर्सनल ट्रेनिङ",
   "welcomeVisitBooked": "भिजिट बुक भयो",
+  "welcomeVisitDate": "{weekday}, {month, select, m1{जनवरी} m2{फेब्रुअरी} m3{मार्च} m4{अप्रिल} m5{मे} m6{जुन} m7{जुलाई} m8{अगस्ट} m9{सेप्टेम्बर} m10{अक्टोबर} m11{नोभेम्बर} m12{डिसेम्बर} other{}} {day}",
+  "@welcomeVisitDate": {
+    "description": "A visit day: weekday name (already localised), day of month (already in local digits) and month key m1-m12.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeVisitTitle": "हामीलाई भेट्न आउनुहोस्",
   "welcomeWasPrice": "पहिले {amount}",
   "@welcomeWasPrice": {
