@@ -50,14 +50,25 @@ class WelcomeScreen extends ConsumerWidget {
           child: LogMark(size: 64, color: scheme.onSurface),
         ),
         actions: <Widget>[
-          const LanguageToggle(),
-          const SizedBox(width: Brand.spaceXs),
-          TextButton(
-            key: welcomeLogInKey,
-            onPressed: () => context.go(AppRoutes.login),
-            child: Text(l10n.welcomeLogIn),
+          // A 56-pt bar cannot grow with the text; like iOS navigation bars,
+          // its labels stop scaling at 1.3x so the toggle and Log in still
+          // fit a 320-pt phone. The body scales fully.
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.3,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                const LanguageToggle(),
+                const SizedBox(width: Brand.spaceXs),
+                TextButton(
+                  key: welcomeLogInKey,
+                  onPressed: () => context.go(AppRoutes.login),
+                  child: Text(l10n.welcomeLogIn),
+                ),
+                const SizedBox(width: Brand.spaceSm),
+              ],
+            ),
           ),
-          const SizedBox(width: Brand.spaceSm),
         ],
       ),
       body: content == null
@@ -103,6 +114,7 @@ class _WelcomeBody extends StatelessWidget {
               reviewsHref: content.gym.reviewsHref,
             ),
           ],
+          const SizedBox(height: Brand.spaceMd),
           padded(VisitUsSection(gym: content.gym)),
         ],
       ),

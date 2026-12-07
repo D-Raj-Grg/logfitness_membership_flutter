@@ -317,16 +317,16 @@ class _PriceBlock extends StatelessWidget {
                 fontWeight: FontWeight.w900,
                 letterSpacing: -0.8,
                 height: 1.1,
-                fontFeatures: const <FontFeature>[
-                  FontFeature.tabularFigures(),
-                ],
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
               ),
             ),
             if (original != null && original > plan.totalPaisa)
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Semantics(
-                  label: l10n.welcomeWasPrice(formatPrice(l10n, lang, original)),
+                  label: l10n.welcomeWasPrice(
+                    formatPrice(l10n, lang, original),
+                  ),
                   excludeSemantics: true,
                   child: Text(
                     formatPrice(l10n, lang, original),

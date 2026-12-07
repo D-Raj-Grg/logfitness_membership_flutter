@@ -562,7 +562,7 @@
   "tabPayments": "भुक्तानी",
   "tabProfile": "प्रोफाइल",
   "welcomeBestValue": "सबैभन्दा फाइदाजनक",
-  "welcomeBookVisit": "भ्रमण बुक गर्नुहोस्",
+  "welcomeBookVisit": "भिजिट बुक गर्नुहोस्",
   "welcomeCall": "फोन गर्नुहोस्",
   "welcomeClock": "{period, select, earlyNight{राति {time}} morning{बिहान {time}} afternoon{दिउँसो {time}} evening{बेलुका {time}} lateNight{राति {time}} other{{time}}}",
   "@welcomeClock": {
@@ -657,7 +657,7 @@
   "welcomeShopTitle": "सप्लिमेन्ट बार",
   "welcomeTikTok": "TikTok",
   "welcomeTrainingTitle": "पर्सनल ट्रेनिङ",
-  "welcomeVisitBooked": "भ्रमण बुक भयो",
+  "welcomeVisitBooked": "भिजिट बुक भयो",
   "welcomeVisitTitle": "हामीलाई भेट्न आउनुहोस्",
   "welcomeWasPrice": "पहिले {amount}",
   "@welcomeWasPrice": {

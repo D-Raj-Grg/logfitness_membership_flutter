@@ -6,9 +6,8 @@ import 'package:logfitness_membership_flutter/app/locale_controller.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 /// Key of the toggle's segment for [languageCode] (`'en'` / `'ne'`).
-Key languageToggleKey(String languageCode) => ValueKey<String>(
-  'language-toggle-$languageCode',
-);
+Key languageToggleKey(String languageCode) =>
+    ValueKey<String>('language-toggle-$languageCode');
 
 /// The guest home's **EN | ने** switch. Writes the same [localeProvider] the
 /// profile screen uses, so the choice persists and carries into the member
@@ -38,7 +37,8 @@ class LanguageToggle extends ConsumerWidget {
           child: AnimatedContainer(
             duration: Brand.motionFast,
             curve: Brand.motionCurve,
-            constraints: const BoxConstraints(minWidth: 40, minHeight: 32),
+            // 44 x 44: the minimum comfortable touch target.
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: Brand.spaceSm + 2),
             decoration: BoxDecoration(
@@ -58,7 +58,7 @@ class LanguageToggle extends ConsumerWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.all(2),
       decoration: ShapeDecoration(
         shape: StadiumBorder(side: BorderSide(color: scheme.outlineVariant)),
       ),
@@ -70,7 +70,11 @@ class LanguageToggle extends ConsumerWidget {
             l10n.welcomeLanguageEnglish,
             l10n.welcomeLanguageToEnglish,
           ),
-          segment('ne', l10n.welcomeLanguageNepali, l10n.welcomeLanguageToNepali),
+          segment(
+            'ne',
+            l10n.welcomeLanguageNepali,
+            l10n.welcomeLanguageToNepali,
+          ),
         ],
       ),
     );

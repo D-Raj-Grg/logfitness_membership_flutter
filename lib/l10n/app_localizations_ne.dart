@@ -980,7 +980,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get welcomeBestValue => 'सबैभन्दा फाइदाजनक';
 
   @override
-  String get welcomeBookVisit => 'भ्रमण बुक गर्नुहोस्';
+  String get welcomeBookVisit => 'भिजिट बुक गर्नुहोस्';
 
   @override
   String get welcomeCall => 'फोन गर्नुहोस्';
@@ -1110,7 +1110,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get welcomeTrainingTitle => 'पर्सनल ट्रेनिङ';
 
   @override
-  String get welcomeVisitBooked => 'भ्रमण बुक भयो';
+  String get welcomeVisitBooked => 'भिजिट बुक भयो';
 
   @override
   String get welcomeVisitTitle => 'हामीलाई भेट्न आउनुहोस्';

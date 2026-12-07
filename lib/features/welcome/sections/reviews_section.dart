@@ -37,12 +37,15 @@ class ReviewsSection extends ConsumerWidget {
           child: SectionHeader(title: l10n.welcomeReviewsTitle),
         ),
         SizedBox(
-          height: 210,
+          // Grows with the reader's text size so stars, quote and author
+          // keep their room.
+          height: MediaQuery.textScalerOf(context).scale(210),
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: Brand.gutter),
             itemCount: reviews.length,
-            separatorBuilder: (_, _) => const SizedBox(width: Brand.spaceSm + 4),
+            separatorBuilder: (_, _) =>
+                const SizedBox(width: Brand.spaceSm + 4),
             itemBuilder: (BuildContext context, int i) =>
                 SizedBox(width: cardWidth, child: _ReviewCard(reviews[i])),
           ),
@@ -94,7 +97,9 @@ class _ReviewCard extends StatelessWidget {
               children: <Widget>[
                 for (int s = 0; s < 5; s++)
                   Icon(
-                    s < review.rating ? Icons.star_rounded : Icons.star_outline_rounded,
+                    s < review.rating
+                        ? Icons.star_rounded
+                        : Icons.star_outline_rounded,
                     size: 18,
                     color: scheme.primary,
                   ),

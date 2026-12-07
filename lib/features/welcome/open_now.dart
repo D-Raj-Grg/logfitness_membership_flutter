@@ -38,8 +38,7 @@ final class ClosedNow extends OpenState {
 }
 
 /// The instant [now] on the Kathmandu wall clock, tagged UTC.
-DateTime kathmanduWallClock(DateTime now) =>
-    now.toUtc().add(kathmanduOffset);
+DateTime kathmanduWallClock(DateTime now) => now.toUtc().add(kathmanduOffset);
 
 /// `0 = Sunday ... 6 = Saturday` (the feed's convention) for a wall-clock
 /// date.
@@ -55,9 +54,7 @@ OpenState openStateAt(DateTime now, MarketingHours hours) {
       day.add(Duration(minutes: minuteOfDay));
 
   final bool openToday = hours.days.contains(feedWeekday(wall));
-  if (openToday &&
-      minute >= hours.opensMinute &&
-      minute < hours.closesMinute) {
+  if (openToday && minute >= hours.opensMinute && minute < hours.closesMinute) {
     return OpenState.open(at(midnight, hours.closesMinute));
   }
 
