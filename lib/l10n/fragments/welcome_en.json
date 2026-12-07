@@ -1,0 +1,193 @@
+{
+  "welcomeLogIn": "Sign in",
+  "welcomeBookVisit": "Book a visit",
+  "welcomeVisitBooked": "Visit booked",
+  "welcomeLanguageEnglish": "EN",
+  "welcomeLanguageNepali": "ने",
+  "welcomeLanguageToEnglish": "Switch to English",
+  "welcomeLanguageToNepali": "Switch to Nepali",
+  "welcomeOpenNow": "Open now",
+  "welcomeClosedNow": "Closed now",
+  "welcomeClosesAt": "Closes at {time}",
+  "@welcomeClosesAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensAt": "Opens at {time}",
+  "@welcomeOpensAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensTomorrowAt": "Opens tomorrow at {time}",
+  "@welcomeOpensTomorrowAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensDayAt": "Opens {day} at {time}",
+  "@welcomeOpensDayAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeClock": "{period, select, earlyNight{{time} AM} morning{{time} AM} afternoon{{time} PM} evening{{time} PM} lateNight{{time} PM} other{{time}}}",
+  "@welcomeClock": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWeekday": "{day, select, sun{Sunday} mon{Monday} tue{Tuesday} wed{Wednesday} thu{Thursday} fri{Friday} sat{Saturday} other{}}",
+  "@welcomeWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomePlansTitle": "Plans & prices",
+  "welcomePlansSubtitle": "Pick a length to see the price. Longer plans cost less each month.",
+  "welcomeMonthsShort": "{count, plural, =1{month} other{months}}",
+  "@welcomeMonthsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeCurrency": "Rs",
+  "welcomePerMonth": "{amount} / month",
+  "@welcomePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWasPrice": "Was {amount}",
+  "@welcomeWasPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBestValue": "Best value",
+  "welcomeTrainingTitle": "Personal training",
+  "welcomeFeesTitle": "One-time fees",
+  "welcomeProgramsTitle": "What you can train",
+  "welcomeShopTitle": "Supplement bar",
+  "welcomeShopNote": "Ask at the front desk.",
+  "welcomeReviewsTitle": "What members say",
+  "welcomeReviewsReadAll": "Read all on Google",
+  "welcomeRatingSemantics": "{rating} out of 5 stars",
+  "@welcomeRatingSemantics": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeVisitTitle": "Visit us",
+  "welcomeDirections": "Get directions",
+  "welcomeContactTitle": "Contact",
+  "welcomeCall": "Call",
+  "welcomeWhatsApp": "WhatsApp",
+  "welcomeLandline": "Landline",
+  "welcomeInstagram": "Instagram",
+  "welcomeTikTok": "TikTok",
+  "welcomeWebsite": "Website",
+  "welcomeOpenFailed": "Couldn't open that. Please try again.",
+  "welcomeToday": "Today",
+  "welcomeTomorrow": "Tomorrow",
+  "welcomeVisitDate": "{weekday}, {day} {month, select, m1{January} m2{February} m3{March} m4{April} m5{May} m6{June} m7{July} m8{August} m9{September} m10{October} m11{November} m12{December} other{}}",
+  "@welcomeVisitDate": {
+    "description": "A visit day: weekday name (already localised), day of month (already in local digits) and month key m1-m12.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookIntro": "Leave your name and number and pick a day. We'll expect you at the front desk.",
+  "welcomeBookName": "Your name",
+  "welcomeBookPhone": "Mobile number",
+  "welcomeBookPhoneHelp": "10 digits, starting with 9",
+  "welcomeBookPhoneInvalid": "Enter a 10-digit mobile number starting with 9.",
+  "welcomeBookDay": "Which day will you come?",
+  "welcomeBookMoreDays": "More days",
+  "welcomeBookNoDays": "No days are open for booking right now. Please call us.",
+  "welcomeBookDaysFailed": "Couldn't load the days.",
+  "welcomeBookRetry": "Try again",
+  "welcomeBookInterest": "Plan you're interested in (optional)",
+  "welcomeBookInterestNone": "Not sure yet",
+  "welcomeBookNote": "Note (optional)",
+  "welcomeBookNoteHint": "Anything we should know, like a good time to come",
+  "welcomeBookInvalid": "Please check your name, number and day, then try again.",
+  "welcomeBookRateLimited": "Too many bookings right now. Please try again later.",
+  "welcomeBookOffline": "No connection. Check the network and try again.",
+  "welcomeBookFailed": "Couldn't book your visit. Please try again, or call us.",
+  "welcomeBookedOn": "We'll see you on {day}. The front desk may call to confirm.",
+  "@welcomeBookedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookedSoon": "We'll see you soon. The front desk may call to confirm.",
+  "welcomeBookedQuestions": "Questions? Call or message us.",
+  "welcomeBookedDone": "Back to home",
+  "welcomeBookedBanner": "You're booked for {day}",
+  "@welcomeBookedBanner": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookPhoneHint": "98XXXXXXXX",
+  "welcomeBookDayGone": "That day is no longer available. Please pick another.",
+  "welcomeBookAlready": "You're already booked for {day}.",
+  "@welcomeBookAlready": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookNoteCount": "{used}/{max}",
+  "@welcomeBookNoteCount": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  }
+}

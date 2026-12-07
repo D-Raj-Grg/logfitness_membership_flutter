@@ -1,0 +1,193 @@
+{
+  "welcomeLogIn": "साइन इन",
+  "welcomeBookVisit": "भिजिट बुक गर्नुहोस्",
+  "welcomeVisitBooked": "भिजिट बुक भयो",
+  "welcomeLanguageEnglish": "EN",
+  "welcomeLanguageNepali": "ने",
+  "welcomeLanguageToEnglish": "अंग्रेजीमा बदल्नुहोस्",
+  "welcomeLanguageToNepali": "नेपालीमा बदल्नुहोस्",
+  "welcomeOpenNow": "अहिले खुला छ",
+  "welcomeClosedNow": "अहिले बन्द छ",
+  "welcomeClosesAt": "{time} मा बन्द हुन्छ",
+  "@welcomeClosesAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensAt": "{time} मा खुल्छ",
+  "@welcomeOpensAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensTomorrowAt": "भोलि {time} मा खुल्छ",
+  "@welcomeOpensTomorrowAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeOpensDayAt": "{day} {time} मा खुल्छ",
+  "@welcomeOpensDayAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeClock": "{period, select, earlyNight{राति {time}} morning{बिहान {time}} afternoon{दिउँसो {time}} evening{बेलुका {time}} lateNight{राति {time}} other{{time}}}",
+  "@welcomeClock": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWeekday": "{day, select, sun{आइतबार} mon{सोमबार} tue{मङ्गलबार} wed{बुधबार} thu{बिहीबार} fri{शुक्रबार} sat{शनिबार} other{}}",
+  "@welcomeWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomePlansTitle": "प्लान र मूल्य",
+  "welcomePlansSubtitle": "मूल्य हेर्न अवधि छान्नुहोस्। लामो अवधिको प्लानमा मासिक खर्च कम पर्छ।",
+  "welcomeMonthsShort": "{count, plural, =1{महिना} other{महिना}}",
+  "@welcomeMonthsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeCurrency": "रु",
+  "welcomePerMonth": "{amount} / महिना",
+  "@welcomePerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeWasPrice": "पहिले {amount}",
+  "@welcomeWasPrice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBestValue": "सबैभन्दा फाइदाजनक",
+  "welcomeTrainingTitle": "पर्सनल ट्रेनिङ",
+  "welcomeFeesTitle": "एक पटकको शुल्क",
+  "welcomeProgramsTitle": "तपाईं के-के तालिम गर्न सक्नुहुन्छ",
+  "welcomeShopTitle": "सप्लिमेन्ट बार",
+  "welcomeShopNote": "फ्रन्ट डेस्कमा सोध्नुहोस्।",
+  "welcomeReviewsTitle": "सदस्यहरू के भन्छन्",
+  "welcomeReviewsReadAll": "सबै Google मा पढ्नुहोस्",
+  "welcomeRatingSemantics": "५ मध्ये {rating} तारा",
+  "@welcomeRatingSemantics": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeVisitTitle": "हामीलाई भेट्न आउनुहोस्",
+  "welcomeDirections": "बाटो हेर्नुहोस्",
+  "welcomeContactTitle": "सम्पर्क",
+  "welcomeCall": "फोन गर्नुहोस्",
+  "welcomeWhatsApp": "WhatsApp",
+  "welcomeLandline": "ल्यान्डलाइन",
+  "welcomeInstagram": "Instagram",
+  "welcomeTikTok": "TikTok",
+  "welcomeWebsite": "वेबसाइट",
+  "welcomeOpenFailed": "खोल्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+  "welcomeToday": "आज",
+  "welcomeTomorrow": "भोलि",
+  "welcomeVisitDate": "{weekday}, {month, select, m1{जनवरी} m2{फेब्रुअरी} m3{मार्च} m4{अप्रिल} m5{मे} m6{जुन} m7{जुलाई} m8{अगस्ट} m9{सेप्टेम्बर} m10{अक्टोबर} m11{नोभेम्बर} m12{डिसेम्बर} other{}} {day}",
+  "@welcomeVisitDate": {
+    "description": "A visit day: weekday name (already localised), day of month (already in local digits) and month key m1-m12.",
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookIntro": "आफ्नो नाम र मोबाइल नम्बर दिएर आउने दिन छान्नुहोस्। हामी फ्रन्ट डेस्कमा तपाईंलाई पर्खिरहनेछौं।",
+  "welcomeBookName": "तपाईंको नाम",
+  "welcomeBookPhone": "मोबाइल नम्बर",
+  "welcomeBookPhoneHelp": "९ बाट सुरु हुने १० अङ्क",
+  "welcomeBookPhoneInvalid": "९ बाट सुरु हुने १० अङ्कको मोबाइल नम्बर लेख्नुहोस्।",
+  "welcomeBookDay": "कुन दिन आउनुहुन्छ?",
+  "welcomeBookMoreDays": "अरू दिनहरू",
+  "welcomeBookNoDays": "अहिले बुक गर्न मिल्ने दिन छैन। कृपया हामीलाई फोन गर्नुहोस्।",
+  "welcomeBookDaysFailed": "दिनहरू लोड गर्न सकिएन।",
+  "welcomeBookRetry": "फेरि प्रयास गर्नुहोस्",
+  "welcomeBookInterest": "रुचि भएको प्लान (ऐच्छिक)",
+  "welcomeBookInterestNone": "अझै निश्चित छैन",
+  "welcomeBookNote": "नोट (ऐच्छिक)",
+  "welcomeBookNoteHint": "हामीले थाहा पाउनुपर्ने कुरा, जस्तै आउन मिल्ने समय",
+  "welcomeBookInvalid": "कृपया नाम, नम्बर र दिन जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "welcomeBookRateLimited": "अहिले धेरै बुकिङ आइरहेका छन्। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।",
+  "welcomeBookOffline": "इन्टरनेट जडान छैन। नेटवर्क जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "welcomeBookFailed": "भिजिट बुक गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस् वा हामीलाई फोन गर्नुहोस्।",
+  "welcomeBookedOn": "{day} मा भेटौँला। पक्का गर्न फ्रन्ट डेस्कबाट फोन आउन सक्छ।",
+  "@welcomeBookedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookedSoon": "छिट्टै भेटौँला। पक्का गर्न फ्रन्ट डेस्कबाट फोन आउन सक्छ।",
+  "welcomeBookedQuestions": "केही सोध्नु छ? फोन वा म्यासेज गर्नुहोस्।",
+  "welcomeBookedDone": "गृहपृष्ठमा फर्कनुहोस्",
+  "welcomeBookedBanner": "तपाईंको भिजिट {day} का लागि बुक भएको छ",
+  "@welcomeBookedBanner": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookPhoneHint": "98XXXXXXXX",
+  "welcomeBookDayGone": "त्यो दिन अब उपलब्ध छैन। कृपया अर्को दिन छान्नुहोस्।",
+  "welcomeBookAlready": "तपाईंको भिजिट {day} का लागि पहिले नै बुक भएको छ।",
+  "@welcomeBookAlready": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookNoteCount": "{used}/{max}",
+  "@welcomeBookNoteCount": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  }
+}

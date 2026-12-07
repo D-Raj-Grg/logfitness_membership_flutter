@@ -121,10 +121,39 @@ Build and test these in `../logfitness_saas` (migrations through Supabase MCP, S
 
 ---
 
+## Guest marketing home (2026-12-07)
+
+Owner decision 2026-12-07: signed-out visitors see a bilingual guest home (prices, programs, reviews, hours, contact) and can book a visit; members log in as before. Design: `docs/superpowers/specs/2026-12-07-guest-marketing-home-design.md`. Plan: `docs/superpowers/plans/2026-12-07-guest-marketing-home.md` (Part C is this repo; Tasks 1-4 are the website feed and the `logfitness_saas` endpoint + console, in their own repos). This phase is explicitly authorised, so it may run ahead of Phases 7-8. Branch `feat/guest-marketing-home`.
+
+- [x] **Task 5 — Scope docs + guest routing.**
+  - [x] `CLAUDE.md`, `PLANNING.md` (§3 guard, §8, new §12) and this file: "marketing" lifted for signed-out visitors, guest home + visit booking + website feed described.
+  - [x] `AppRoutes.welcome` / `bookVisit` / `visitBooked`; `redirectFor`: `SignedOut` → `/welcome` (guest paths and `/login` stay put; `/splash` and `/not-member` move on), member on any pre-auth or guest path → `/home`, `PrincipalLoading` → `/splash`; nested guest routes; tests in `test/app/router_test.dart` and `test/app/app_shell_test.dart`.
+  - [x] Placeholder `/welcome` (with a visible **Log in**), `/welcome/book`, `/welcome/booked` until Tasks 7-8.
+  - [x] Back arrow on the login screen to `/welcome` (disabled while a sign-in is in flight); tap-away keeps working over the new top bar.
+  - [x] l10n fragments `welcome_*.json` and `authBack` (EN + NE).
+- [x] **Task 6 — Marketing content model + repository:**
+  - [x] `lib/data/marketing/marketing_content.dart` (`Bilingual`, `MarketingContent` and parts, `parseMarketingContent`; plan and fee amounts converted once to integer paisa; hand-written model, exception recorded in `CLAUDE.md`).
+  - [x] `marketing_content_repository.dart`: cache in `shared_preferences` key `marketing_feed_v1`, bundled `assets/marketing/content.json` fallback (asset folder registered in `pubspec.yaml`), background refresh, 10 s timeout, injectable fetcher, `marketingContentProvider`.
+  - [x] Tests for parse, schemaVersion, malformed feed, offline first launch, cache kept on garbage, watch emits, real HTTP fetch (`test/data/marketing/`).
+- [x] **Task 7 — Guest home screen:** `lib/features/welcome/` (hero + open-now pill from hours in Asia/Kathmandu, plans with 1/3/6/12-month selector, programs, supplement bar, reviews, visit us), EN | ne `LanguageToggle` on `localeProvider`, Log in, sticky bottom bar (Book a visit, Call, WhatsApp); replaces the placeholder `welcome_screen.dart`; tests for `openStateAt` and the screen. Done 2026-12-07: also `_preAuthPaths` derived from `_guestPaths`, Nepali guest "Log in" = "साइन इन" (login screen wording), CLAUDE.md feed-text exemption + sign-out lands on the guest home.
+- [x] **Task 8 — Book a visit:** `lib/data/visit/visit_repository.dart` (`GET` days, `POST` booking, `mapVisitResponse`, `isValidNepaliMobile`), `book_visit_screen.dart` and `visit_booked_screen.dart` replace the placeholders; once-only submit; "You're booked for {day}" banner on the guest home; tests. Done 2026-12-07: days fetched with `POST {action:'days'}` (live call checked); names/notes capped locally (120 / 200) so no shape-invalid request spends a slot; booked day passed as `/welcome/booked?day=YYYY-MM-DD` and kept in `shared_preferences` `visit_booked_on`; `formatVisitDate` (weekday + date, Devanagari digits in Nepali) in `visit_day_label.dart`; `todayInOrgTimezone` takes an optional `now`. Not run against production: a real booking (would create a visitor row).
+- [ ] **Task 9 — Nepali pass, full verification, release build** (plan 2026-12-07). Steps 1-5 done 2026-12-08 (1.1.0 (4) is on TestFlight, internal testing); step 6 is the owner's App Store submission and stays open.
+  - [x] 1. Read every new `ne` string (arb and feed) against English.
+  - [x] 2. Refresh the bundled snapshot (`assets/marketing/content.json`).
+  - [x] 3. `flutter analyze` + full `flutter test`.
+  - [x] 4. Simulator run: guest home, language toggle, plans, book a visit, demo-member login, sign-out back to the guest home (screenshots).
+  - [x] 5. Bump to `1.1.0+<ASC build + 1>`, build the IPA, check `supabase.co` is in the binary, upload to TestFlight: 1.1.0 (4) uploaded 2026-12-08, internal testing.
+  - [ ] 6. App Store submission: create the 1.1 version, rename the listing to "LOG Fitness", new screenshots. **Stop before this and report to the owner** (it is theirs to submit).
+
+---
+
 ## Discovered
 
 <!-- Format: - [ ] **YYYY-MM-DD** What was found and what to do about it -->
 
+- [ ] **2026-12-08** `test/domain/format/dates_test.dart` "daysUntil is zero for later today" reads the real wall clock, so it fails within about 5 minutes of Kathmandu midnight (the "later today" instant crosses into tomorrow). Inject a clock into the test (or build the instant from a fixed `now`) so it cannot flake.
+- [ ] **2026-12-08** Android system back on `/login` exits the app: the login screen has no `PopScope`, so the hardware/gesture back button skips the on-screen back arrow and the guest home beneath it. Route system back to `/welcome` (same rule as the arrow, including disabled while a sign-in is in flight) before the Android release.
+- [ ] **2026-12-08** The book-a-visit form does not scroll to its error on small screens: a submit error ("no longer available", "try again later", offline) is a line above the submit button, below the note field, and on a short screen or with the keyboard up it can be off-screen, so the guest sees nothing happen. Scroll it into view (or show it as a snackbar) when it appears.
 - [ ] **2026-11-09** `PLANNING.md` §3/§5 says the hook stamps `role: 'member'`. It does not: the deployed `custom_access_token_hook` (migration `20260905150300`) leaves `role` as PostgREST's `authenticated` and the principal is the presence of `member_id` (staff carry `staff_role`). `AppClaims.isMember` is `member_id != null && staff_role == null`. Correct the wording in PLANNING.
 - [ ] **2026-11-09** Theme tokens chosen in Phase 1 (record in `PLANNING.md` §6): Tar Road `#17181D`, Elegant Grey `#8B9096`, paper `#F4F5F6`, grey-ink `#565B62` (Elegant Grey darkened for small text on white); error red `#B3261E`/`#FFB4AB` is the only non-brand hue. No bundled font yet (web uses Anton + Inter).
 - [ ] **2026-11-09** Theme mode defaults to `system` here (staff app defaults to light).

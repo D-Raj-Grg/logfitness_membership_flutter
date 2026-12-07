@@ -81,7 +81,12 @@ String formatPlainDate(DateTime value) {
 ///
 /// Returns the same shape `PlainDateConverter` produces, so it can be handed
 /// straight to a `date` column (see `plain_date.dart`).
-DateTime todayInOrgTimezone({String timeZone = kDefaultTimezone}) {
-  final DateTime wall = _wallClock(DateTime.now(), timeZone);
+///
+/// [now] defaults to the real clock; screens with an injectable clock pass it.
+DateTime todayInOrgTimezone({
+  String timeZone = kDefaultTimezone,
+  DateTime? now,
+}) {
+  final DateTime wall = _wallClock(now ?? DateTime.now(), timeZone);
   return DateTime.utc(wall.year, wall.month, wall.day);
 }
