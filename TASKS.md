@@ -121,6 +121,23 @@ Build and test these in `../logfitness_saas` (migrations through Supabase MCP, S
 
 ---
 
+## Guest marketing home (2026-12-07)
+
+Owner decision 2026-12-07: signed-out visitors see a bilingual guest home (prices, programs, reviews, hours, contact) and can book a visit; members log in as before. Design: `docs/superpowers/specs/2026-12-07-guest-marketing-home-design.md`. Plan: `docs/superpowers/plans/2026-12-07-guest-marketing-home.md` (Part C is this repo; Tasks 1-4 are the website feed and the `logfitness_saas` endpoint + console, in their own repos). This phase is explicitly authorised, so it may run ahead of Phases 7-8. Branch `feat/guest-marketing-home`.
+
+- [x] **Task 5 — Scope docs + guest routing.**
+  - [x] `CLAUDE.md`, `PLANNING.md` (§3 guard, §8, new §12) and this file: "marketing" lifted for signed-out visitors, guest home + visit booking + website feed described.
+  - [x] `AppRoutes.welcome` / `bookVisit` / `visitBooked`; `redirectFor`: `SignedOut` → `/welcome` (guest paths and `/login` stay put; `/splash` and `/not-member` move on), member on any pre-auth or guest path → `/home`, `PrincipalLoading` → `/splash`; nested guest routes; tests in `test/app/router_test.dart` and `test/app/app_shell_test.dart`.
+  - [x] Placeholder `/welcome` (with a visible **Log in**), `/welcome/book`, `/welcome/booked` until Tasks 7-8.
+  - [x] Back arrow on the login screen to `/welcome` (disabled while a sign-in is in flight); tap-away keeps working over the new top bar.
+  - [x] l10n fragments `welcome_*.json` and `authBack` (EN + NE).
+- [ ] **Task 6 — Marketing content model + repository:** `lib/data/marketing/marketing_content.dart` (`Bilingual`, `MarketingContent`, `parseMarketingContent`, paisa as `int`), `marketing_content_repository.dart` (cache in `shared_preferences` key `marketing_feed_v1`, bundled `assets/marketing/content.json` fallback, background refresh, 10 s timeout, injectable fetcher), `marketingContentProvider`; tests for parse, schemaVersion, malformed feed, offline first launch, cache kept on garbage, watch emits.
+- [ ] **Task 7 — Guest home screen:** `lib/features/welcome/` (hero + open-now pill from hours in Asia/Kathmandu, plans with 1/3/6/12-month selector, programs, supplement bar, reviews, visit us), EN | ne `LanguageToggle` on `localeProvider`, Log in, sticky bottom bar (Book a visit, Call, WhatsApp); replaces the placeholder `welcome_screen.dart`; tests for `openStateAt` and the screen.
+- [ ] **Task 8 — Book a visit:** `lib/data/visit/visit_repository.dart` (`GET` days, `POST` booking, `mapVisitResponse`, `isValidNepaliMobile`), `book_visit_screen.dart` and `visit_booked_screen.dart` replace the placeholders; once-only submit; "You're booked for {day}" banner on the guest home; tests.
+- [ ] **Task 9 — Nepali pass, full verification, release build:** read every new `ne` string (arb and feed) against English; refresh the bundled snapshot; analyze + full tests; simulator run (guest home, language toggle, plans, book a visit, demo-member login, sign-out back to the guest home) with screenshots; bump to `1.1.0+<ASC build + 1>`, build the IPA, check `supabase.co` is in the binary, upload to TestFlight. **Stop before creating the 1.1 App Store version** and report to the owner (listing rename to "LOG Fitness" and new screenshots go with that submission).
+
+---
+
 ## Discovered
 
 <!-- Format: - [ ] **YYYY-MM-DD** What was found and what to do about it -->

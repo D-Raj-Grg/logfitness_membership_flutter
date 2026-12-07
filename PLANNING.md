@@ -49,7 +49,7 @@ Anything not in this table is undecided. Add it here before adding it to `pubspe
 - **Layer-first folders, a module inside each layer:**
   `lib/app/` (app, router, theme, brand, startup failure) · `lib/supabase/` (config, bootstrap, providers, claims, secure storage) · `lib/data/<module>/` (repositories + freezed models: auth, member, memberships, invoices, payments, classes, attendance, qr, notifications, renewal, push) · `lib/domain/` (enums, errors, formatters, validation) · `lib/features/<module>/` (screens + controllers: auth, home, card, qr, payments, classes, bookings, messages, profile).
 - **A repository is the only thing that touches `supabase`.** Widgets read providers; providers call repositories; repositories call PostgREST/RPC/functions and map to models. Every repository method runs under `guardFailures()` and surfaces an `AppFailure` (`refused, duplicate, invalid, notFound, offline, unauthenticated, unknown`).
-- **One router redirect guard**, driven by `principalProvider`: `signedOut` → `/login`; `member` → `/home`; `signedInNotMember` (valid token, no member claim: member left, org inactive, account unlinked) → a plain "ask the front desk" screen with sign-out. There is no staff branch; a staff-only token is `signedInNotMember`.
+- **One router redirect guard**, driven by `principalProvider`: `signedOut` → `/welcome` (the guest home; `/login` is one tap away and `/welcome/book`, `/welcome/booked` are guest screens too); `member` → `/home`; `signedInNotMember` (valid token, no member claim: member left, org inactive, account unlinked) → a plain "ask the front desk" screen with sign-out. There is no staff branch; a staff-only token is `signedInNotMember`.
 - **Claims** the hook stamps (`custom_access_token_hook`): `{ org_id, member_id, role: 'member', branch_ids: [home_branch_id] }`. `isMember` = `role == 'member' && member_id != null`. Malformed claims throw `MalformedClaims` and show the startup failure screen.
 - **Writes only through RPCs/functions** (§5). Members have no write policy anywhere; the app must not try.
 - **Time:** every date shown is in the org's timezone from `current_member()`, never the phone's. Plain dates (`end_date`) are dates, not instants.
@@ -152,7 +152,7 @@ Order matters: Phase 0 gates Phase 2; Phases 4–6 are ports and can run in any 
 
 ## 8. Out of scope for v1
 
-Any staff feature; online payment, card-on-file, QR/UPI payment; self-service plan change, freeze, or cancel; workout programs, exercise library, body tracking; social features, leaderboards, referrals; marketing or CRM; multi-gym selection or white-label builds; offline write queue; biometric unlock; Apple/Google Wallet pass for the card; phone-OTP login (the PIN design leaves room to add it later).
+Any staff feature; online payment, card-on-file, QR/UPI payment; self-service plan change, freeze, or cancel; workout programs, exercise library, body tracking; social features, leaderboards, referrals; CRM; marketing beyond the guest home (§12); multi-gym selection or white-label builds; offline write queue; biometric unlock; Apple/Google Wallet pass for the card; phone-OTP login (the PIN design leaves room to add it later).
 
 ---
 
@@ -187,3 +187,16 @@ Any staff feature; online payment, card-on-file, QR/UPI payment; self-service pl
 - **Attendance calendar:** `my_attendance_calendar(p_year, p_month)` → per-day `present | absent | off | holiday | none` computed in Postgres in the org timezone. `absent` = a day inside a non-cancelled membership window, not today/future, not a weekly-off day or holiday (console Settings → Gym schedule: `orgs.settings.weekly_off`, `org_holidays`), not currently frozen, with no visit.
 - **Door check-in:** the door's OLED shows a rotating QR (`LG1.<qr_id>.<code>`, code = 8-digit HMAC of the device secret over 30 s windows, server accepts ±1 window). The app scans it and calls `member_door_check_in(p_payload)`; on success the server records attendance (`method='qr'`) and queues an unlock that the door fetches from `rfid-poll` within 20 s. Only inside branch opening hours; per-member bad-code throttle. A live photo of the screen can still be relayed within ~60 s (accepted trade-off). Firmware lives in `../logfitness_saas/firmware/rfid-check-in` (v1.4.0, not yet run on hardware).
 - **Security note found on the way:** `set_org_setting` let any signed-in member change gym settings (null-unsafe owner check); fixed in `logfitness_saas` migration `20261109130100`.
+
+---
+
+## 12. Guest marketing home (2026-12-07)
+
+Decided by the owner on 2026-12-07; the full design is `docs/superpowers/specs/2026-12-07-guest-marketing-home-design.md`, the build plan `docs/superpowers/plans/2026-12-07-guest-marketing-home.md`. This lifts "marketing" from §8 for one audience only: people who are **not** signed in.
+
+- **Routing.** `redirectFor`: `SignedOut` → `/welcome` unless already on a guest path (`/welcome`, `/welcome/book`, `/welcome/booked`, `/login`); `PrincipalLoading` still holds `/splash`, so a member with a stored session never sees the guest home on cold start. A member on any pre-auth path (including the guest ones) goes to `/home`. `/welcome/book` and `/welcome/booked` are nested routes under `/welcome` so `go` leaves a back button. The login screen has a back arrow to `/welcome`.
+- **Content.** `MarketingContentRepository` reads `https://lordofgyms.com/app/content.json` (versioned, every text `{en, ne}`, prices numeric). It shows the cached copy, else the bundled `assets/marketing/content.json` snapshot, immediately, and refreshes in the background; a malformed feed or a newer `schemaVersion` never replaces a good copy. Money is paisa in `int`, formatted once at render. The feed is **not** a Supabase schema model, so its Dart model is hand-written.
+- **Booking.** The `visit-request` Edge Function (`verify_jwt` off, service-role RPC behind it; built in `logfitness_saas`) answers `GET` with the bookable days and `POST` with a booking. The app never writes a table and never learns whether a phone belongs to a member. No account, no PIN; the only thing kept on the device is an "already booked for {day}" note.
+- **Language.** The EN | ने toggle on the guest home drives the same `localeProvider`, so the choice carries into the member app.
+- **Still out of scope:** online payment, plan purchase, anything that creates a member (joining happens at the front desk), branch picker, push to guests, referral programme, an in-app editor for marketing content (the website code is the editor).
+- **Release.** Version 1.1.0 (feature release, next minor); the build number comes from App Store Connect. Android follows later; nothing here is iOS-only.
