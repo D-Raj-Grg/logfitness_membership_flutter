@@ -23,8 +23,15 @@ final externalLauncherProvider = Provider<ExternalLauncher>(
   (ref) => _launchExternally,
 );
 
-/// Opens [href] (tel:, https:) in its own app; on failure, says so in a
-/// snackbar. Never throws.
+/// The only schemes the feed may send a guest to: the dialer and the web
+/// (which covers WhatsApp, Maps and Instagram links). The feed is remote
+/// content, so anything else (`intent:`, `file:`, `javascript:`, a custom app
+/// scheme) is refused rather than handed to the OS.
+bool isOpenableExternalUri(Uri uri) =>
+    uri.scheme == 'tel' || uri.scheme == 'https';
+
+/// Opens [href] (tel:, https:) in its own app; on failure -- including any
+/// other scheme -- says so in a snackbar. Never throws.
 Future<void> openExternal(
   BuildContext context,
   WidgetRef ref,
@@ -33,7 +40,10 @@ Future<void> openExternal(
   final Uri? uri = Uri.tryParse(href);
   final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
   final String failed = AppLocalizations.of(context).welcomeOpenFailed;
-  final bool ok = uri != null && await ref.read(externalLauncherProvider)(uri);
+  final bool ok =
+      uri != null &&
+      isOpenableExternalUri(uri) &&
+      await ref.read(externalLauncherProvider)(uri);
   if (!ok) {
     messenger
       ..hideCurrentSnackBar()

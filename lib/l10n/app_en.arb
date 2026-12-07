@@ -663,7 +663,7 @@
   "welcomeLanguageNepali": "ने",
   "welcomeLanguageToEnglish": "Switch to English",
   "welcomeLanguageToNepali": "Switch to Nepali",
-  "welcomeLogIn": "Log in",
+  "welcomeLogIn": "Sign in",
   "welcomeMonthsShort": "{count, plural, =1{month} other{months}}",
   "@welcomeMonthsShort": {
     "placeholders": {

@@ -1132,7 +1132,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeLanguageToNepali => 'Switch to Nepali';
 
   @override
-  String get welcomeLogIn => 'Log in';
+  String get welcomeLogIn => 'Sign in';
 
   @override
   String welcomeMonthsShort(int count) {

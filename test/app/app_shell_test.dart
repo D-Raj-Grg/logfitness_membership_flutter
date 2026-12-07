@@ -11,6 +11,7 @@ import 'package:logfitness_membership_flutter/data/marketing/marketing_content.d
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
 import 'package:logfitness_membership_flutter/features/common/animated_count.dart';
 import 'package:logfitness_membership_flutter/features/common/status_pill.dart';
+import 'package:logfitness_membership_flutter/features/welcome/welcome_screen.dart';
 import 'package:logfitness_membership_flutter/supabase/app_claims.dart';
 import 'package:logfitness_membership_flutter/supabase/principal.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -82,24 +83,24 @@ void main() {
     await _pump(tester, const SignedOut());
     expect(find.byType(NavigationBar), findsNothing);
     expect(find.byKey(loginIdentifierFieldKey), findsNothing);
-    expect(find.text('Log in'), findsOneWidget);
+    expect(find.byKey(welcomeLogInKey), findsOneWidget);
     expect(find.text('Book a visit'), findsOneWidget);
   });
 
-  testWidgets('guest home -> Log in -> back returns to the guest home', (
+  testWidgets('guest home -> Sign in -> back returns to the guest home', (
     tester,
   ) async {
     await _pump(tester, const SignedOut());
 
-    await tester.tap(find.text('Log in'));
+    await tester.tap(find.byKey(welcomeLogInKey));
     await tester.pumpAndSettle();
     expect(find.byKey(loginIdentifierFieldKey), findsOneWidget);
-    expect(find.text('Log in'), findsNothing);
+    expect(find.byKey(welcomeLogInKey), findsNothing);
 
     await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.byKey(loginIdentifierFieldKey), findsNothing);
-    expect(find.text('Log in'), findsOneWidget);
+    expect(find.byKey(welcomeLogInKey), findsOneWidget);
   });
 
   testWidgets('guest home -> Book a visit -> back returns to the guest home', (
@@ -111,11 +112,11 @@ void main() {
     await tester.pumpAndSettle();
     // Nested under /welcome, so the app bar offers a way back.
     expect(find.byType(BackButton), findsOneWidget);
-    expect(find.text('Log in'), findsNothing);
+    expect(find.byKey(welcomeLogInKey), findsNothing);
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.text('Log in'), findsOneWidget);
+    expect(find.byKey(welcomeLogInKey), findsOneWidget);
   });
 
   testWidgets('shared widgets render', (tester) async {

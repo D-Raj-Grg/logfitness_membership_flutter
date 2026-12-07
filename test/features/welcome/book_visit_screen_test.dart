@@ -15,8 +15,8 @@ import 'package:logfitness_membership_flutter/domain/errors/app_failure.dart';
 import 'package:logfitness_membership_flutter/features/welcome/book_visit_screen.dart';
 import 'package:logfitness_membership_flutter/features/welcome/external_link.dart';
 import 'package:logfitness_membership_flutter/features/welcome/open_now.dart';
-import 'package:logfitness_membership_flutter/features/welcome/sections/hero_section.dart';
 import 'package:logfitness_membership_flutter/features/welcome/visit_booked_screen.dart';
+import 'package:logfitness_membership_flutter/features/welcome/welcome_clock.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -261,6 +261,28 @@ void main() {
     expect(repo.requests.single['interest'], tier.name.en);
   });
 
+  testWidgets('interest offers the PT packages too, by English name', (
+    tester,
+  ) async {
+    final _FakeRepo repo = _FakeRepo();
+    await _pump(tester, repo);
+    await _fillValid(tester);
+    final MarketingTier pt = _bundled.pricing.training.first;
+    expect(pt.name.en, 'Dedicated Fitness Trainer');
+
+    await tester.tap(find.byKey(bookVisitInterestKey));
+    await tester.pumpAndSettle();
+    // Memberships and PT packages are both in the list.
+    expect(find.text(_bundled.pricing.tiers.first.name.en), findsWidgets);
+    expect(find.text(pt.name.en), findsOneWidget);
+    await tester.tap(find.text(pt.name.en));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(bookVisitSubmitKey));
+    await tester.pumpAndSettle();
+
+    expect(repo.requests.single['interest'], pt.name.en);
+  });
+
   testWidgets('rate limited says try again later and stays on the form', (
     tester,
   ) async {
@@ -445,6 +467,30 @@ void main() {
     expect(find.textContaining('no longer available'), findsOneWidget);
     expect(_dayChip(_d(9)), findsNothing);
     expect(_submitEnabled(tester), isFalse);
+  });
+
+  testWidgets('picking a day clears the "no longer available" error', (
+    tester,
+  ) async {
+    final _FakeRepo repo = _FakeRepo(answer: const VisitInvalid())
+      ..daysAnswers.addAll(<VisitDaysResult>[
+        VisitDaysOk(_days),
+        VisitDaysOk(<DateTime>[
+          for (final DateTime d in _days)
+            if (d != _d(9)) d,
+        ]),
+      ]);
+    await _pump(tester, repo);
+    await _fillValid(tester);
+    await tester.tap(find.byKey(bookVisitSubmitKey));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('no longer available'), findsOneWidget);
+
+    await tester.tap(_dayChip(_d(10)));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('no longer available'), findsNothing);
+    expect(_submitEnabled(tester), isTrue);
   });
 
   testWidgets('invalid with the day still offered: check your details', (

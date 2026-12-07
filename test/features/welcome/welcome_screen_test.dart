@@ -18,6 +18,7 @@ import 'package:logfitness_membership_flutter/features/welcome/language_toggle.d
 import 'package:logfitness_membership_flutter/features/welcome/open_now.dart';
 import 'package:logfitness_membership_flutter/features/welcome/sections/hero_section.dart';
 import 'package:logfitness_membership_flutter/features/welcome/sections/plans_section.dart';
+import 'package:logfitness_membership_flutter/features/welcome/welcome_clock.dart';
 import 'package:logfitness_membership_flutter/features/welcome/welcome_screen.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -127,11 +128,11 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  testWidgets('shows Log in, Book a visit and the four tier names', (
+  testWidgets('shows Sign in, Book a visit and the four tier names', (
     tester,
   ) async {
     await _pump(tester);
-    expect(find.text('Log in'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
     expect(find.text('Book a visit'), findsOneWidget);
     for (final String name in <String>[
       'Gym',
@@ -181,7 +182,7 @@ void main() {
 
     expect(find.text('जिम + कार्डियो'), findsOneWidget);
     expect(find.text('Gym + Cardio'), findsNothing);
-    // Chrome follows: the Log in label matches the login screen's wording.
+    // Chrome follows: the Sign in label matches the login screen's wording.
     expect(find.text('साइन इन'), findsOneWidget);
     // Persisted for the next launch and the member app.
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -198,9 +199,9 @@ void main() {
     expect(find.text('रु ७,९२०'), findsOneWidget);
   });
 
-  testWidgets('tapping Log in goes to /login', (tester) async {
+  testWidgets('tapping Sign in goes to /login', (tester) async {
     await _pump(tester);
-    await tester.tap(find.text('Log in'));
+    await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
     expect(find.text('login page'), findsOneWidget);
   });
@@ -238,7 +239,7 @@ void main() {
     addTearDown(never.close);
     await _pump(tester, content: never.stream, settle: false);
     expect(find.byType(SkeletonBox), findsWidgets);
-    expect(find.text('Log in'), findsOneWidget);
+    expect(find.text('Sign in'), findsOneWidget);
     expect(find.text('Book a visit'), findsOneWidget);
     expect(find.text('Gym'), findsNothing);
   });

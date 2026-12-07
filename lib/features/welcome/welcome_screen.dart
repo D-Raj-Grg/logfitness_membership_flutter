@@ -18,6 +18,7 @@ import 'package:logfitness_membership_flutter/features/welcome/sections/reviews_
 import 'package:logfitness_membership_flutter/features/welcome/sections/shop_section.dart';
 import 'package:logfitness_membership_flutter/features/welcome/sections/visit_us_section.dart';
 import 'package:logfitness_membership_flutter/features/welcome/visit_day_label.dart';
+import 'package:logfitness_membership_flutter/features/welcome/welcome_clock.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 const Key welcomeLogInKey = Key('welcome-log-in');
@@ -29,7 +30,7 @@ const Key welcomeBookedBannerKey = Key('welcome-booked-banner');
 /// The guest home (`/welcome`): the app's front door while no member is
 /// signed in. One scroll -- hero, plans & prices, what you can train, the
 /// supplement bar, reviews, visit us -- under an app bar with the LOG mark,
-/// the EN | ने switch and **Log in**, over a sticky bar with **Book a visit**,
+/// the EN | ने switch and **Sign in**, over a sticky bar with **Book a visit**,
 /// Call and WhatsApp.
 ///
 /// Content is the website feed ([marketingContentProvider]): the cached or
@@ -54,7 +55,7 @@ class WelcomeScreen extends ConsumerWidget {
         ),
         actions: <Widget>[
           // A 56-pt bar cannot grow with the text; like iOS navigation bars,
-          // its labels stop scaling at 1.3x so the toggle and Log in still
+          // its labels stop scaling at 1.3x so the toggle and Sign in still
           // fit a 320-pt phone. The body scales fully.
           MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.3,

@@ -9,12 +9,8 @@ import 'package:logfitness_membership_flutter/data/marketing/marketing_content.d
 import 'package:logfitness_membership_flutter/features/common/log_mark.dart';
 import 'package:logfitness_membership_flutter/features/common/status_pill.dart';
 import 'package:logfitness_membership_flutter/features/welcome/open_now.dart';
+import 'package:logfitness_membership_flutter/features/welcome/welcome_clock.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
-
-/// The clock the open/closed pill reads. Tests override it.
-final welcomeClockProvider = Provider<DateTime Function()>(
-  (ref) => DateTime.now,
-);
 
 /// A wall-clock minute of the day as "9:15 PM" / "राति ९:१५".
 String formatGymClock(AppLocalizations l10n, String lang, int minuteOfDay) =>

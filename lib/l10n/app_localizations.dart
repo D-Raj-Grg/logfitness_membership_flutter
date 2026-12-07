@@ -1931,7 +1931,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeLogIn.
   ///
   /// In en, this message translates to:
-  /// **'Log in'**
+  /// **'Sign in'**
   String get welcomeLogIn;
 
   /// No description provided for @welcomeMonthsShort.

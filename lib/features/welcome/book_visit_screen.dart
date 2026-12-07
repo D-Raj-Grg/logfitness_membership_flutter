@@ -11,8 +11,8 @@ import 'package:logfitness_membership_flutter/data/visit/visit_repository.dart';
 import 'package:logfitness_membership_flutter/domain/errors/app_failure.dart';
 import 'package:logfitness_membership_flutter/domain/format/dates.dart';
 import 'package:logfitness_membership_flutter/features/welcome/open_now.dart';
-import 'package:logfitness_membership_flutter/features/welcome/sections/hero_section.dart';
 import 'package:logfitness_membership_flutter/features/welcome/visit_day_label.dart';
+import 'package:logfitness_membership_flutter/features/welcome/welcome_clock.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 const Key bookVisitNameKey = Key('book-visit-name');
@@ -200,7 +200,7 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
     final String lang = Localizations.localeOf(context).languageCode;
     final AsyncValue<VisitDaysResult> days = ref.watch(visitDaysProvider);
     final List<MarketingTier> tiers =
-        ref.watch(marketingContentProvider).value?.pricing.tiers ??
+        ref.watch(marketingContentProvider).value?.pricing.allTiers ??
         const <MarketingTier>[];
     final DateTime today = todayInOrgTimezone(
       now: ref.watch(welcomeClockProvider)(),
@@ -299,7 +299,11 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
               today: today,
               selected: _day,
               enabled: !_submitting,
-              onSelected: (DateTime day) => setState(() => _day = day),
+              onSelected: (DateTime day) => setState(() {
+                _day = day;
+                // Picking a day answers "that day is no longer available".
+                _error = null;
+              }),
             ),
             const SizedBox(height: Brand.spaceLg),
             if (tiers.isNotEmpty) ...<Widget>[
