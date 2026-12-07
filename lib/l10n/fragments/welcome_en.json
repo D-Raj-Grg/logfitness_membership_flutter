@@ -169,5 +169,25 @@
       }
     }
   },
-  "welcomeBookPhoneHint": "98XXXXXXXX"
+  "welcomeBookPhoneHint": "98XXXXXXXX",
+  "welcomeBookDayGone": "That day is no longer available. Please pick another.",
+  "welcomeBookAlready": "You're already booked for {day}.",
+  "@welcomeBookAlready": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBookNoteCount": "{used}/{max}",
+  "@welcomeBookNoteCount": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -10,6 +10,7 @@ import 'package:logfitness_membership_flutter/data/marketing/marketing_content_r
 import 'package:logfitness_membership_flutter/data/visit/visit_repository.dart';
 import 'package:logfitness_membership_flutter/domain/errors/app_failure.dart';
 import 'package:logfitness_membership_flutter/domain/format/dates.dart';
+import 'package:logfitness_membership_flutter/features/welcome/open_now.dart';
 import 'package:logfitness_membership_flutter/features/welcome/sections/hero_section.dart';
 import 'package:logfitness_membership_flutter/features/welcome/visit_day_label.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
@@ -31,6 +32,51 @@ Key visitMoreDayKey(DateTime day) =>
 
 /// How many days show as chips; the rest are behind "More days".
 const int _chipDays = 7;
+
+/// Caps a field at [max] Unicode code points (the server's unit), never
+/// splitting a grapheme. `maxLength` would count graphemes, which lets a
+/// Devanagari note grow past what the server keeps.
+class CodePointCapFormatter extends TextInputFormatter {
+  const CodePointCapFormatter(this.max);
+
+  final int max;
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final String capped = capToCodePoints(newValue.text, max);
+    if (capped == newValue.text) {
+      return newValue;
+    }
+    return TextEditingValue(
+      text: capped,
+      selection: TextSelection.collapsed(offset: capped.length),
+    );
+  }
+}
+
+/// Turns a typed, pasted or autofilled phone into the bare ten digits
+/// ([normaliseNepaliMobileInput]): `+977 981-234-5678` -> `9812345678`.
+class NepaliMobileFormatter extends TextInputFormatter {
+  const NepaliMobileFormatter();
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final String digits = normaliseNepaliMobileInput(newValue.text);
+    if (digits == newValue.text) {
+      return newValue;
+    }
+    return TextEditingValue(
+      text: digits,
+      selection: TextSelection.collapsed(offset: digits.length),
+    );
+  }
+}
 
 /// `/welcome/booked?day=YYYY-MM-DD`.
 String visitBookedLocation(DateTime day) => Uri(
@@ -65,6 +111,7 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
     super.initState();
     _name.addListener(_changed);
     _phone.addListener(_changed);
+    _note.addListener(_changed);
   }
 
   @override
@@ -113,7 +160,23 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
         }
         return;
       case VisitInvalid():
-        _fail(l10n.welcomeBookInvalid);
+        // Most often the day stopped being bookable (closing time passed, a
+        // holiday was added). Fetch the days again and, if it is gone, say
+        // that instead of "check your details".
+        ref.invalidate(visitDaysProvider);
+        final VisitDaysResult fresh = await ref.read(visitDaysProvider.future);
+        if (!mounted) {
+          return;
+        }
+        if (fresh is VisitDaysOk && !fresh.days.contains(day)) {
+          setState(() {
+            _day = null;
+            _submitting = false;
+            _error = l10n.welcomeBookDayGone;
+          });
+        } else {
+          _fail(l10n.welcomeBookInvalid);
+        }
       case VisitRateLimited():
         _fail(l10n.welcomeBookRateLimited);
       case VisitFailed(:final AppFailure failure):
@@ -142,6 +205,10 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
     final DateTime today = todayInOrgTimezone(
       now: ref.watch(welcomeClockProvider)(),
     );
+    final DateTime? booked = ref.watch(bookedVisitProvider).value;
+    final bool alreadyBooked =
+        booked != null &&
+        isBookedVisitUpcoming(booked, ref.watch(welcomeClockProvider)());
     final bool showPhoneError =
         !_phoneOk && (_phoneTouched || _phone.text.length >= 10);
 
@@ -163,6 +230,29 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+            if (alreadyBooked) ...<Widget>[
+              const SizedBox(height: Brand.spaceMd),
+              Row(
+                children: <Widget>[
+                  Icon(
+                    Icons.event_available_outlined,
+                    size: 20,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                  const SizedBox(width: Brand.spaceSm),
+                  Expanded(
+                    child: Text(
+                      l10n.welcomeBookAlready(
+                        formatVisitDate(l10n, lang, booked),
+                      ),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: Brand.spaceLg),
             TextField(
               key: bookVisitNameKey,
@@ -172,7 +262,7 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
               textInputAction: TextInputAction.next,
               autofillHints: const <String>[AutofillHints.name],
               inputFormatters: <TextInputFormatter>[
-                LengthLimitingTextInputFormatter(visitNameMaxLength),
+                CodePointCapFormatter(visitNameMaxLength),
               ],
               decoration: InputDecoration(labelText: l10n.welcomeBookName),
             ),
@@ -190,10 +280,7 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.done,
                 autofillHints: const <String>[AutofillHints.telephoneNumber],
-                inputFormatters: <TextInputFormatter>[
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(10),
-                ],
+                inputFormatters: <TextInputFormatter>[NepaliMobileFormatter()],
                 decoration: InputDecoration(
                   labelText: l10n.welcomeBookPhone,
                   hintText: l10n.welcomeBookPhoneHint,
@@ -245,13 +332,20 @@ class _BookVisitScreenState extends ConsumerState<BookVisitScreen> {
               key: bookVisitNoteKey,
               controller: _note,
               enabled: !_submitting,
-              maxLength: visitNoteMaxLength,
+              inputFormatters: const <TextInputFormatter>[
+                CodePointCapFormatter(visitNoteMaxLength),
+              ],
               maxLines: 3,
               minLines: 2,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 labelText: l10n.welcomeBookNote,
                 hintText: l10n.welcomeBookNoteHint,
+                // Counted in code points, like the cap and the server.
+                counterText: l10n.welcomeBookNoteCount(
+                  localDigits('${_note.text.runes.length}', lang),
+                  localDigits('$visitNoteMaxLength', lang),
+                ),
               ),
             ),
             const SizedBox(height: Brand.spaceMd),
@@ -310,7 +404,8 @@ class _DayPicker extends ConsumerWidget {
     final ThemeData theme = Theme.of(context);
     final String lang = Localizations.localeOf(context).languageCode;
 
-    final VisitDaysResult? result = days.value;
+    // Loading first: a retry keeps the old (failed) value while it runs.
+    final VisitDaysResult? result = days.isLoading ? null : days.value;
     if (result == null && !days.hasError) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: Brand.spaceMd),

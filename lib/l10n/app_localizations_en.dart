@@ -976,7 +976,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBestValue => 'Best value';
 
   @override
+  String welcomeBookAlready(String day) {
+    return 'You\'re already booked for $day.';
+  }
+
+  @override
   String get welcomeBookDay => 'Which day will you come?';
+
+  @override
+  String get welcomeBookDayGone =>
+      'That day is no longer available. Please pick another.';
 
   @override
   String get welcomeBookDaysFailed => 'Couldn\'t load the days.';
@@ -1011,6 +1020,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeBookNote => 'Note (optional)';
+
+  @override
+  String welcomeBookNoteCount(String used, String max) {
+    return '$used/$max';
+  }
 
   @override
   String get welcomeBookNoteHint =>

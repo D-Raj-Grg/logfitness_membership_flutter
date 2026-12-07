@@ -1676,11 +1676,23 @@ abstract class AppLocalizations {
   /// **'Best value'**
   String get welcomeBestValue;
 
+  /// No description provided for @welcomeBookAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already booked for {day}.'**
+  String welcomeBookAlready(String day);
+
   /// No description provided for @welcomeBookDay.
   ///
   /// In en, this message translates to:
   /// **'Which day will you come?'**
   String get welcomeBookDay;
+
+  /// No description provided for @welcomeBookDayGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That day is no longer available. Please pick another.'**
+  String get welcomeBookDayGone;
 
   /// No description provided for @welcomeBookDaysFailed.
   ///
@@ -1741,6 +1753,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note (optional)'**
   String get welcomeBookNote;
+
+  /// No description provided for @welcomeBookNoteCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{used}/{max}'**
+  String welcomeBookNoteCount(String used, String max);
 
   /// No description provided for @welcomeBookNoteHint.
   ///

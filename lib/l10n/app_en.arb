@@ -573,7 +573,16 @@
   "tabPayments": "Payments",
   "tabProfile": "Profile",
   "welcomeBestValue": "Best value",
+  "welcomeBookAlready": "You're already booked for {day}.",
+  "@welcomeBookAlready": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeBookDay": "Which day will you come?",
+  "welcomeBookDayGone": "That day is no longer available. Please pick another.",
   "welcomeBookDaysFailed": "Couldn't load the days.",
   "welcomeBookFailed": "Couldn't book your visit. Please try again, or call us.",
   "welcomeBookInterest": "Plan you're interested in (optional)",
@@ -584,6 +593,17 @@
   "welcomeBookName": "Your name",
   "welcomeBookNoDays": "No days are open for booking right now. Please call us.",
   "welcomeBookNote": "Note (optional)",
+  "welcomeBookNoteCount": "{used}/{max}",
+  "@welcomeBookNoteCount": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeBookNoteHint": "Anything we should know, like a good time to come",
   "welcomeBookOffline": "No connection. Check the network and try again.",
   "welcomeBookPhone": "Mobile number",

@@ -980,7 +980,16 @@ class AppLocalizationsNe extends AppLocalizations {
   String get welcomeBestValue => 'सबैभन्दा फाइदाजनक';
 
   @override
+  String welcomeBookAlready(String day) {
+    return 'तपाईंको भिजिट $day का लागि पहिले नै बुक भएको छ।';
+  }
+
+  @override
   String get welcomeBookDay => 'कुन दिन आउनुहुन्छ?';
+
+  @override
+  String get welcomeBookDayGone =>
+      'त्यो दिन अब उपलब्ध छैन। कृपया अर्को दिन छान्नुहोस्।';
 
   @override
   String get welcomeBookDaysFailed => 'दिनहरू लोड गर्न सकिएन।';
@@ -1015,6 +1024,11 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get welcomeBookNote => 'नोट (ऐच्छिक)';
+
+  @override
+  String welcomeBookNoteCount(String used, String max) {
+    return '$used/$max';
+  }
 
   @override
   String get welcomeBookNoteHint =>

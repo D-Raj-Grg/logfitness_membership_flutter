@@ -144,15 +144,62 @@ void main() {
         ),
         isA<VisitInvalid>(),
       );
-      expect(
-        await repo.requestVisit(
-          fullName: 'Ram',
-          phone: '9812345678',
-          visitOn: day,
-          note: 'n' * (visitNoteMaxLength + 1),
-        ),
-        isA<VisitInvalid>(),
+    });
+
+    test('a long note is trimmed to the cap, not refused', () async {
+      final _CapturingRepo repo = _CapturingRepo();
+      // 150 Devanagari graphemes, 300 code points.
+      final String note = 'कि' * 150;
+      final VisitRequestResult r = await repo.requestVisit(
+        fullName: 'राम थापा',
+        phone: '9812345678',
+        visitOn: DateTime.utc(2026, 12, 8),
+        note: note,
       );
+      expect(r, isA<VisitRequested>());
+      final String sent = repo.body!['note']! as String;
+      expect(sent.runes.length, visitNoteMaxLength);
+      expect(note.startsWith(sent), isTrue);
+    });
+
+    test('a 120-code-point Devanagari name is accepted', () async {
+      final _CapturingRepo repo = _CapturingRepo();
+      final VisitRequestResult r = await repo.requestVisit(
+        fullName: 'कि' * 60,
+        phone: '9812345678',
+        visitOn: DateTime.utc(2026, 12, 8),
+      );
+      expect(r, isA<VisitRequested>());
+    });
+  });
+
+  group('capToCodePoints', () {
+    test('counts code points and never splits a grapheme', () {
+      expect(capToCodePoints('abc', 5), 'abc');
+      expect(capToCodePoints('abcdef', 3), 'abc');
+      // 'कि' is one grapheme of two code points: a cap of 3 keeps one.
+      expect(capToCodePoints('किकि', 3), 'कि');
+      expect(capToCodePoints('😀😀', 1), '😀');
+    });
+  });
+
+  group('normaliseNepaliMobileInput', () {
+    test('strips prefixes, separators and a trunk zero', () {
+      expect(normaliseNepaliMobileInput('+977 9812345678'), '9812345678');
+      expect(normaliseNepaliMobileInput('9779812345678'), '9812345678');
+      expect(normaliseNepaliMobileInput('009779812345678'), '9812345678');
+      expect(normaliseNepaliMobileInput('981-234-5678'), '9812345678');
+      expect(normaliseNepaliMobileInput('981 234 5678'), '9812345678');
+      expect(normaliseNepaliMobileInput('09812345678'), '9812345678');
+      expect(normaliseNepaliMobileInput('+977-981-234-5678'), '9812345678');
+    });
+
+    test('leaves a plain or partly typed number alone, capped at ten', () {
+      expect(normaliseNepaliMobileInput('9812345678'), '9812345678');
+      expect(normaliseNepaliMobileInput('977'), '977');
+      expect(normaliseNepaliMobileInput('9771234567'), '9771234567');
+      expect(normaliseNepaliMobileInput('98123456789'), '9812345678');
+      expect(normaliseNepaliMobileInput(''), '');
     });
   });
 
@@ -200,4 +247,17 @@ class _NoClient implements SupabaseClient {
   @override
   dynamic noSuchMethod(Invocation invocation) =>
       throw StateError('network must not be reached');
+}
+
+/// Answers every booking with ok, keeping the body it would have sent.
+class _CapturingRepo extends SupabaseVisitRepository {
+  _CapturingRepo() : super(_NoClient());
+
+  Map<String, Object?>? body;
+
+  @override
+  Future<VisitRequestResult> send(Map<String, Object?> body) async {
+    this.body = body;
+    return VisitRequested(parseVisitDay(body['visit_on']! as String)!);
+  }
 }

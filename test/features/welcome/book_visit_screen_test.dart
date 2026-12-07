@@ -41,16 +41,28 @@ final List<DateTime> _days = <DateTime>[
 ];
 
 class _FakeRepo implements VisitRepository {
-  _FakeRepo({VisitDaysResult? days, this.answer}) : _daysResult = days;
+  _FakeRepo({VisitDaysResult? days, this.answer})
+    : daysAnswers = <Object>[?days];
 
-  final VisitDaysResult? _daysResult;
+  /// Answers for successive [fetchDays] calls: a [VisitDaysResult] or a
+  /// [Completer] of one. When it runs out, every call answers [_days].
+  final List<Object> daysAnswers;
+  int daysCalls = 0;
   VisitRequestResult? answer;
   Completer<VisitRequestResult>? gate;
   final List<Map<String, Object?>> requests = <Map<String, Object?>>[];
 
   @override
-  Future<VisitDaysResult> fetchDays() async =>
-      _daysResult ?? VisitDaysOk(_days);
+  Future<VisitDaysResult> fetchDays() {
+    daysCalls++;
+    if (daysAnswers.isEmpty) {
+      return Future<VisitDaysResult>.value(VisitDaysOk(_days));
+    }
+    final Object next = daysAnswers.removeAt(0);
+    return next is Completer<VisitDaysResult>
+        ? next.future
+        : Future<VisitDaysResult>.value(next as VisitDaysResult);
+  }
 
   @override
   Future<VisitRequestResult> requestVisit({
@@ -80,8 +92,9 @@ Future<List<Uri>> _pump(
   Locale locale = const Locale('en'),
   Size size = const Size(400, 1400),
   TextScaler textScaler = TextScaler.noScaling,
+  Map<String, Object> prefs = const <String, Object>{},
 }) async {
-  SharedPreferences.setMockInitialValues(<String, Object>{});
+  SharedPreferences.setMockInitialValues(prefs);
   final List<Uri> launched = <Uri>[];
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -341,5 +354,134 @@ void main() {
     await tester.tap(find.byKey(visitBookedDoneKey));
     await tester.pumpAndSettle();
     expect(find.text('home page'), findsOneWidget);
+  });
+
+  testWidgets('a 150-grapheme Devanagari note books', (tester) async {
+    final _FakeRepo repo = _FakeRepo();
+    await _pump(tester, repo);
+    await _fillValid(tester);
+    final String note = 'कि' * 150; // 300 code points
+    await tester.enterText(find.byKey(bookVisitNoteKey), note);
+    await tester.pump();
+    expect(_submitEnabled(tester), isTrue);
+    await tester.tap(find.byKey(bookVisitSubmitKey));
+    await tester.pumpAndSettle();
+
+    final String sent = repo.requests.single['note']! as String;
+    expect(sent.runes.length, lessThanOrEqualTo(visitNoteMaxLength));
+    expect(note.startsWith(sent), isTrue);
+    expect(find.byType(VisitBookedScreen), findsOneWidget);
+  });
+
+  testWidgets('the name field stops at the code-point limit', (tester) async {
+    await _pump(tester, _FakeRepo());
+    await tester.enterText(find.byKey(bookVisitNameKey), 'कि' * 100);
+    await tester.pump();
+    final TextField field = tester.widget<TextField>(
+      find.byKey(bookVisitNameKey),
+    );
+    expect(
+      field.controller!.text.runes.length,
+      lessThanOrEqualTo(visitNameMaxLength),
+    );
+  });
+
+  for (final (String typed, String label) in <(String, String)>[
+    ('+977 9812345678', '+977'),
+    ('9779812345678', '977'),
+    ('009779812345678', '00977'),
+    ('981-234-5678', 'dashes'),
+    ('981 234 5678', 'spaces'),
+  ]) {
+    testWidgets('a pasted number with $label becomes the ten digits', (
+      tester,
+    ) async {
+      final _FakeRepo repo = _FakeRepo();
+      await _pump(tester, repo);
+      await tester.enterText(find.byKey(bookVisitNameKey), 'Ram Thapa');
+      await tester.enterText(find.byKey(bookVisitPhoneKey), typed);
+      await tester.tap(_dayChip(_d(9)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(bookVisitSubmitKey));
+      await tester.pumpAndSettle();
+      expect(repo.requests.single['phone'], '9812345678');
+    });
+  }
+
+  testWidgets('retrying the days shows loading, then the days', (tester) async {
+    final Completer<VisitDaysResult> second = Completer<VisitDaysResult>();
+    final _FakeRepo repo = _FakeRepo(
+      days: const VisitDaysFailed(AppFailure(FailureKind.offline, 'offline')),
+    )..daysAnswers.add(second);
+    await _pump(tester, repo);
+
+    await tester.tap(find.byKey(bookVisitDaysRetryKey));
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byKey(bookVisitDaysRetryKey), findsNothing);
+
+    second.complete(VisitDaysOk(_days));
+    await tester.pumpAndSettle();
+    expect(_dayChip(_d(9)), findsOneWidget);
+  });
+
+  testWidgets('invalid because the day went away: says so and clears it', (
+    tester,
+  ) async {
+    final _FakeRepo repo = _FakeRepo(answer: const VisitInvalid())
+      ..daysAnswers.addAll(<VisitDaysResult>[
+        VisitDaysOk(_days),
+        VisitDaysOk(<DateTime>[
+          for (final DateTime d in _days)
+            if (d != _d(9)) d,
+        ]),
+      ]);
+    await _pump(tester, repo);
+    await _fillValid(tester);
+    await tester.tap(find.byKey(bookVisitSubmitKey));
+    await tester.pumpAndSettle();
+
+    expect(repo.daysCalls, 2);
+    expect(find.textContaining('no longer available'), findsOneWidget);
+    expect(_dayChip(_d(9)), findsNothing);
+    expect(_submitEnabled(tester), isFalse);
+  });
+
+  testWidgets('invalid with the day still offered: check your details', (
+    tester,
+  ) async {
+    await _pump(tester, _FakeRepo(answer: const VisitInvalid()));
+    await _fillValid(tester);
+    await tester.tap(find.byKey(bookVisitSubmitKey));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('check your name'), findsOneWidget);
+    final ChoiceChip chip = tester.widget<ChoiceChip>(_dayChip(_d(9)));
+    expect(chip.selected, isTrue);
+  });
+
+  testWidgets('an upcoming booking is mentioned, and booking still works', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      _FakeRepo(),
+      prefs: <String, Object>{kVisitBookedOnKey: '2026-12-08'},
+    );
+    expect(
+      find.text("You're already booked for Tuesday, 8 December."),
+      findsOneWidget,
+    );
+    await _fillValid(tester);
+    expect(_submitEnabled(tester), isTrue);
+  });
+
+  testWidgets('a past booking is not mentioned', (tester) async {
+    await _pump(
+      tester,
+      _FakeRepo(),
+      prefs: <String, Object>{kVisitBookedOnKey: '2026-12-01'},
+    );
+    expect(find.textContaining('already booked'), findsNothing);
   });
 }
