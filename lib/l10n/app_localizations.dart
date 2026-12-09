@@ -230,11 +230,11 @@ abstract class AppLocalizations {
   /// **'Couldn\'t sign in right now. Please try again.'**
   String get authErrorUnknown;
 
-  /// No description provided for @authForgotPin.
+  /// No description provided for @authForgotPinButton.
   ///
   /// In en, this message translates to:
-  /// **'Forgot your PIN? Ask the front desk.'**
-  String get authForgotPin;
+  /// **'Forgot your PIN?'**
+  String get authForgotPinButton;
 
   /// No description provided for @authIdentifierInvalid.
   ///
@@ -1417,6 +1417,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total paid'**
   String get paymentsTotalPaid;
+
+  /// No description provided for @pinResetBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get pinResetBack;
+
+  /// No description provided for @pinResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your card number or phone. We\'ll let the front desk know.'**
+  String get pinResetBody;
+
+  /// No description provided for @pinResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send. Check your connection and try again.'**
+  String get pinResetFailed;
+
+  /// No description provided for @pinResetNoSms.
+  ///
+  /// In en, this message translates to:
+  /// **'No SMS? Visit reception with your card.'**
+  String get pinResetNoSms;
+
+  /// No description provided for @pinResetRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Try again later or visit reception.'**
+  String get pinResetRateLimited;
+
+  /// No description provided for @pinResetSentDeskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The front desk has your request. Visit reception with your card or photo ID to get a new PIN — they may also text it to you.'**
+  String get pinResetSentDeskBody;
+
+  /// No description provided for @pinResetSentDeskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get pinResetSentDeskTitle;
+
+  /// No description provided for @pinResetSentSmsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If this matches a member, we\'ll text a new PIN to the phone registered with the gym. It can take a few minutes.'**
+  String get pinResetSentSmsBody;
+
+  /// No description provided for @pinResetSentSmsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your messages'**
+  String get pinResetSentSmsTitle;
+
+  /// No description provided for @pinResetSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Request new PIN'**
+  String get pinResetSubmit;
+
+  /// No description provided for @pinResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a new PIN'**
+  String get pinResetTitle;
 
   /// No description provided for @profileBranch.
   ///
