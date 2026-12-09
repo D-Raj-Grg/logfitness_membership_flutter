@@ -147,6 +147,15 @@ Owner decision 2026-12-07: signed-out visitors see a bilingual guest home (price
 
 ---
 
+## Forgot PIN (2026-12-09)
+
+Backend: saas `feat/pin-reset` (Edge Function `pin-reset`, live). Spec in the saas repo `docs/superpowers/specs/2026-12-09-pin-reset-design.md`.
+
+- [x] `PinResetRepository` (`pin-reset` function; mode sms/desk, rate limited, failed). Tests.
+- [x] Login: "Forgot your PIN?" opens a sheet (prefilled card/phone, same validation), result states for SMS / desk, rate limit, failure; en + ne strings. Widget tests.
+- [ ] Simulator / device check (light + dark, keyboard) against prod with an unknown number.
+- [ ] Ship in 1.2 after 1.1 clears review; refresh the login screenshot.
+
 ## Discovered
 
 <!-- Format: - [ ] **YYYY-MM-DD** What was found and what to do about it -->
