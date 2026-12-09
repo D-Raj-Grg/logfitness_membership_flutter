@@ -2,7 +2,7 @@ name: logfitness_membership_flutter
 description: "LOG Fitness — the members' app for Lord of Gyms, over the same Supabase project as the console and Gym Tross."
 publish_to: 'none'
 
-version: 1.1.0+6
+version: 1.3.0+7
 
 environment:
   sdk: ^3.10.7

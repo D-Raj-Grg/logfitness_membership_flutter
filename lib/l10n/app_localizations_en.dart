@@ -97,7 +97,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t sign in right now. Please try again.';
 
   @override
-  String get authForgotPin => 'Forgot your PIN? Ask the front desk.';
+  String get authForgotPinButton => 'Forgot your PIN?';
 
   @override
   String get authIdentifierInvalid =>
@@ -836,6 +836,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentsTotalPaid => 'Total paid';
+
+  @override
+  String get pinResetBack => 'Back to sign in';
+
+  @override
+  String get pinResetBody =>
+      'Enter your card number or phone. We\'ll let the front desk know.';
+
+  @override
+  String get pinResetFailed =>
+      'Couldn\'t send. Check your connection and try again.';
+
+  @override
+  String get pinResetNoSms => 'No SMS? Visit reception with your card.';
+
+  @override
+  String get pinResetRateLimited =>
+      'Too many requests. Try again later or visit reception.';
+
+  @override
+  String get pinResetSentDeskBody =>
+      'The front desk has your request. Visit reception with your card or photo ID to get a new PIN — they may also text it to you.';
+
+  @override
+  String get pinResetSentDeskTitle => 'Request sent';
+
+  @override
+  String get pinResetSentSmsBody =>
+      'If this matches a member, we\'ll text a new PIN to the phone registered with the gym. It can take a few minutes.';
+
+  @override
+  String get pinResetSentSmsTitle => 'Check your messages';
+
+  @override
+  String get pinResetSubmit => 'Request new PIN';
+
+  @override
+  String get pinResetTitle => 'Get a new PIN';
 
   @override
   String get profileBranch => 'Home branch';

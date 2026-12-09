@@ -97,7 +97,7 @@ class AppLocalizationsNe extends AppLocalizations {
       'अहिले साइन इन गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
 
   @override
-  String get authForgotPin => 'पिन बिर्सनुभयो? फ्रन्ट डेस्कलाई सोध्नुहोस्।';
+  String get authForgotPinButton => 'पिन बिर्सनुभयो?';
 
   @override
   String get authIdentifierInvalid =>
@@ -840,6 +840,44 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get paymentsTotalPaid => 'कुल भुक्तानी';
+
+  @override
+  String get pinResetBack => 'साइन इनमा फर्कनुहोस्';
+
+  @override
+  String get pinResetBody =>
+      'आफ्नो कार्ड नम्बर वा फोन नम्बर राख्नुहोस्। हामी फ्रन्ट डेस्कलाई जानकारी दिन्छौं।';
+
+  @override
+  String get pinResetFailed =>
+      'पठाउन सकिएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get pinResetNoSms => 'SMS आएन? आफ्नो कार्ड लिएर रिसेप्सनमा आउनुहोस्।';
+
+  @override
+  String get pinResetRateLimited =>
+      'धेरै पटक अनुरोध भयो। केही समयपछि फेरि प्रयास गर्नुहोस् वा रिसेप्सनमा आउनुहोस्।';
+
+  @override
+  String get pinResetSentDeskBody =>
+      'फ्रन्ट डेस्कले तपाईंको अनुरोध पाएको छ। नयाँ पिन लिन आफ्नो कार्ड वा फोटो भएको परिचयपत्र लिएर रिसेप्सनमा आउनुहोस् — उहाँहरूले पिन SMS पनि गरिदिन सक्नुहुन्छ।';
+
+  @override
+  String get pinResetSentDeskTitle => 'अनुरोध पठाइयो';
+
+  @override
+  String get pinResetSentSmsBody =>
+      'यो नम्बर कुनै सदस्यसँग मिलेमा, जिममा दर्ता भएको फोनमा नयाँ पिन SMS गरिनेछ। आइपुग्न केही मिनेट लाग्न सक्छ।';
+
+  @override
+  String get pinResetSentSmsTitle => 'म्यासेज हेर्नुहोस्';
+
+  @override
+  String get pinResetSubmit => 'नयाँ पिन माग्नुहोस्';
+
+  @override
+  String get pinResetTitle => 'नयाँ पिन लिनुहोस्';
 
   @override
   String get profileBranch => 'मुख्य शाखा';

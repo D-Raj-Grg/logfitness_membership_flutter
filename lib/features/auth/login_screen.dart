@@ -11,6 +11,7 @@ import 'package:logfitness_membership_flutter/app/theme.dart';
 import 'package:logfitness_membership_flutter/data/auth/member_auth_repository.dart';
 import 'package:logfitness_membership_flutter/domain/errors/app_failure.dart';
 import 'package:logfitness_membership_flutter/features/common/log_mark.dart';
+import 'package:logfitness_membership_flutter/features/auth/forgot_pin_sheet.dart';
 import 'package:logfitness_membership_flutter/features/auth/pin_boxes.dart';
 import 'package:logfitness_membership_flutter/features/auth/screen_security.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
@@ -21,6 +22,7 @@ const Key loginSubmitKey = Key('login-submit');
 const Key loginErrorKey = Key('login-error');
 const Key loginKeyboardDoneKey = Key('login-keyboard-done');
 const Key loginBackKey = Key('login-back');
+const Key loginForgotPinKey = Key('login-forgot-pin');
 
 /// Which message the form shows. Deliberately coarse: wrong card, wrong PIN,
 /// unknown member and unassigned card are all [invalid] (CLAUDE.md: one
@@ -413,12 +415,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     : Text(l10n.authSignIn),
                               ),
                             ),
-                            const SizedBox(height: Brand.spaceLg),
-                            Text(
-                              l10n.authForgotPin,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: scheme.onSurfaceVariant,
+                            const SizedBox(height: Brand.spaceMd),
+                            Center(
+                              child: TextButton(
+                                key: loginForgotPinKey,
+                                onPressed: _busy
+                                    ? null
+                                    : () {
+                                        _dismissKeyboard();
+                                        showForgotPinSheet(
+                                          context,
+                                          initialIdentifier: _identifier.text
+                                              .trim(),
+                                        );
+                                      },
+                                style: TextButton.styleFrom(
+                                  foregroundColor: scheme.onSurfaceVariant,
+                                  minimumSize: const Size(0, 44),
+                                ),
+                                child: Text(l10n.authForgotPinButton),
                               ),
                             ),
                           ],
