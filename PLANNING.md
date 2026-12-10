@@ -200,3 +200,12 @@ Decided by the owner on 2026-12-07; the full design is `docs/superpowers/specs/2
 - **Language.** The EN | ने toggle on the guest home drives the same `localeProvider`, so the choice carries into the member app.
 - **Still out of scope:** online payment, plan purchase, anything that creates a member (joining happens at the front desk), branch picker, push to guests, referral programme, an in-app editor for marketing content (the website code is the editor).
 - **Release.** Version 1.1.0 (feature release, next minor); the build number comes from App Store Connect. Android follows later; nothing here is iOS-only.
+
+---
+
+## 13. Gym info and "Update available" (2026-12-11)
+
+- **Gym info** (`/gym-info`, pushed over the tabs from Home and Profile) reuses the guest home's feed and sections without anything for visitors: no sign in, booking, tagline, reviews, joining fees or language switch. Plans are behind `kGymInfoShowPrices` (`lib/app/features.dart`), off until the website's prices match `membership_plans`.
+- **Update check** (`lib/data/update/`, `lib/features/update/`): anonymous GETs only. iOS reads Apple's iTunes Lookup (`country=np`, then the default storefront); Android reads GitHub's latest release of this public repo. The links opened are constants (the App Store page; the stable APK link). No self-installing.
+- **Android release contract:** tag `android-<version>-<build>`, asset `lord-of-gyms.apk`, marked latest. A build uploaded only in the console (Settings → Member app) is not seen by the check.
+- The dialog appears only on the Home tab with nothing over it, at most once a day per version; Profile always shows the state and a manual check.
