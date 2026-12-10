@@ -1580,6 +1580,12 @@ abstract class AppLocalizations {
   /// **'Phone'**
   String get profilePhone;
 
+  /// No description provided for @profilePhotoAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and scale'**
+  String get profilePhotoAdjust;
+
   /// No description provided for @profilePhotoCameraDenied.
   ///
   /// In en, this message translates to:
@@ -1622,6 +1628,12 @@ abstract class AppLocalizations {
   /// **'Could not open that photo. Please try again.'**
   String get profilePhotoPickFailed;
 
+  /// No description provided for @profilePhotoRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get profilePhotoRotate;
+
   /// No description provided for @profilePhotoSaved.
   ///
   /// In en, this message translates to:
@@ -1639,6 +1651,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Uploading your photo'**
   String get profilePhotoUploading;
+
+  /// No description provided for @profilePhotoUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photo'**
+  String get profilePhotoUse;
+
+  /// No description provided for @profilePhotoZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get profilePhotoZoom;
 
   /// No description provided for @profileSectionAbout.
   ///

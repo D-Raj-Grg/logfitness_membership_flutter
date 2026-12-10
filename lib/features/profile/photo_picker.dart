@@ -13,9 +13,10 @@ class PhotoPicker {
   Future<Uint8List?> pick(ImageSource source) async {
     final XFile? file = await ImagePicker().pickImage(
       source: source,
-      maxWidth: 1024,
-      maxHeight: 1024,
-      imageQuality: 85,
+      // Room to zoom in; the upload is resized to 1024 afterwards.
+      maxWidth: 1600,
+      maxHeight: 1600,
+      imageQuality: 92,
       preferredCameraDevice: CameraDevice.front,
       // Keeps iOS from asking for library access and sending location.
       requestFullMetadata: false,

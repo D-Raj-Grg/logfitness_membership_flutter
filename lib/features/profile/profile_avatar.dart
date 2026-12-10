@@ -8,6 +8,7 @@ import 'package:logfitness_membership_flutter/app/brand.dart';
 import 'package:logfitness_membership_flutter/data/member/current_member.dart';
 import 'package:logfitness_membership_flutter/data/member/member_photo_repository.dart';
 import 'package:logfitness_membership_flutter/domain/errors/app_failure.dart';
+import 'package:logfitness_membership_flutter/features/profile/photo_crop.dart';
 import 'package:logfitness_membership_flutter/features/profile/photo_picker.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
@@ -72,7 +73,7 @@ class _ProfileAvatarState extends ConsumerState<ProfileAvatar> {
     try {
       final Uint8List? bytes = await ref.read(photoPickerProvider).lost();
       if (bytes != null && mounted) {
-        await _upload(bytes);
+        await _adjustAndUpload(bytes);
       }
     } catch (e) {
       debugPrint('Lost photo not recovered: ${e.runtimeType}');
@@ -99,7 +100,7 @@ class _ProfileAvatarState extends ConsumerState<ProfileAvatar> {
         return;
       }
       if (bytes != null && mounted) {
-        await _upload(bytes);
+        await _adjustAndUpload(bytes);
       }
     } finally {
       _choosing = false;
@@ -131,6 +132,16 @@ class _ProfileAvatarState extends ConsumerState<ProfileAvatar> {
         ),
       ),
     );
+  }
+
+  Future<void> _adjustAndUpload(Uint8List picked) async {
+    final Uint8List? cut = await ref.read(photoCropperProvider)(
+      context,
+      picked,
+    );
+    if (cut != null && mounted) {
+      await _upload(cut);
+    }
   }
 
   Future<void> _upload(Uint8List bytes) async {

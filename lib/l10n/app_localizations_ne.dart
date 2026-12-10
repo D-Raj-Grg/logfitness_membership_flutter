@@ -933,6 +933,9 @@ class AppLocalizationsNe extends AppLocalizations {
   String get profilePhone => 'फोन';
 
   @override
+  String get profilePhotoAdjust => 'सार्नुहोस् र मिलाउनुहोस्';
+
+  @override
   String get profilePhotoCameraDenied =>
       'क्यामेरा अनुमति बन्द छ। फोटो खिच्न सेटिङमा अनुमति दिनुहोस्।';
 
@@ -958,6 +961,9 @@ class AppLocalizationsNe extends AppLocalizations {
       'त्यो फोटो खोल्न सकिएन। फेरि प्रयास गर्नुहोस्।';
 
   @override
+  String get profilePhotoRotate => 'घुमाउनुहोस्';
+
+  @override
   String get profilePhotoSaved => 'फोटो फेरियो';
 
   @override
@@ -965,6 +971,12 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get profilePhotoUploading => 'तपाईंको फोटो अपलोड हुँदैछ';
+
+  @override
+  String get profilePhotoUse => 'यो फोटो राख्नुहोस्';
+
+  @override
+  String get profilePhotoZoom => 'जुम';
 
   @override
   String get profileSectionAbout => 'बारेमा';

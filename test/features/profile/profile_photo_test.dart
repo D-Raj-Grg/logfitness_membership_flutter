@@ -10,6 +10,7 @@ import 'package:logfitness_membership_flutter/app/theme.dart';
 import 'package:logfitness_membership_flutter/data/member/current_member.dart';
 import 'package:logfitness_membership_flutter/data/member/member_photo_repository.dart';
 import 'package:logfitness_membership_flutter/domain/enums/postgres_enums.dart';
+import 'package:logfitness_membership_flutter/features/profile/photo_crop.dart';
 import 'package:logfitness_membership_flutter/features/profile/photo_picker.dart';
 import 'package:logfitness_membership_flutter/features/profile/profile_avatar.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
@@ -97,14 +98,19 @@ class _FakePicker implements PhotoPicker {
 Future<void> _pump(
   WidgetTester tester,
   _FakeRepo repo,
-  _FakePicker picker,
-) async {
+  _FakePicker picker, {
+  bool backOutOfCrop = false,
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         memberPhotoRepositoryProvider.overrideWithValue(repo),
         memberPhotoUrlProvider.overrideWith((ref) async => null),
         photoPickerProvider.overrideWithValue(picker),
+        photoCropperProvider.overrideWithValue(
+          (BuildContext _, Uint8List picked) async =>
+              backOutOfCrop ? null : picked,
+        ),
       ],
       child: MaterialApp(
         theme: appLightTheme,
@@ -189,6 +195,15 @@ void main() {
       find.text('Your photo was not saved. Please try again.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('closing the crop screen uploads nothing', (tester) async {
+    final _FakeRepo repo = _FakeRepo();
+    await _pump(tester, repo, _FakePicker(), backOutOfCrop: true);
+    await _choose(tester, profilePhotoLibraryKey);
+    await tester.pumpAndSettle();
+    expect(repo.uploads, 0);
+    expect(find.text('Photo updated'), findsNothing);
   });
 
   testWidgets('denied camera offers Settings', (tester) async {

@@ -929,6 +929,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePhone => 'Phone';
 
   @override
+  String get profilePhotoAdjust => 'Move and scale';
+
+  @override
   String get profilePhotoCameraDenied =>
       'Camera access is off. Allow it in Settings to take a photo.';
 
@@ -955,6 +958,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not open that photo. Please try again.';
 
   @override
+  String get profilePhotoRotate => 'Rotate';
+
+  @override
   String get profilePhotoSaved => 'Photo updated';
 
   @override
@@ -962,6 +968,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilePhotoUploading => 'Uploading your photo';
+
+  @override
+  String get profilePhotoUse => 'Use photo';
+
+  @override
+  String get profilePhotoZoom => 'Zoom';
 
   @override
   String get profileSectionAbout => 'About';
