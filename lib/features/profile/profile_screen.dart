@@ -140,6 +140,16 @@ class ProfileScreen extends ConsumerWidget {
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push(AppRoutes.messages),
                   ),
+                  Divider(
+                    height: 1,
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.storefront_outlined),
+                    title: Text(l10n.gymInfoTitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(AppRoutes.gymInfo),
+                  ),
                 ],
               ),
             ),

@@ -11,6 +11,7 @@ import 'package:logfitness_membership_flutter/data/marketing/marketing_content.d
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
 import 'package:logfitness_membership_flutter/features/common/animated_count.dart';
 import 'package:logfitness_membership_flutter/features/common/status_pill.dart';
+import 'package:logfitness_membership_flutter/features/gym_info/gym_info_screen.dart';
 import 'package:logfitness_membership_flutter/features/welcome/welcome_screen.dart';
 import 'package:logfitness_membership_flutter/supabase/app_claims.dart';
 import 'package:logfitness_membership_flutter/supabase/principal.dart';
@@ -75,6 +76,34 @@ void main() {
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
       3,
     );
+  });
+
+  testWidgets('a member opens Gym info over the tabs and comes back', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      const MemberPrincipal(
+        AppClaims(orgId: 'o', branchIds: <String>[], memberId: 'm'),
+      ),
+    );
+    await tester.tap(find.text('Profile').last);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Gym info'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(find.text('Gym info'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gym info'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GymInfoScreen), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
   });
 
   testWidgets('signed out lands on the guest home, not the login', (

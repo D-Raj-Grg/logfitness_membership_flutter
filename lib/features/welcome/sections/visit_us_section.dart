@@ -10,10 +10,18 @@ import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 /// Visit us (address, hours, directions) and Contact (call, WhatsApp,
 /// landline, Instagram, TikTok, website). Every link opens outside the app.
+///
+/// With [showHoursAndActions] false (Gym info, which shows hours and the Call /
+/// WhatsApp / Directions buttons at the top) those are not repeated here.
 class VisitUsSection extends ConsumerWidget {
-  const VisitUsSection({required this.gym, super.key});
+  const VisitUsSection({
+    required this.gym,
+    this.showHoursAndActions = true,
+    super.key,
+  });
 
   final MarketingGym gym;
+  final bool showHoursAndActions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -88,18 +96,20 @@ class VisitUsSection extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               fact(Icons.place_outlined, gym.address.of(lang)),
-              const SizedBox(height: Brand.spaceMd),
-              fact(
-                Icons.schedule,
-                gym.hours.display.of(lang),
-                gym.hours.closedDisplay.of(lang),
-              ),
-              const SizedBox(height: Brand.spaceLg - 4),
-              FilledButton.tonalIcon(
-                onPressed: () => open(gym.mapsHref),
-                icon: const Icon(Icons.directions_outlined),
-                label: Text(l10n.welcomeDirections),
-              ),
+              if (showHoursAndActions) ...<Widget>[
+                const SizedBox(height: Brand.spaceMd),
+                fact(
+                  Icons.schedule,
+                  gym.hours.display.of(lang),
+                  gym.hours.closedDisplay.of(lang),
+                ),
+                const SizedBox(height: Brand.spaceLg - 4),
+                FilledButton.tonalIcon(
+                  onPressed: () => open(gym.mapsHref),
+                  icon: const Icon(Icons.directions_outlined),
+                  label: Text(l10n.welcomeDirections),
+                ),
+              ],
             ],
           ),
         ),
@@ -108,18 +118,20 @@ class VisitUsSection extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(vertical: Brand.spaceSm),
           child: Column(
             children: <Widget>[
-              link(
-                Icons.call_outlined,
-                l10n.welcomeCall,
-                gym.phoneDisplay,
-                'tel:${gym.phoneE164}',
-              ),
-              link(
-                Icons.chat_outlined,
-                l10n.welcomeWhatsApp,
-                gym.phoneDisplay,
-                gym.whatsappHref,
-              ),
+              if (showHoursAndActions) ...<Widget>[
+                link(
+                  Icons.call_outlined,
+                  l10n.welcomeCall,
+                  gym.phoneDisplay,
+                  'tel:${gym.phoneE164}',
+                ),
+                link(
+                  Icons.chat_outlined,
+                  l10n.welcomeWhatsApp,
+                  gym.phoneDisplay,
+                  gym.whatsappHref,
+                ),
+              ],
               link(
                 Icons.phone_in_talk_outlined,
                 l10n.welcomeLandline,

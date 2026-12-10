@@ -21,9 +21,12 @@ String formatPrice(AppLocalizations l10n, String lang, int paisa) =>
 /// Plans & prices: one card per membership tier, then personal training,
 /// one-time fees and the footnote. Every figure comes from the website feed.
 class PlansSection extends StatelessWidget {
-  const PlansSection({required this.pricing, super.key});
+  const PlansSection({required this.pricing, this.showFees = true, super.key});
 
   final MarketingPricing pricing;
+
+  /// False for members: admission and card fees are for people joining.
+  final bool showFees;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +57,7 @@ class PlansSection extends StatelessWidget {
           ],
           _Note(icon: Icons.info_outline, text: pricing.trainingNote.of(lang)),
         ],
-        if (pricing.fees.isNotEmpty) ...<Widget>[
+        if (showFees && pricing.fees.isNotEmpty) ...<Widget>[
           SectionHeader(title: l10n.welcomeFeesTitle),
           LogCard(
             tone: LogCardTone.tonal,
