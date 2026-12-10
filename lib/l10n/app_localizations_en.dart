@@ -436,6 +436,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureUnknown => 'That did not work';
 
   @override
+  String get gymInfoHoursTitle => 'Opening hours';
+
+  @override
+  String get gymInfoSubtitle => 'Hours, contact and programs';
+
+  @override
+  String get gymInfoTitle => 'Gym info';
+
+  @override
   String get homeActiveOpen => 'Active';
 
   @override
@@ -1009,6 +1018,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabProfile => 'Profile';
+
+  @override
+  String get updateAvailableTitle => 'Update available';
+
+  @override
+  String get updateCheck => 'Check for updates';
+
+  @override
+  String get updateCheckFailed => 'Couldn\'t check right now. Try again later.';
+
+  @override
+  String get updateChecking => 'Checking…';
+
+  @override
+  String updateDialogBody(String version) {
+    return 'Version $version of LOG Fitness is ready.';
+  }
+
+  @override
+  String updateDialogBodyAndroid(String version) {
+    return 'Version $version of LOG Fitness is ready. Tap Update to download it, then open the downloaded file to install.';
+  }
+
+  @override
+  String get updateIosAutoHint =>
+      'iPhone installs updates itself when Settings > App Store > App Updates is on.';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateUpToDate => 'You have the latest version';
+
+  @override
+  String updateVersionLine(String version) {
+    return 'Version $version';
+  }
 
   @override
   String get welcomeBestValue => 'Best value';

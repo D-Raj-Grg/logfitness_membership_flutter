@@ -264,6 +264,9 @@
   "failureRefused": "Refused",
   "failureSignedOut": "Signed out",
   "failureUnknown": "That did not work",
+  "gymInfoHoursTitle": "Opening hours",
+  "gymInfoSubtitle": "Hours, contact and programs",
+  "gymInfoTitle": "Gym info",
   "homeActiveOpen": "Active",
   "homeAmountDue": "Amount due",
   "homeAmountDueHint": "Pay at the front desk.",
@@ -583,6 +586,38 @@
   "tabHome": "Home",
   "tabPayments": "Payments",
   "tabProfile": "Profile",
+  "updateAvailableTitle": "Update available",
+  "updateCheck": "Check for updates",
+  "updateCheckFailed": "Couldn't check right now. Try again later.",
+  "updateChecking": "Checking…",
+  "updateDialogBody": "Version {version} of LOG Fitness is ready.",
+  "@updateDialogBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDialogBodyAndroid": "Version {version} of LOG Fitness is ready. Tap Update to download it, then open the downloaded file to install.",
+  "@updateDialogBodyAndroid": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateIosAutoHint": "iPhone installs updates itself when Settings > App Store > App Updates is on.",
+  "updateLater": "Later",
+  "updateNow": "Update",
+  "updateUpToDate": "You have the latest version",
+  "updateVersionLine": "Version {version}",
+  "@updateVersionLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeBestValue": "Best value",
   "welcomeBookAlready": "You're already booked for {day}.",
   "@welcomeBookAlready": {

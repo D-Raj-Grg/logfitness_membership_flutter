@@ -794,6 +794,24 @@ abstract class AppLocalizations {
   /// **'That did not work'**
   String get failureUnknown;
 
+  /// No description provided for @gymInfoHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get gymInfoHoursTitle;
+
+  /// No description provided for @gymInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours, contact and programs'**
+  String get gymInfoSubtitle;
+
+  /// No description provided for @gymInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym info'**
+  String get gymInfoTitle;
+
   /// No description provided for @homeActiveOpen.
   ///
   /// In en, this message translates to:
@@ -1735,6 +1753,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get tabProfile;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get updateAvailableTitle;
+
+  /// No description provided for @updateCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateCheck;
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check right now. Try again later.'**
+  String get updateCheckFailed;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get updateChecking;
+
+  /// No description provided for @updateDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} of LOG Fitness is ready.'**
+  String updateDialogBody(String version);
+
+  /// No description provided for @updateDialogBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} of LOG Fitness is ready. Tap Update to download it, then open the downloaded file to install.'**
+  String updateDialogBodyAndroid(String version);
+
+  /// No description provided for @updateIosAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone installs updates itself when Settings > App Store > App Updates is on.'**
+  String get updateIosAutoHint;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest version'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateVersionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String updateVersionLine(String version);
 
   /// No description provided for @welcomeBestValue.
   ///

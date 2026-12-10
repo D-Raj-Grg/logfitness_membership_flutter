@@ -1,0 +1,13 @@
+{
+  "updateAvailableTitle": "नयाँ अपडेट आएको छ",
+  "updateDialogBody": "LOG Fitness को संस्करण {version} तयार छ।",
+  "updateDialogBodyAndroid": "LOG Fitness को संस्करण {version} तयार छ। \"अपडेट गर्नुहोस्\" थिचेर डाउनलोड गर्नुहोस्, अनि डाउनलोड भएको फाइल खोलेर इन्स्टल गर्नुहोस्।",
+  "updateNow": "अपडेट गर्नुहोस्",
+  "updateLater": "पछि",
+  "updateCheck": "अपडेट जाँच्नुहोस्",
+  "updateChecking": "जाँच हुँदै…",
+  "updateUpToDate": "तपाईंसँग पछिल्लो संस्करण छ",
+  "updateCheckFailed": "अहिले जाँच्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।",
+  "updateVersionLine": "संस्करण {version}",
+  "updateIosAutoHint": "Settings > App Store > App Updates अन छ भने iPhone ले आफैँ अपडेट गर्छ।"
+}

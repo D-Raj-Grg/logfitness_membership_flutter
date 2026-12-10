@@ -439,6 +439,15 @@ class AppLocalizationsNe extends AppLocalizations {
   String get failureUnknown => 'यो काम गरेन';
 
   @override
+  String get gymInfoHoursTitle => 'खुल्ने समय';
+
+  @override
+  String get gymInfoSubtitle => 'समय, सम्पर्क र कार्यक्रम';
+
+  @override
+  String get gymInfoTitle => 'जिमको जानकारी';
+
+  @override
   String get homeActiveOpen => 'सक्रिय';
 
   @override
@@ -1013,6 +1022,47 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get tabProfile => 'प्रोफाइल';
+
+  @override
+  String get updateAvailableTitle => 'नयाँ अपडेट आएको छ';
+
+  @override
+  String get updateCheck => 'अपडेट जाँच्नुहोस्';
+
+  @override
+  String get updateCheckFailed =>
+      'अहिले जाँच्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get updateChecking => 'जाँच हुँदै…';
+
+  @override
+  String updateDialogBody(String version) {
+    return 'LOG Fitness को संस्करण $version तयार छ।';
+  }
+
+  @override
+  String updateDialogBodyAndroid(String version) {
+    return 'LOG Fitness को संस्करण $version तयार छ। \"अपडेट गर्नुहोस्\" थिचेर डाउनलोड गर्नुहोस्, अनि डाउनलोड भएको फाइल खोलेर इन्स्टल गर्नुहोस्।';
+  }
+
+  @override
+  String get updateIosAutoHint =>
+      'Settings > App Store > App Updates अन छ भने iPhone ले आफैँ अपडेट गर्छ।';
+
+  @override
+  String get updateLater => 'पछि';
+
+  @override
+  String get updateNow => 'अपडेट गर्नुहोस्';
+
+  @override
+  String get updateUpToDate => 'तपाईंसँग पछिल्लो संस्करण छ';
+
+  @override
+  String updateVersionLine(String version) {
+    return 'संस्करण $version';
+  }
 
   @override
   String get welcomeBestValue => 'सबैभन्दा फाइदाजनक';
