@@ -436,6 +436,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureUnknown => 'That did not work';
 
   @override
+  String get gymInfoConfirmPrice =>
+      'Please confirm the price at the front desk before paying.';
+
+  @override
   String gymInfoHoliday(String name) {
     return 'Holiday: $name';
   }
@@ -452,6 +456,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gymInfoTitle => 'Gym info';
+
+  @override
+  String get gymInfoUnavailable =>
+      'Gym info isn\'t available right now. Please ask at the front desk.';
 
   @override
   String get homeActiveOpen => 'Active';

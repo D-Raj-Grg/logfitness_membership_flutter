@@ -3,5 +3,7 @@
   "gymInfoSubtitle": "समय, सम्पर्क र कार्यक्रम",
   "gymInfoHoursTitle": "खुल्ने समय",
   "gymInfoHoliday": "बिदा: {name}",
-  "gymInfoRegularHoursNote": "नियमित समय अनुसार; बिदामा फरक हुन सक्छ।"
+  "gymInfoRegularHoursNote": "नियमित समय अनुसार; बिदामा फरक हुन सक्छ।",
+  "gymInfoConfirmPrice": "पैसा तिर्नुअघि फ्रन्ट डेस्कमा मूल्य पक्का गर्नुहोस्।",
+  "gymInfoUnavailable": "जिमको जानकारी अहिले उपलब्ध छैन। कृपया फ्रन्ट डेस्कमा सोध्नुहोस्।"
 }

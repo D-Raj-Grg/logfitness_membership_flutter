@@ -10,5 +10,7 @@
       }
     }
   },
-  "gymInfoRegularHoursNote": "Based on regular hours; holidays may differ."
+  "gymInfoRegularHoursNote": "Based on regular hours; holidays may differ.",
+  "gymInfoConfirmPrice": "Please confirm the price at the front desk before paying.",
+  "gymInfoUnavailable": "Gym info isn't available right now. Please ask at the front desk."
 }

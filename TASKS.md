@@ -160,7 +160,8 @@ Backend: saas `feat/pin-reset` (Edge Function `pin-reset`, live). Spec in the sa
 
 - [x] Gym info page for members, from Home and Profile (EN + NE), reusing the welcome sections. Tests.
 - [x] Update check: iOS iTunes Lookup, Android GitHub latest release; once-a-day dialog on Home; Profile rows. Tests.
-- [ ] **Prices are off on Gym info** (`kGymInfoShowPrices`): on 2026-12-11 the website feed and the front desk's active plans (org `lord-of-gyms-fitness-b1b886`) differed. Gym + Cardio 3 months is Rs 7,920 on the site and Rs 7,650 at the desk; Dance / Zumba and Gym + Dance + Zumba are on the site with no desk plan; Cardio Only, daily passes and the 2 / 4-month plans are at the desk only. The guest home shows the same site prices. Owner to decide which is right, fix the other (→ logfitness_web or console), then turn the flag on.
+- [x] Prices shown on Gym info from the website feed (owner, 2026-12-11: the website price is correct, Gym + Cardio 3 months Rs 7,920).
+- [ ] **Front desk plans still differ from the site** (→ console, not this repo): Gym + Cardio 3 months is Rs 7,650 at the desk; Dance / Zumba and Gym + Dance + Zumba have no desk plan; Cardio Only, daily passes and the 2 / 4-month plans are not on the site.
 - [x] Gym info shows Closed on gym holidays and skips them for the next opening.
 - [ ] The guest home's open/closed pill still ignores holidays (the holiday read is members-only; `visit-request` days could serve).
 - [ ] Check both features on a real iPhone and Android phone (the update dialog appears only once a newer version is published).

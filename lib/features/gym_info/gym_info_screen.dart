@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:logfitness_membership_flutter/app/brand.dart';
-import 'package:logfitness_membership_flutter/app/features.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
 import 'package:logfitness_membership_flutter/features/common/log_card.dart';
@@ -28,20 +27,23 @@ const Key gymInfoWhatsAppKey = Key('gym-info-whatsapp');
 const Key gymInfoDirectionsKey = Key('gym-info-directions');
 
 /// Gym info (`/gym-info`), for signed-in members, pushed over the tabs: open
-/// or closed now and hours, Call / WhatsApp / Directions, programs, the
-/// supplement bar, address and social links. The same website feed and
+/// or closed now and hours, Call / WhatsApp / Directions, plan and
+/// personal-training prices, programs, the supplement bar, address and social
+/// links. The same website feed and
 /// sections as the guest home, without anything meant for a visitor (sign in,
 /// book a visit, tagline, reviews, joining fees, language switch).
 class GymInfoScreen extends ConsumerWidget {
-  const GymInfoScreen({this.showPrices = kGymInfoShowPrices, super.key});
-
-  /// See [kGymInfoShowPrices].
-  final bool showPrices;
+  const GymInfoScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final MarketingContent? content = ref.watch(marketingContentProvider).value;
+    final AsyncValue<MarketingContent> feed = ref.watch(
+      marketingContentProvider,
+    );
+    // The cached or bundled copy when offline; null only while that is being
+    // read, or if neither is usable.
+    final MarketingContent? content = feed.value;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.gymInfoTitle)),
@@ -54,16 +56,24 @@ class GymInfoScreen extends ConsumerWidget {
             Brand.spaceXl,
           ),
           child: content == null
-              ? const SkeletonBox(height: 220, radius: Brand.radiusCard)
+              ? feed.hasError
+                    ? Text(l10n.gymInfoUnavailable, textAlign: TextAlign.center)
+                    : const SkeletonBox(height: 220, radius: Brand.radiusCard)
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     _Hours(hours: content.gym.hours),
                     const SizedBox(height: Brand.spaceMd),
                     _Actions(gym: content.gym),
-                    if (showPrices) ...<Widget>[
+                    if (content.pricing.allTiers.isNotEmpty) ...<Widget>[
                       const SizedBox(height: Brand.spaceMd),
                       PlansSection(pricing: content.pricing, showFees: false),
+                      const SizedBox(height: Brand.spaceSm),
+                      Text(
+                        l10n.gymInfoConfirmPrice,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
                     ],
                     if (content.programs.isNotEmpty) ...<Widget>[
                       const SizedBox(height: Brand.spaceMd),

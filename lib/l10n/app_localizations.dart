@@ -794,6 +794,12 @@ abstract class AppLocalizations {
   /// **'That did not work'**
   String get failureUnknown;
 
+  /// No description provided for @gymInfoConfirmPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm the price at the front desk before paying.'**
+  String get gymInfoConfirmPrice;
+
   /// No description provided for @gymInfoHoliday.
   ///
   /// In en, this message translates to:
@@ -823,6 +829,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gym info'**
   String get gymInfoTitle;
+
+  /// No description provided for @gymInfoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym info isn\'t available right now. Please ask at the front desk.'**
+  String get gymInfoUnavailable;
 
   /// No description provided for @homeActiveOpen.
   ///

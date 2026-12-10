@@ -264,6 +264,7 @@
   "failureRefused": "Refused",
   "failureSignedOut": "Signed out",
   "failureUnknown": "That did not work",
+  "gymInfoConfirmPrice": "Please confirm the price at the front desk before paying.",
   "gymInfoHoliday": "Holiday: {name}",
   "@gymInfoHoliday": {
     "placeholders": {
@@ -276,6 +277,7 @@
   "gymInfoRegularHoursNote": "Based on regular hours; holidays may differ.",
   "gymInfoSubtitle": "Hours, contact and programs",
   "gymInfoTitle": "Gym info",
+  "gymInfoUnavailable": "Gym info isn't available right now. Please ask at the front desk.",
   "homeActiveOpen": "Active",
   "homeAmountDue": "Amount due",
   "homeAmountDueHint": "Pay at the front desk.",

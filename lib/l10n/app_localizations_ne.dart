@@ -439,6 +439,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String get failureUnknown => 'यो काम गरेन';
 
   @override
+  String get gymInfoConfirmPrice =>
+      'पैसा तिर्नुअघि फ्रन्ट डेस्कमा मूल्य पक्का गर्नुहोस्।';
+
+  @override
   String gymInfoHoliday(String name) {
     return 'बिदा: $name';
   }
@@ -455,6 +459,10 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get gymInfoTitle => 'जिमको जानकारी';
+
+  @override
+  String get gymInfoUnavailable =>
+      'जिमको जानकारी अहिले उपलब्ध छैन। कृपया फ्रन्ट डेस्कमा सोध्नुहोस्।';
 
   @override
   String get homeActiveOpen => 'सक्रिय';

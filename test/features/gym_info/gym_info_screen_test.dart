@@ -57,7 +57,7 @@ final DateTime _sundayMorning = DateTime.utc(2026, 12, 6, 4, 15);
 
 Future<List<Uri>> _pump(
   WidgetTester tester, {
-  bool? showPrices,
+  Stream<MarketingContent>? feed,
   Locale locale = const Locale('en'),
   Size size = const Size(400, 6000),
   DateTime? now,
@@ -70,9 +70,10 @@ Future<List<Uri>> _pump(
 
   await tester.pumpWidget(
     ProviderScope(
+      retry: (_, _) => null,
       overrides: [
         marketingContentProvider.overrideWith(
-          (ref) => Stream<MarketingContent>.value(_content),
+          (ref) => feed ?? Stream<MarketingContent>.value(_content),
         ),
         welcomeClockProvider.overrideWithValue(() => now ?? _sundayMorning),
         attendanceCalendarRepositoryProvider.overrideWithValue(
@@ -88,9 +89,7 @@ Future<List<Uri>> _pump(
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: showPrices == null
-            ? const GymInfoScreen()
-            : GymInfoScreen(showPrices: showPrices),
+        home: const GymInfoScreen(),
       ),
     ),
   );
@@ -114,7 +113,7 @@ void _expectNothingForVisitors() {
 
 void main() {
   testWidgets('shows hours, contact, programs and address; nothing for '
-      'visitors and no prices', (tester) async {
+      'visitors', (tester) async {
     await _pump(tester);
 
     expect(find.text('Gym info'), findsOneWidget);
@@ -127,18 +126,36 @@ void main() {
     expect(find.text(_content.shop.first.name.en), findsOneWidget);
     expect(find.text(_content.gym.address.en), findsOneWidget);
     expect(find.text('Instagram'), findsOneWidget);
-    expect(find.byType(PlansSection), findsNothing);
-    expect(find.textContaining('Rs '), findsNothing);
     _expectNothingForVisitors();
   });
 
-  testWidgets('with prices switched on: plans and training, still no joining '
-      'fees', (tester) async {
-    await _pump(tester, showPrices: true);
+  testWidgets('shows plan and training prices from the feed, asks to confirm '
+      'at the desk, and no joining fees', (tester) async {
+    await _pump(tester);
 
     expect(find.byType(PlansSection), findsOneWidget);
+    // Gym + Cardio opens on 3 months.
+    expect(find.text('Rs 7,920'), findsOneWidget);
     expect(find.text(_content.pricing.training.first.name.en), findsOneWidget);
+    expect(
+      find.text('Please confirm the price at the front desk before paying.'),
+      findsOneWidget,
+    );
     _expectNothingForVisitors();
+  });
+
+  testWidgets('an unavailable feed says so instead of loading forever', (
+    tester,
+  ) async {
+    await _pump(tester, feed: Stream<MarketingContent>.error(StateError('x')));
+
+    expect(
+      find.text(
+        "Gym info isn't available right now. Please ask at the front desk.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.byType(PlansSection), findsNothing);
   });
 
   testWidgets('Call, WhatsApp and Directions open outside the app', (
@@ -221,6 +238,11 @@ void main() {
       size: const Size(320, 6000),
     );
     expect(find.text('जिमको जानकारी'), findsOneWidget);
+    expect(find.text('रु ७,९२०'), findsOneWidget);
+    expect(
+      find.text('पैसा तिर्नुअघि फ्रन्ट डेस्कमा मूल्य पक्का गर्नुहोस्।'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 }
