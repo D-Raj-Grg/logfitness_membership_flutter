@@ -56,6 +56,8 @@ String openStateDetail(
       return switch (days) {
         0 => l10n.welcomeOpensAt(time),
         1 => l10n.welcomeOpensTomorrowAt(time),
+        // Past a week a weekday name would point at the wrong one.
+        > 7 => '',
         _ => l10n.welcomeOpensDayAt(
           l10n.welcomeWeekday(_weekdayKeys[feedWeekday(opensNext)]),
           time,

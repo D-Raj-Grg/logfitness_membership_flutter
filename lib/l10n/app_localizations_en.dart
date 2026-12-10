@@ -436,7 +436,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureUnknown => 'That did not work';
 
   @override
+  String gymInfoHoliday(String name) {
+    return 'Holiday: $name';
+  }
+
+  @override
   String get gymInfoHoursTitle => 'Opening hours';
+
+  @override
+  String get gymInfoRegularHoursNote =>
+      'Based on regular hours; holidays may differ.';
 
   @override
   String get gymInfoSubtitle => 'Hours, contact and programs';

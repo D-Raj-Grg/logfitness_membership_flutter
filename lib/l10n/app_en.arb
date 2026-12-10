@@ -264,7 +264,16 @@
   "failureRefused": "Refused",
   "failureSignedOut": "Signed out",
   "failureUnknown": "That did not work",
+  "gymInfoHoliday": "Holiday: {name}",
+  "@gymInfoHoliday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gymInfoHoursTitle": "Opening hours",
+  "gymInfoRegularHoursNote": "Based on regular hours; holidays may differ.",
   "gymInfoSubtitle": "Hours, contact and programs",
   "gymInfoTitle": "Gym info",
   "homeActiveOpen": "Active",

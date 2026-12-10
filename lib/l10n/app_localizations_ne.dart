@@ -439,7 +439,16 @@ class AppLocalizationsNe extends AppLocalizations {
   String get failureUnknown => 'यो काम गरेन';
 
   @override
+  String gymInfoHoliday(String name) {
+    return 'बिदा: $name';
+  }
+
+  @override
   String get gymInfoHoursTitle => 'खुल्ने समय';
+
+  @override
+  String get gymInfoRegularHoursNote =>
+      'नियमित समय अनुसार; बिदामा फरक हुन सक्छ।';
 
   @override
   String get gymInfoSubtitle => 'समय, सम्पर्क र कार्यक्रम';

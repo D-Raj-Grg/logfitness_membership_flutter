@@ -794,11 +794,23 @@ abstract class AppLocalizations {
   /// **'That did not work'**
   String get failureUnknown;
 
+  /// No description provided for @gymInfoHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday: {name}'**
+  String gymInfoHoliday(String name);
+
   /// No description provided for @gymInfoHoursTitle.
   ///
   /// In en, this message translates to:
   /// **'Opening hours'**
   String get gymInfoHoursTitle;
+
+  /// No description provided for @gymInfoRegularHoursNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on regular hours; holidays may differ.'**
+  String get gymInfoRegularHoursNote;
 
   /// No description provided for @gymInfoSubtitle.
   ///

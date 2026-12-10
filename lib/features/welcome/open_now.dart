@@ -44,8 +44,16 @@ DateTime kathmanduWallClock(DateTime now) => now.toUtc().add(kathmanduOffset);
 /// date.
 int feedWeekday(DateTime wall) => wall.weekday % 7;
 
-/// Open or closed at [now] (any instant; converted to Kathmandu time).
-OpenState openStateAt(DateTime now, MarketingHours hours) {
+/// How far ahead the next opening is looked for (a long festival closure).
+const int kOpeningSearchDays = 14;
+
+/// Open or closed at [now] (any instant; converted to Kathmandu time). The gym
+/// is closed all day on [holidays] (plain dates, UTC midnight).
+OpenState openStateAt(
+  DateTime now,
+  MarketingHours hours, {
+  Set<DateTime> holidays = const <DateTime>{},
+}) {
   final DateTime wall = kathmanduWallClock(now);
   final DateTime midnight = DateTime.utc(wall.year, wall.month, wall.day);
   final int minute = wall.hour * 60 + wall.minute;
@@ -53,15 +61,18 @@ OpenState openStateAt(DateTime now, MarketingHours hours) {
   DateTime at(DateTime day, int minuteOfDay) =>
       day.add(Duration(minutes: minuteOfDay));
 
-  final bool openToday = hours.days.contains(feedWeekday(wall));
+  bool opensOn(DateTime day) =>
+      hours.days.contains(feedWeekday(day)) && !holidays.contains(day);
+
+  final bool openToday = opensOn(midnight);
   if (openToday && minute >= hours.opensMinute && minute < hours.closesMinute) {
     return OpenState.open(at(midnight, hours.closesMinute));
   }
 
-  // Today (if it has not opened yet), then the next seven days.
-  for (int k = 0; k <= 7; k++) {
+  // Today (if it has not opened yet), then the days ahead.
+  for (int k = 0; k <= kOpeningSearchDays; k++) {
     final DateTime day = midnight.add(Duration(days: k));
-    if (!hours.days.contains(feedWeekday(day))) {
+    if (!opensOn(day)) {
       continue;
     }
     if (k == 0 && minute >= hours.opensMinute) {

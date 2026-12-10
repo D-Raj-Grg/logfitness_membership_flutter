@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logfitness_membership_flutter/app/theme.dart';
+import 'package:logfitness_membership_flutter/data/attendance_calendar/attendance_calendar_repository.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
+import 'package:logfitness_membership_flutter/domain/errors/app_failure.dart';
 import 'package:logfitness_membership_flutter/features/gym_info/gym_info_screen.dart';
 import 'package:logfitness_membership_flutter/features/welcome/external_link.dart';
 import 'package:logfitness_membership_flutter/features/welcome/language_toggle.dart';
@@ -20,6 +22,36 @@ final MarketingContent _content = parseMarketingContent(
   jsonDecode(File(kMarketingBundledAsset).readAsStringSync()),
 )!;
 
+/// Holidays by plain date, answered the way `my_attendance_calendar` does: the
+/// name is on the day even while its status is still `none` (today or later).
+class _Calendar implements AttendanceCalendarRepository {
+  _Calendar(this.holidays);
+
+  /// Null makes every read fail.
+  final Map<DateTime, String>? holidays;
+
+  @override
+  Future<AttendanceCalendar> month(YearMonth month) async {
+    final Map<DateTime, String>? known = holidays;
+    if (known == null) {
+      throw const AppFailure(FailureKind.offline, 'offline');
+    }
+    return AttendanceCalendar(
+      today: DateTime.utc(month.year, month.month),
+      days: <AttendanceDay>[
+        for (int d = 1; d <= month.daysInMonth; d++)
+          AttendanceDay(
+            date: DateTime.utc(month.year, month.month, d),
+            status: AttendanceDayStatus.none,
+            label: known[DateTime.utc(month.year, month.month, d)],
+          ),
+      ],
+    );
+  }
+}
+
+DateTime _day(int month, int day) => DateTime.utc(2026, month, day);
+
 /// Sunday 2026-12-06 10:00 in Kathmandu.
 final DateTime _sundayMorning = DateTime.utc(2026, 12, 6, 4, 15);
 
@@ -28,6 +60,8 @@ Future<List<Uri>> _pump(
   bool? showPrices,
   Locale locale = const Locale('en'),
   Size size = const Size(400, 6000),
+  DateTime? now,
+  Map<DateTime, String>? holidays = const <DateTime, String>{},
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -40,7 +74,10 @@ Future<List<Uri>> _pump(
         marketingContentProvider.overrideWith(
           (ref) => Stream<MarketingContent>.value(_content),
         ),
-        welcomeClockProvider.overrideWithValue(() => _sundayMorning),
+        welcomeClockProvider.overrideWithValue(() => now ?? _sundayMorning),
+        attendanceCalendarRepositoryProvider.overrideWithValue(
+          _Calendar(holidays),
+        ),
         externalLauncherProvider.overrideWithValue((Uri uri) async {
           launched.add(uri);
           return true;
@@ -118,6 +155,61 @@ void main() {
       Uri.parse(_content.gym.whatsappHref),
       Uri.parse(_content.gym.mapsHref),
     ]);
+  });
+
+  testWidgets('a holiday today is closed, named, with no closing time', (
+    tester,
+  ) async {
+    await _pump(tester, holidays: <DateTime, String>{_day(12, 6): 'Tihar'});
+
+    expect(find.text('Closed now'), findsOneWidget);
+    expect(find.text('Open now'), findsNothing);
+    expect(find.text('Holiday: Tihar'), findsOneWidget);
+    expect(find.textContaining('Closes at'), findsNothing);
+    expect(find.text('Opens tomorrow at 5:00 AM'), findsOneWidget);
+    expect(find.textContaining('holidays may differ'), findsNothing);
+  });
+
+  testWidgets('a holiday tomorrow is not announced as an opening', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      holidays: <DateTime, String>{_day(12, 6): 'Tihar', _day(12, 7): 'Tihar'},
+    );
+
+    expect(find.textContaining('Opens tomorrow'), findsNothing);
+    expect(find.text('Opens Tuesday at 5:00 AM'), findsOneWidget);
+  });
+
+  testWidgets('a holiday on the first of next month is seen', (tester) async {
+    await _pump(
+      tester,
+      // Thursday 2026-12-31 22:00 in Kathmandu.
+      now: DateTime.utc(2026, 12, 31, 16, 15),
+      holidays: <DateTime, String>{DateTime.utc(2027): 'New Year'},
+    );
+
+    expect(find.textContaining('Opens tomorrow'), findsNothing);
+    expect(find.textContaining('Opens Sunday'), findsOneWidget);
+  });
+
+  testWidgets('without holiday data the status says it is regular hours', (
+    tester,
+  ) async {
+    await _pump(tester, holidays: null);
+    expect(
+      find.text('Based on regular hours; holidays may differ.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the regular-hours note is in Nepali too', (tester) async {
+    await _pump(tester, holidays: null, locale: const Locale('ne'));
+    expect(
+      find.text('नियमित समय अनुसार; बिदामा फरक हुन सक्छ।'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Nepali on a narrow phone lays out without overflow', (

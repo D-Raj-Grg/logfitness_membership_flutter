@@ -1,5 +1,7 @@
 {
   "gymInfoTitle": "जिमको जानकारी",
   "gymInfoSubtitle": "समय, सम्पर्क र कार्यक्रम",
-  "gymInfoHoursTitle": "खुल्ने समय"
+  "gymInfoHoursTitle": "खुल्ने समय",
+  "gymInfoHoliday": "बिदा: {name}",
+  "gymInfoRegularHoursNote": "नियमित समय अनुसार; बिदामा फरक हुन सक्छ।"
 }

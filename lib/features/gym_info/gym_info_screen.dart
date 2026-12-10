@@ -11,6 +11,7 @@ import 'package:logfitness_membership_flutter/features/common/log_card.dart';
 import 'package:logfitness_membership_flutter/features/common/section_header.dart';
 import 'package:logfitness_membership_flutter/features/common/skeleton_box.dart';
 import 'package:logfitness_membership_flutter/features/common/status_pill.dart';
+import 'package:logfitness_membership_flutter/features/gym_info/gym_holidays.dart';
 import 'package:logfitness_membership_flutter/features/welcome/external_link.dart';
 import 'package:logfitness_membership_flutter/features/welcome/open_now.dart';
 import 'package:logfitness_membership_flutter/features/welcome/sections/hero_section.dart'
@@ -120,7 +121,18 @@ class _HoursState extends ConsumerState<_Hours> {
     final ThemeData theme = Theme.of(context);
     final String lang = Localizations.localeOf(context).languageCode;
     final DateTime now = ref.watch(welcomeClockProvider)();
-    final OpenState state = openStateAt(now, widget.hours);
+    final DateTime wall = kathmanduWallClock(now);
+    final DateTime today = DateTime.utc(wall.year, wall.month, wall.day);
+    // Null while loading or when it cannot be read.
+    final Map<DateTime, String>? holidays = ref
+        .watch(gymHolidaysProvider(today))
+        .value;
+    final String? holiday = holidays?[today];
+    final OpenState state = openStateAt(
+      now,
+      widget.hours,
+      holidays: holidays?.keys.toSet() ?? const <DateTime>{},
+    );
     final bool open = state is OpenNow;
     final String detail = openStateDetail(l10n, lang, state, now);
     final TextStyle? muted = theme.textTheme.bodySmall?.copyWith(
@@ -151,6 +163,17 @@ class _HoursState extends ConsumerState<_Hours> {
                   if (detail.isNotEmpty) Text(detail, style: muted),
                 ],
               ),
+              if (holiday != null) ...<Widget>[
+                const SizedBox(height: Brand.spaceSm),
+                Text(
+                  l10n.gymInfoHoliday(holiday),
+                  style: theme.textTheme.titleSmall,
+                ),
+              ],
+              if (holidays == null) ...<Widget>[
+                const SizedBox(height: Brand.spaceSm),
+                Text(l10n.gymInfoRegularHoursNote, style: muted),
+              ],
               const SizedBox(height: Brand.spaceMd),
               Text(
                 widget.hours.display.of(lang),
