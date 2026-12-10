@@ -933,6 +933,40 @@ class AppLocalizationsNe extends AppLocalizations {
   String get profilePhone => 'फोन';
 
   @override
+  String get profilePhotoCameraDenied =>
+      'क्यामेरा अनुमति बन्द छ। फोटो खिच्न सेटिङमा अनुमति दिनुहोस्।';
+
+  @override
+  String get profilePhotoChange => 'आफ्नो फोटो फेर्नुहोस्';
+
+  @override
+  String get profilePhotoFailed =>
+      'तपाईंको फोटो सेभ भएन। फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get profilePhotoLibrary => 'ग्यालरीबाट छान्नुहोस्';
+
+  @override
+  String get profilePhotoLibraryDenied =>
+      'फोटो अनुमति बन्द छ। फोटो छान्न सेटिङमा अनुमति दिनुहोस्।';
+
+  @override
+  String get profilePhotoOffline => 'इन्टरनेट नभएकोले तपाईंको फोटो सेभ भएन।';
+
+  @override
+  String get profilePhotoPickFailed =>
+      'त्यो फोटो खोल्न सकिएन। फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get profilePhotoSaved => 'फोटो फेरियो';
+
+  @override
+  String get profilePhotoTake => 'फोटो खिच्नुहोस्';
+
+  @override
+  String get profilePhotoUploading => 'तपाईंको फोटो अपलोड हुँदैछ';
+
+  @override
   String get profileSectionAbout => 'बारेमा';
 
   @override

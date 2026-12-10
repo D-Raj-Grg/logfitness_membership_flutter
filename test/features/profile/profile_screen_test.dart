@@ -6,6 +6,7 @@ import 'package:logfitness_membership_flutter/app/theme.dart';
 import 'package:logfitness_membership_flutter/app/theme_mode_controller.dart';
 import 'package:logfitness_membership_flutter/data/auth/member_auth_repository.dart';
 import 'package:logfitness_membership_flutter/data/member/current_member.dart';
+import 'package:logfitness_membership_flutter/data/member/member_photo_repository.dart';
 import 'package:logfitness_membership_flutter/data/member/member_repository.dart';
 import 'package:logfitness_membership_flutter/data/member/my_card.dart';
 import 'package:logfitness_membership_flutter/domain/enums/postgres_enums.dart';
@@ -59,6 +60,7 @@ Future<_Harness> _pump(WidgetTester tester) async {
       myCardProvider.overrideWith(
         (ref) async => const MyCard(cardNo: 4, cardNoText: '0004'),
       ),
+      memberPhotoUrlProvider.overrideWith((ref) async => null),
       appVersionProvider.overrideWith((ref) async => '1.0.0 (7)'),
     ],
   );
@@ -124,7 +126,9 @@ void main() {
     expect(h.auth.signOuts, 1);
   });
 
-  testWidgets('language switch changes the app locale to Nepali', (tester) async {
+  testWidgets('language switch changes the app locale to Nepali', (
+    tester,
+  ) async {
     final _Harness h = await _pump(tester);
     await tester.ensureVisible(find.byKey(profileLanguageKey));
     await tester.tap(find.text('नेपाली'));

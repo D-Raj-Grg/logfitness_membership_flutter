@@ -1580,6 +1580,66 @@ abstract class AppLocalizations {
   /// **'Phone'**
   String get profilePhone;
 
+  /// No description provided for @profilePhotoCameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off. Allow it in Settings to take a photo.'**
+  String get profilePhotoCameraDenied;
+
+  /// No description provided for @profilePhotoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your photo'**
+  String get profilePhotoChange;
+
+  /// No description provided for @profilePhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo was not saved. Please try again.'**
+  String get profilePhotoFailed;
+
+  /// No description provided for @profilePhotoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from library'**
+  String get profilePhotoLibrary;
+
+  /// No description provided for @profilePhotoLibraryDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is off. Allow it in Settings to choose a photo.'**
+  String get profilePhotoLibraryDenied;
+
+  /// No description provided for @profilePhotoOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection, so your photo was not saved.'**
+  String get profilePhotoOffline;
+
+  /// No description provided for @profilePhotoPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open that photo. Please try again.'**
+  String get profilePhotoPickFailed;
+
+  /// No description provided for @profilePhotoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo updated'**
+  String get profilePhotoSaved;
+
+  /// No description provided for @profilePhotoTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get profilePhotoTake;
+
+  /// No description provided for @profilePhotoUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading your photo'**
+  String get profilePhotoUploading;
+
   /// No description provided for @profileSectionAbout.
   ///
   /// In en, this message translates to:

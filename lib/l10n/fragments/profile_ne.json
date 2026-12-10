@@ -19,5 +19,15 @@
   "profileMessages": "सन्देशहरू",
   "profileSignOut": "साइन आउट",
   "profileSignOutConfirmTitle": "साइन आउट गर्ने?",
-  "profileSignOutConfirmBody": "फेरि साइन इन गर्न कार्ड नम्बर वा फोन र पिन चाहिन्छ।"
+  "profileSignOutConfirmBody": "फेरि साइन इन गर्न कार्ड नम्बर वा फोन र पिन चाहिन्छ।",
+  "profilePhotoChange": "आफ्नो फोटो फेर्नुहोस्",
+  "profilePhotoTake": "फोटो खिच्नुहोस्",
+  "profilePhotoLibrary": "ग्यालरीबाट छान्नुहोस्",
+  "profilePhotoUploading": "तपाईंको फोटो अपलोड हुँदैछ",
+  "profilePhotoSaved": "फोटो फेरियो",
+  "profilePhotoFailed": "तपाईंको फोटो सेभ भएन। फेरि प्रयास गर्नुहोस्।",
+  "profilePhotoOffline": "इन्टरनेट नभएकोले तपाईंको फोटो सेभ भएन।",
+  "profilePhotoPickFailed": "त्यो फोटो खोल्न सकिएन। फेरि प्रयास गर्नुहोस्।",
+  "profilePhotoCameraDenied": "क्यामेरा अनुमति बन्द छ। फोटो खिच्न सेटिङमा अनुमति दिनुहोस्।",
+  "profilePhotoLibraryDenied": "फोटो अनुमति बन्द छ। फोटो छान्न सेटिङमा अनुमति दिनुहोस्।"
 }

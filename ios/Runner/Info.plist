@@ -25,7 +25,9 @@
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>NSCameraUsageDescription</key>
-	<string>LOG Fitness uses the camera to scan the QR code at the gym door to check you in.</string>
+	<string>LOG Fitness uses the camera to scan the QR code at the gym door to check you in, and to take your profile photo.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>LOG Fitness opens your photo library so you can choose your profile photo.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

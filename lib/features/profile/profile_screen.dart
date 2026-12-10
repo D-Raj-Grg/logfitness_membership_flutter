@@ -17,6 +17,7 @@ import 'package:logfitness_membership_flutter/features/common/failure_view.dart'
 import 'package:logfitness_membership_flutter/features/common/log_card.dart';
 import 'package:logfitness_membership_flutter/features/common/section_header.dart';
 import 'package:logfitness_membership_flutter/features/common/skeleton_box.dart';
+import 'package:logfitness_membership_flutter/features/profile/profile_avatar.dart';
 import 'package:logfitness_membership_flutter/features/update/update_tiles.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
@@ -205,20 +206,9 @@ class _Details extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Center(
-          child: Semantics(
-            excludeSemantics: true,
-            child: CircleAvatar(
-              radius: 38,
-              backgroundColor: scheme.primary,
-              child: Text(
-                initialsOf(member.fullName),
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  color: scheme.onPrimary,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1,
-                ),
-              ),
-            ),
+          child: ProfileAvatar(
+            member: member,
+            initials: initialsOf(member.fullName),
           ),
         ),
         const SizedBox(height: Brand.spaceMd),

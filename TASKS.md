@@ -110,7 +110,7 @@ Build and test these in `../logfitness_saas` (migrations through Supabase MCP, S
 
 - [ ] Final bundle id / applicationId, store name, icon (hand-tuned, no generator), splash, Apple and Google app records.
 - [ ] `docs/RELEASE.md` — adapt the staff app's workflow (versioning rules, `scripts/bump_version.sh`, TestFlight script with the "supabase.co baked into the IPA" guard, Android upload keystore outside the repo, Play internal track). Always check the stores for the real highest build number.
-- [ ] iOS: `ITSAppUsesNonExemptEncryption=false`; `PrivacyInfo.xcprivacy` matching the App Store privacy answers (collects: name, phone, membership/payment history, push token); account-deletion / data-request path described in the listing (contact the gym).
+- [ ] iOS: `ITSAppUsesNonExemptEncryption=false`; `PrivacyInfo.xcprivacy` matching the App Store privacy answers (collects: name, phone, membership/payment history, push token, profile photo); account-deletion / data-request path described in the listing (contact the gym).
 - [ ] Android: Play App Signing, data-safety form, first upload manual.
 - [ ] `docs/STORE_LISTING.md` (EN + NE): description, short description, screenshot shot list; demo data only, never real members.
 - [ ] Privacy policy and support links.
@@ -214,3 +214,10 @@ Open:
 - [ ] Past freeze periods are not stored, so a past frozen span can show red on the calendar. Needs a freeze-period table in `logfitness_saas`.
 - [ ] `mint_qr_token` does not check eligibility; the old phone-shows-QR screen is hidden (`kShowMemberQr=false`) until a scanner exists.
 - [ ] iOS screenshot block on the PIN screen; Nepali copy review by the gym; push (Phase 7); store records and release builds (Phase 8).
+
+## Profile photo (2026-12-11)
+
+- [x] Members set their own photo from Profile (camera or library); re-encoded to JPEG without EXIF, `member-photos` bucket + `set_my_photo`.
+- [ ] Server SQL `member_photo_upload_2026-12-11.sql` applied before release.
+- [ ] Real-phone test: camera and library on iOS and Android, denied permission, upload shows in the console.
+- [ ] Before release: add "Photos or Videos" to the App Store privacy answers and Play Data safety; update the privacy policy.

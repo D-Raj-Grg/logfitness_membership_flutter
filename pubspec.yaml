@@ -38,6 +38,8 @@ dependencies:
   # reports the denial but has no way to send the member to Settings.
   permission_handler: ^12.0.1
   pinput: ^6.0.2
+  image_picker: ^1.2.3
+  image: ^4.13.1
 
 dev_dependencies:
   flutter_test:

@@ -929,6 +929,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePhone => 'Phone';
 
   @override
+  String get profilePhotoCameraDenied =>
+      'Camera access is off. Allow it in Settings to take a photo.';
+
+  @override
+  String get profilePhotoChange => 'Change your photo';
+
+  @override
+  String get profilePhotoFailed =>
+      'Your photo was not saved. Please try again.';
+
+  @override
+  String get profilePhotoLibrary => 'Choose from library';
+
+  @override
+  String get profilePhotoLibraryDenied =>
+      'Photo access is off. Allow it in Settings to choose a photo.';
+
+  @override
+  String get profilePhotoOffline =>
+      'No connection, so your photo was not saved.';
+
+  @override
+  String get profilePhotoPickFailed =>
+      'Could not open that photo. Please try again.';
+
+  @override
+  String get profilePhotoSaved => 'Photo updated';
+
+  @override
+  String get profilePhotoTake => 'Take photo';
+
+  @override
+  String get profilePhotoUploading => 'Uploading your photo';
+
+  @override
   String get profileSectionAbout => 'About';
 
   @override
