@@ -17,6 +17,7 @@ import 'package:logfitness_membership_flutter/features/common/failure_view.dart'
 import 'package:logfitness_membership_flutter/features/common/log_card.dart';
 import 'package:logfitness_membership_flutter/features/common/section_header.dart';
 import 'package:logfitness_membership_flutter/features/common/skeleton_box.dart';
+import 'package:logfitness_membership_flutter/features/update/update_tiles.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 const Key profileSignOutKey = Key('profile-sign-out');
@@ -130,6 +131,7 @@ class ProfileScreen extends ConsumerWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
+                  const UpdateTiles(),
                   Divider(
                     height: 1,
                     color: Theme.of(context).colorScheme.outlineVariant,

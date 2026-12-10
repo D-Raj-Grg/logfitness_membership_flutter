@@ -9,9 +9,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:logfitness_membership_flutter/app/app.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content.dart';
 import 'package:logfitness_membership_flutter/data/marketing/marketing_content_repository.dart';
+import 'package:logfitness_membership_flutter/data/update/app_release.dart';
 import 'package:logfitness_membership_flutter/features/common/animated_count.dart';
 import 'package:logfitness_membership_flutter/features/common/status_pill.dart';
 import 'package:logfitness_membership_flutter/features/gym_info/gym_info_screen.dart';
+import 'package:logfitness_membership_flutter/features/update/update_controller.dart';
 import 'package:logfitness_membership_flutter/features/welcome/welcome_screen.dart';
 import 'package:logfitness_membership_flutter/supabase/app_claims.dart';
 import 'package:logfitness_membership_flutter/supabase/principal.dart';
@@ -31,7 +33,11 @@ final MarketingContent _content = parseMarketingContent(
   jsonDecode(File(kMarketingBundledAsset).readAsStringSync()),
 )!;
 
-Future<void> _pump(WidgetTester tester, Principal p) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Principal p, {
+  bool newVersionOut = false,
+}) async {
   SharedPreferences.setMockInitialValues(<String, Object>{});
   await tester.pumpWidget(
     ProviderScope(
@@ -40,6 +46,16 @@ Future<void> _pump(WidgetTester tester, Principal p) async {
         marketingContentProvider.overrideWith(
           (ref) => Stream<MarketingContent>.value(_content),
         ),
+        if (newVersionOut) ...[
+          updatePlatformProvider.overrideWithValue(UpdatePlatform.ios),
+          installedAppProvider.overrideWithValue(
+            () async => (version: '1.3.0', build: '7'),
+          ),
+          updateFetcherProvider.overrideWithValue(
+            (Uri url) async =>
+                '{"results":[{"bundleId":"$kIosBundleId","version":"9.0"}]}',
+          ),
+        ],
       ],
       child: const LogMemberApp(),
     ),
@@ -104,6 +120,27 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('a member is told about a new version on Home', (tester) async {
+    await _pump(
+      tester,
+      const MemberPrincipal(
+        AppClaims(orgId: 'o', branchIds: <String>[], memberId: 'm'),
+      ),
+      newVersionOut: true,
+    );
+    expect(find.text('Update available'), findsOneWidget);
+    await tester.tap(find.text('Later'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('a visitor is never interrupted by the update notice', (
+    tester,
+  ) async {
+    await _pump(tester, const SignedOut(), newVersionOut: true);
+    expect(find.byType(AlertDialog), findsNothing);
   });
 
   testWidgets('signed out lands on the guest home, not the login', (
