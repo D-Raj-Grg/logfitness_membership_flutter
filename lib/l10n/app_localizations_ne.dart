@@ -439,6 +439,32 @@ class AppLocalizationsNe extends AppLocalizations {
   String get failureUnknown => 'यो काम गरेन';
 
   @override
+  String get gymInfoConfirmPrice =>
+      'पैसा तिर्नुअघि फ्रन्ट डेस्कमा मूल्य पक्का गर्नुहोस्।';
+
+  @override
+  String gymInfoHoliday(String name) {
+    return 'बिदा: $name';
+  }
+
+  @override
+  String get gymInfoHoursTitle => 'खुल्ने समय';
+
+  @override
+  String get gymInfoRegularHoursNote =>
+      'नियमित समय अनुसार; बिदामा फरक हुन सक्छ।';
+
+  @override
+  String get gymInfoSubtitle => 'समय, सम्पर्क र कार्यक्रम';
+
+  @override
+  String get gymInfoTitle => 'जिमको जानकारी';
+
+  @override
+  String get gymInfoUnavailable =>
+      'जिमको जानकारी अहिले उपलब्ध छैन। कृपया फ्रन्ट डेस्कमा सोध्नुहोस्।';
+
+  @override
   String get homeActiveOpen => 'सक्रिय';
 
   @override
@@ -907,6 +933,52 @@ class AppLocalizationsNe extends AppLocalizations {
   String get profilePhone => 'फोन';
 
   @override
+  String get profilePhotoAdjust => 'सार्नुहोस् र मिलाउनुहोस्';
+
+  @override
+  String get profilePhotoCameraDenied =>
+      'क्यामेरा अनुमति बन्द छ। फोटो खिच्न सेटिङमा अनुमति दिनुहोस्।';
+
+  @override
+  String get profilePhotoChange => 'आफ्नो फोटो फेर्नुहोस्';
+
+  @override
+  String get profilePhotoFailed =>
+      'तपाईंको फोटो सेभ भएन। फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get profilePhotoLibrary => 'ग्यालरीबाट छान्नुहोस्';
+
+  @override
+  String get profilePhotoLibraryDenied =>
+      'फोटो अनुमति बन्द छ। फोटो छान्न सेटिङमा अनुमति दिनुहोस्।';
+
+  @override
+  String get profilePhotoOffline => 'इन्टरनेट नभएकोले तपाईंको फोटो सेभ भएन।';
+
+  @override
+  String get profilePhotoPickFailed =>
+      'त्यो फोटो खोल्न सकिएन। फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get profilePhotoRotate => 'घुमाउनुहोस्';
+
+  @override
+  String get profilePhotoSaved => 'फोटो फेरियो';
+
+  @override
+  String get profilePhotoTake => 'फोटो खिच्नुहोस्';
+
+  @override
+  String get profilePhotoUploading => 'तपाईंको फोटो अपलोड हुँदैछ';
+
+  @override
+  String get profilePhotoUse => 'यो फोटो राख्नुहोस्';
+
+  @override
+  String get profilePhotoZoom => 'जुम';
+
+  @override
   String get profileSectionAbout => 'बारेमा';
 
   @override
@@ -1013,6 +1085,47 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get tabProfile => 'प्रोफाइल';
+
+  @override
+  String get updateAvailableTitle => 'नयाँ अपडेट आएको छ';
+
+  @override
+  String get updateCheck => 'अपडेट जाँच्नुहोस्';
+
+  @override
+  String get updateCheckFailed =>
+      'अहिले जाँच्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get updateChecking => 'जाँच हुँदै…';
+
+  @override
+  String updateDialogBody(String version) {
+    return 'LOG Fitness को संस्करण $version तयार छ।';
+  }
+
+  @override
+  String updateDialogBodyAndroid(String version) {
+    return 'LOG Fitness को संस्करण $version तयार छ। \"अपडेट गर्नुहोस्\" थिचेर डाउनलोड गर्नुहोस्, अनि डाउनलोड भएको फाइल खोलेर इन्स्टल गर्नुहोस्।';
+  }
+
+  @override
+  String get updateIosAutoHint =>
+      'Settings > App Store > App Updates अन छ भने iPhone ले आफैँ अपडेट गर्छ।';
+
+  @override
+  String get updateLater => 'पछि';
+
+  @override
+  String get updateNow => 'अपडेट गर्नुहोस्';
+
+  @override
+  String get updateUpToDate => 'तपाईंसँग पछिल्लो संस्करण छ';
+
+  @override
+  String updateVersionLine(String version) {
+    return 'संस्करण $version';
+  }
 
   @override
   String get welcomeBestValue => 'सबैभन्दा फाइदाजनक';

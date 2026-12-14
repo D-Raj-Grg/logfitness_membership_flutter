@@ -1,0 +1,16 @@
+{
+  "gymInfoTitle": "Gym info",
+  "gymInfoSubtitle": "Hours, contact and programs",
+  "gymInfoHoursTitle": "Opening hours",
+  "gymInfoHoliday": "Holiday: {name}",
+  "@gymInfoHoliday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gymInfoRegularHoursNote": "Based on regular hours; holidays may differ.",
+  "gymInfoConfirmPrice": "Please confirm the price at the front desk before paying.",
+  "gymInfoUnavailable": "Gym info isn't available right now. Please ask at the front desk."
+}

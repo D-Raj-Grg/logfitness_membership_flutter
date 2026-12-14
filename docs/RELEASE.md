@@ -19,4 +19,4 @@ xcrun altool --upload-app  --type ios -f build/ios/ipa/*.ipa --apiKey 9F7ZP42SW7
 - A processed build reaches testers only after it is added to a beta group.
 
 ## Before the first external/App Store submission
-Privacy answers (collects name, phone, membership/payment history, push token later), privacy policy URL, screenshots (demo data only), Nepali listing copy reviewed by the gym, account-deletion path (contact the gym).
+Privacy answers (collects name, phone, membership/payment history, push token later, and Photos: the profile photo a member uploads, linked to identity, app functionality, no tracking), privacy policy URL, screenshots (demo data only), Nepali listing copy reviewed by the gym, account-deletion path (contact the gym).

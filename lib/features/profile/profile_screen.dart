@@ -17,6 +17,8 @@ import 'package:logfitness_membership_flutter/features/common/failure_view.dart'
 import 'package:logfitness_membership_flutter/features/common/log_card.dart';
 import 'package:logfitness_membership_flutter/features/common/section_header.dart';
 import 'package:logfitness_membership_flutter/features/common/skeleton_box.dart';
+import 'package:logfitness_membership_flutter/features/profile/profile_avatar.dart';
+import 'package:logfitness_membership_flutter/features/update/update_tiles.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 const Key profileSignOutKey = Key('profile-sign-out');
@@ -130,6 +132,7 @@ class ProfileScreen extends ConsumerWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
+                  const UpdateTiles(),
                   Divider(
                     height: 1,
                     color: Theme.of(context).colorScheme.outlineVariant,
@@ -139,6 +142,16 @@ class ProfileScreen extends ConsumerWidget {
                     title: Text(l10n.profileMessages),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push(AppRoutes.messages),
+                  ),
+                  Divider(
+                    height: 1,
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.storefront_outlined),
+                    title: Text(l10n.gymInfoTitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(AppRoutes.gymInfo),
                   ),
                 ],
               ),
@@ -193,20 +206,9 @@ class _Details extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Center(
-          child: Semantics(
-            excludeSemantics: true,
-            child: CircleAvatar(
-              radius: 38,
-              backgroundColor: scheme.primary,
-              child: Text(
-                initialsOf(member.fullName),
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  color: scheme.onPrimary,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1,
-                ),
-              ),
-            ),
+          child: ProfileAvatar(
+            member: member,
+            initials: initialsOf(member.fullName),
           ),
         ),
         const SizedBox(height: Brand.spaceMd),

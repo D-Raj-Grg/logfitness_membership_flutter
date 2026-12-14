@@ -156,6 +156,14 @@ class _HomeBody extends ConsumerWidget {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push(AppRoutes.messages),
               ),
+              Divider(height: 1, color: theme.colorScheme.outlineVariant),
+              ListTile(
+                leading: const Icon(Icons.storefront_outlined),
+                title: Text(l10n.gymInfoTitle),
+                subtitle: Text(l10n.gymInfoSubtitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(AppRoutes.gymInfo),
+              ),
               if (kClassesEnabled) ...<Widget>[
                 Divider(height: 1, color: theme.colorScheme.outlineVariant),
                 ListTile(

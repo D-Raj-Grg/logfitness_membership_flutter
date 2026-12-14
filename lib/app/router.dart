@@ -11,6 +11,7 @@ import 'package:logfitness_membership_flutter/features/auth/splash_screen.dart';
 import 'package:logfitness_membership_flutter/features/bookings/bookings_screen.dart';
 import 'package:logfitness_membership_flutter/features/checkin/scan_screen.dart';
 import 'package:logfitness_membership_flutter/features/classes/classes_screen.dart';
+import 'package:logfitness_membership_flutter/features/gym_info/gym_info_screen.dart';
 import 'package:logfitness_membership_flutter/features/home/home_screen.dart';
 import 'package:logfitness_membership_flutter/features/messages/messages_screen.dart';
 import 'package:logfitness_membership_flutter/features/payments/payments_screen.dart';
@@ -46,6 +47,7 @@ abstract final class AppRoutes {
   // Pushed over the shell (no bottom bar).
   static const String messages = '/messages';
   static const String bookings = '/bookings';
+  static const String gymInfo = '/gym-info';
 }
 
 /// The screens a signed-out visitor may stay on: the guest home, its booking
@@ -150,6 +152,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.messages,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const MessagesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.gymInfo,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const GymInfoScreen(),
       ),
       if (kClassesEnabled)
         GoRoute(

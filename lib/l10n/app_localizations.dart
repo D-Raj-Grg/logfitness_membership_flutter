@@ -794,6 +794,48 @@ abstract class AppLocalizations {
   /// **'That did not work'**
   String get failureUnknown;
 
+  /// No description provided for @gymInfoConfirmPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm the price at the front desk before paying.'**
+  String get gymInfoConfirmPrice;
+
+  /// No description provided for @gymInfoHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday: {name}'**
+  String gymInfoHoliday(String name);
+
+  /// No description provided for @gymInfoHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get gymInfoHoursTitle;
+
+  /// No description provided for @gymInfoRegularHoursNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on regular hours; holidays may differ.'**
+  String get gymInfoRegularHoursNote;
+
+  /// No description provided for @gymInfoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours, contact and programs'**
+  String get gymInfoSubtitle;
+
+  /// No description provided for @gymInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym info'**
+  String get gymInfoTitle;
+
+  /// No description provided for @gymInfoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym info isn\'t available right now. Please ask at the front desk.'**
+  String get gymInfoUnavailable;
+
   /// No description provided for @homeActiveOpen.
   ///
   /// In en, this message translates to:
@@ -1538,6 +1580,90 @@ abstract class AppLocalizations {
   /// **'Phone'**
   String get profilePhone;
 
+  /// No description provided for @profilePhotoAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Move and scale'**
+  String get profilePhotoAdjust;
+
+  /// No description provided for @profilePhotoCameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off. Allow it in Settings to take a photo.'**
+  String get profilePhotoCameraDenied;
+
+  /// No description provided for @profilePhotoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your photo'**
+  String get profilePhotoChange;
+
+  /// No description provided for @profilePhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo was not saved. Please try again.'**
+  String get profilePhotoFailed;
+
+  /// No description provided for @profilePhotoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from library'**
+  String get profilePhotoLibrary;
+
+  /// No description provided for @profilePhotoLibraryDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is off. Allow it in Settings to choose a photo.'**
+  String get profilePhotoLibraryDenied;
+
+  /// No description provided for @profilePhotoOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection, so your photo was not saved.'**
+  String get profilePhotoOffline;
+
+  /// No description provided for @profilePhotoPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open that photo. Please try again.'**
+  String get profilePhotoPickFailed;
+
+  /// No description provided for @profilePhotoRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get profilePhotoRotate;
+
+  /// No description provided for @profilePhotoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo updated'**
+  String get profilePhotoSaved;
+
+  /// No description provided for @profilePhotoTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get profilePhotoTake;
+
+  /// No description provided for @profilePhotoUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading your photo'**
+  String get profilePhotoUploading;
+
+  /// No description provided for @profilePhotoUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photo'**
+  String get profilePhotoUse;
+
+  /// No description provided for @profilePhotoZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get profilePhotoZoom;
+
   /// No description provided for @profileSectionAbout.
   ///
   /// In en, this message translates to:
@@ -1735,6 +1861,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get tabProfile;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get updateAvailableTitle;
+
+  /// No description provided for @updateCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateCheck;
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check right now. Try again later.'**
+  String get updateCheckFailed;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get updateChecking;
+
+  /// No description provided for @updateDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} of LOG Fitness is ready.'**
+  String updateDialogBody(String version);
+
+  /// No description provided for @updateDialogBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} of LOG Fitness is ready. Tap Update to download it, then open the downloaded file to install.'**
+  String updateDialogBodyAndroid(String version);
+
+  /// No description provided for @updateIosAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'iPhone installs updates itself when Settings > App Store > App Updates is on.'**
+  String get updateIosAutoHint;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You have the latest version'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateVersionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String updateVersionLine(String version);
 
   /// No description provided for @welcomeBestValue.
   ///

@@ -1,0 +1,34 @@
+{
+  "updateAvailableTitle": "Update available",
+  "updateDialogBody": "Version {version} of LOG Fitness is ready.",
+  "@updateDialogBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDialogBodyAndroid": "Version {version} of LOG Fitness is ready. Tap Update to download it, then open the downloaded file to install.",
+  "@updateDialogBodyAndroid": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateNow": "Update",
+  "updateLater": "Later",
+  "updateCheck": "Check for updates",
+  "updateChecking": "Checking…",
+  "updateUpToDate": "You have the latest version",
+  "updateCheckFailed": "Couldn't check right now. Try again later.",
+  "updateVersionLine": "Version {version}",
+  "@updateVersionLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateIosAutoHint": "iPhone installs updates itself when Settings > App Store > App Updates is on."
+}

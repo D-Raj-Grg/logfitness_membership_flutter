@@ -19,5 +19,19 @@
   "profileMessages": "Messages",
   "profileSignOut": "Sign out",
   "profileSignOutConfirmTitle": "Sign out?",
-  "profileSignOutConfirmBody": "You'll need your card number or phone and your PIN to sign in again."
+  "profileSignOutConfirmBody": "You'll need your card number or phone and your PIN to sign in again.",
+  "profilePhotoChange": "Change your photo",
+  "profilePhotoTake": "Take photo",
+  "profilePhotoLibrary": "Choose from library",
+  "profilePhotoUploading": "Uploading your photo",
+  "profilePhotoSaved": "Photo updated",
+  "profilePhotoFailed": "Your photo was not saved. Please try again.",
+  "profilePhotoOffline": "No connection, so your photo was not saved.",
+  "profilePhotoPickFailed": "Could not open that photo. Please try again.",
+  "profilePhotoCameraDenied": "Camera access is off. Allow it in Settings to take a photo.",
+  "profilePhotoLibraryDenied": "Photo access is off. Allow it in Settings to choose a photo.",
+  "profilePhotoAdjust": "Move and scale",
+  "profilePhotoUse": "Use photo",
+  "profilePhotoZoom": "Zoom",
+  "profilePhotoRotate": "Rotate"
 }

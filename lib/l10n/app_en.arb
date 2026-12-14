@@ -264,6 +264,20 @@
   "failureRefused": "Refused",
   "failureSignedOut": "Signed out",
   "failureUnknown": "That did not work",
+  "gymInfoConfirmPrice": "Please confirm the price at the front desk before paying.",
+  "gymInfoHoliday": "Holiday: {name}",
+  "@gymInfoHoliday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gymInfoHoursTitle": "Opening hours",
+  "gymInfoRegularHoursNote": "Based on regular hours; holidays may differ.",
+  "gymInfoSubtitle": "Hours, contact and programs",
+  "gymInfoTitle": "Gym info",
+  "gymInfoUnavailable": "Gym info isn't available right now. Please ask at the front desk.",
   "homeActiveOpen": "Active",
   "homeAmountDue": "Amount due",
   "homeAmountDueHint": "Pay at the front desk.",
@@ -526,6 +540,20 @@
   "profileMessages": "Messages",
   "profileNoCard": "No card yet",
   "profilePhone": "Phone",
+  "profilePhotoAdjust": "Move and scale",
+  "profilePhotoCameraDenied": "Camera access is off. Allow it in Settings to take a photo.",
+  "profilePhotoChange": "Change your photo",
+  "profilePhotoFailed": "Your photo was not saved. Please try again.",
+  "profilePhotoLibrary": "Choose from library",
+  "profilePhotoLibraryDenied": "Photo access is off. Allow it in Settings to choose a photo.",
+  "profilePhotoOffline": "No connection, so your photo was not saved.",
+  "profilePhotoPickFailed": "Could not open that photo. Please try again.",
+  "profilePhotoRotate": "Rotate",
+  "profilePhotoSaved": "Photo updated",
+  "profilePhotoTake": "Take photo",
+  "profilePhotoUploading": "Uploading your photo",
+  "profilePhotoUse": "Use photo",
+  "profilePhotoZoom": "Zoom",
   "profileSectionAbout": "About",
   "profileSectionDetails": "Your details",
   "profileSectionPreferences": "Preferences",
@@ -583,6 +611,38 @@
   "tabHome": "Home",
   "tabPayments": "Payments",
   "tabProfile": "Profile",
+  "updateAvailableTitle": "Update available",
+  "updateCheck": "Check for updates",
+  "updateCheckFailed": "Couldn't check right now. Try again later.",
+  "updateChecking": "Checking…",
+  "updateDialogBody": "Version {version} of LOG Fitness is ready.",
+  "@updateDialogBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDialogBodyAndroid": "Version {version} of LOG Fitness is ready. Tap Update to download it, then open the downloaded file to install.",
+  "@updateDialogBodyAndroid": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateIosAutoHint": "iPhone installs updates itself when Settings > App Store > App Updates is on.",
+  "updateLater": "Later",
+  "updateNow": "Update",
+  "updateUpToDate": "You have the latest version",
+  "updateVersionLine": "Version {version}",
+  "@updateVersionLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeBestValue": "Best value",
   "welcomeBookAlready": "You're already booked for {day}.",
   "@welcomeBookAlready": {

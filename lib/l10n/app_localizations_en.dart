@@ -436,6 +436,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureUnknown => 'That did not work';
 
   @override
+  String get gymInfoConfirmPrice =>
+      'Please confirm the price at the front desk before paying.';
+
+  @override
+  String gymInfoHoliday(String name) {
+    return 'Holiday: $name';
+  }
+
+  @override
+  String get gymInfoHoursTitle => 'Opening hours';
+
+  @override
+  String get gymInfoRegularHoursNote =>
+      'Based on regular hours; holidays may differ.';
+
+  @override
+  String get gymInfoSubtitle => 'Hours, contact and programs';
+
+  @override
+  String get gymInfoTitle => 'Gym info';
+
+  @override
+  String get gymInfoUnavailable =>
+      'Gym info isn\'t available right now. Please ask at the front desk.';
+
+  @override
   String get homeActiveOpen => 'Active';
 
   @override
@@ -903,6 +929,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilePhone => 'Phone';
 
   @override
+  String get profilePhotoAdjust => 'Move and scale';
+
+  @override
+  String get profilePhotoCameraDenied =>
+      'Camera access is off. Allow it in Settings to take a photo.';
+
+  @override
+  String get profilePhotoChange => 'Change your photo';
+
+  @override
+  String get profilePhotoFailed =>
+      'Your photo was not saved. Please try again.';
+
+  @override
+  String get profilePhotoLibrary => 'Choose from library';
+
+  @override
+  String get profilePhotoLibraryDenied =>
+      'Photo access is off. Allow it in Settings to choose a photo.';
+
+  @override
+  String get profilePhotoOffline =>
+      'No connection, so your photo was not saved.';
+
+  @override
+  String get profilePhotoPickFailed =>
+      'Could not open that photo. Please try again.';
+
+  @override
+  String get profilePhotoRotate => 'Rotate';
+
+  @override
+  String get profilePhotoSaved => 'Photo updated';
+
+  @override
+  String get profilePhotoTake => 'Take photo';
+
+  @override
+  String get profilePhotoUploading => 'Uploading your photo';
+
+  @override
+  String get profilePhotoUse => 'Use photo';
+
+  @override
+  String get profilePhotoZoom => 'Zoom';
+
+  @override
   String get profileSectionAbout => 'About';
 
   @override
@@ -1009,6 +1082,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabProfile => 'Profile';
+
+  @override
+  String get updateAvailableTitle => 'Update available';
+
+  @override
+  String get updateCheck => 'Check for updates';
+
+  @override
+  String get updateCheckFailed => 'Couldn\'t check right now. Try again later.';
+
+  @override
+  String get updateChecking => 'Checking…';
+
+  @override
+  String updateDialogBody(String version) {
+    return 'Version $version of LOG Fitness is ready.';
+  }
+
+  @override
+  String updateDialogBodyAndroid(String version) {
+    return 'Version $version of LOG Fitness is ready. Tap Update to download it, then open the downloaded file to install.';
+  }
+
+  @override
+  String get updateIosAutoHint =>
+      'iPhone installs updates itself when Settings > App Store > App Updates is on.';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateUpToDate => 'You have the latest version';
+
+  @override
+  String updateVersionLine(String version) {
+    return 'Version $version';
+  }
 
   @override
   String get welcomeBestValue => 'Best value';

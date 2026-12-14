@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:logfitness_membership_flutter/app/features.dart';
+import 'package:logfitness_membership_flutter/features/update/update_prompter.dart';
 import 'package:logfitness_membership_flutter/l10n/app_localizations.dart';
 
 /// The signed-in frame: the tabs in [enabledTabs] on a pill-indicator [NavigationBar].
@@ -18,7 +19,10 @@ class MemberShell extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      body: navigationShell,
+      body: UpdatePrompter(
+        active: enabledTabs[navigationShell.currentIndex] == MemberTab.home,
+        child: navigationShell,
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (int index) => navigationShell.goBranch(

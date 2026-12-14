@@ -37,6 +37,8 @@ v1 excludes: any staff or management feature, online payment or card-on-file, se
 
 **Guest marketing home (owner decision, 2026-12-07).** Marketing is in scope for *signed-out visitors only*: a guest home at `/welcome` (plans and prices, what you can train, supplement bar, reviews, hours and map, call / WhatsApp) and a **Book a visit** form. Content comes from the website's bilingual feed (`lordofgyms.com/app/content.json`, cached, with a bundled snapshot for first launch offline), so prices live in one place and never disagree with the site. A visit booking is a call to the `visit-request` Edge Function (a visitors row on the desk's list) — no account, no table write from the app. Members are unaffected: they sit behind **Sign in** with the same login and tabs; signing out now lands on the guest home rather than the login screen. Still out: online payment, any sign-up that creates a member, a branch picker, push to guests. Spec: `docs/superpowers/specs/2026-12-07-guest-marketing-home-design.md`; work queue: `TASKS.md` "Guest marketing home".
 
+**Gym info and update notice (owner decision, 2026-12-11).** Signed-in members get a **Gym info** page (hours, contact, programs, plan prices from the website feed, supplement bar, address, socials) and an **Update available** notice. See `PLANNING.md` §13.
+
 **Push is not done until it is verified on a device.** `firebase_messaging` needs its own Firebase project for this bundle id and the `FCM_SERVICE_ACCOUNT_JSON` secret on the Supabase side; until a real notification arrives on a real phone, the push tasks stay unchecked.
 
 **Gym Tross keeps its member shell until this app ships.** Removing it is the last phase (`TASKS.md` Phase 8), done in `../logfitness_flutter`, not here.
